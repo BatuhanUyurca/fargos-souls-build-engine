@@ -5,11 +5,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "summon"
   },
-  "Abigail's Flower": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Abigail%27s_Flower.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
   "Abominable Energy": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Abominable_Energy.png",
     "source": "fargo",
@@ -35,13 +30,48 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Adamantite Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Adamantite_Breastplate.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Adamantite Enchantment": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Adamantite_Enchantment.png",
     "source": "fargo",
     "category": "enchantment"
   },
+  "Adamantite Headgear": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Adamantite_Headgear.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Adamantite Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Adamantite_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Adamantite Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Adamantite_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Adamantite Mask": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Adamantite_Mask.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Adept Armor": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Adept_armor.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Adept Leggings": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Adept_Leggings.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Adept Robe": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Adept_Robe.png",
     "source": "fargo",
     "category": "armor"
   },
@@ -87,6 +117,11 @@ window.SPRITES = {
   },
   "Ancient Cobalt Enchantment": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Ancient_Cobalt_Enchantment.png",
+    "source": "fargo",
+    "category": "enchantment"
+  },
+  "Ancient Hallowed Enchantment": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Ancient_Hallowed_Enchantment.png",
     "source": "fargo",
     "category": "enchantment"
   },
@@ -140,10 +175,25 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Apprentice's Hat": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Apprentice%27s_Hat.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Apprentice's Robe": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Apprentice%27s_Robe.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Apprentice's Scarf": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Apprentice%27s_Scarf.png",
     "source": "terraria",
     "category": "accessory"
+  },
+  "Apprentice's Trousers": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Apprentice%27s_Trousers.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Arch Wizard's Soul": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Arch_Wizard%27s_Soul.png",
@@ -169,6 +219,21 @@ window.SPRITES = {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Avenger_Emblem.png",
     "source": "terraria",
     "category": "accessory"
+  },
+  "Ballista Cane": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ballista_Cane.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Ballista Rod": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ballista_Rod.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Ballista Staff": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ballista_Staff.png",
+    "source": "terraria",
+    "category": "weapon"
   },
   "Bananarang": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Bananarang.png",
@@ -205,20 +270,25 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Bee Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Bee_Breastplate.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Bee Enchantment": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Bee_Enchantment.png",
     "source": "fargo",
     "category": "enchantment"
   },
-  "Bee Gun": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Bee_Gun.png",
+  "Bee Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Bee_Greaves.png",
     "source": "terraria",
-    "category": "weapon"
+    "category": "armor"
   },
-  "Beenades": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Beenades.png",
+  "Bee Headgear": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Bee_Headgear.png",
     "source": "terraria",
-    "category": "weapon"
+    "category": "armor"
   },
   "Beetle Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_armor.png",
@@ -230,8 +300,23 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Beetle Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Beetle Scale Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_armor.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Beetle Scale Mail": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_Scale_Mail.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Beetle Shell": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_Shell.png",
     "source": "terraria",
     "category": "armor"
   },
@@ -287,6 +372,11 @@ window.SPRITES = {
   },
   "Bladetongue": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Bladetongue.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Blizzard Staff": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Blizzard_Staff.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -350,6 +440,21 @@ window.SPRITES = {
     "source": "fargo",
     "category": "armor"
   },
+  "Bramblemage Hat": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Bramblemage_Hat.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Bramblemage Leggings": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Bramblemage_Leggings.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Bramblemage Robe": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Bramblemage_Robe.png",
+    "source": "fargo",
+    "category": "armor"
+  },
   "Broken Hero Sword": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Broken_Hero_Sword.png",
     "source": "terraria",
@@ -390,10 +495,20 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
+  "Cascade": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Cascade.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
   "Celebration Mk2": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Celebration_Mk2.png",
     "source": "terraria",
     "category": "weapon"
+  },
+  "Celestial Emblem": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Celestial_Emblem.png",
+    "source": "terraria",
+    "category": "accessory"
   },
   "Celestial Magnet": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Celestial_Magnet.png",
@@ -475,11 +590,6 @@ window.SPRITES = {
     "source": "fargo",
     "category": "boss"
   },
-  "Charm of Myths": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Charm_of_Myths.png",
-    "source": "terraria",
-    "category": "accessory"
-  },
   "Chlorophyte Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_armor.png",
     "source": "terraria",
@@ -490,8 +600,28 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
+  "Chlorophyte Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_Greaves.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Chlorophyte Partisan": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_Partisan.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Chlorophyte Plate Mail": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_Plate_Mail.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Chlorophyte Shotbow": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_Shotbow.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Christmas Tree Sword": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Christmas_Tree_Sword.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -555,15 +685,15 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Cosmic Battleplate": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Cosmic_Battleplate.png",
+    "source": "fargo",
+    "category": "armor"
+  },
   "Cosmic Car Key": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Cosmic_Car_Key.png",
     "source": "terraria",
     "category": "mount"
-  },
-  "Cosmic Core": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Cosmic_Core.png",
-    "source": "fargo",
-    "category": "accessory"
   },
   "Crate Potion": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Crate_Potion.png",
@@ -575,10 +705,15 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
-  "Crimson Enchantment": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Crimson_Enchantment.png",
-    "source": "fargo",
-    "category": "enchantment"
+  "Crimson Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Crimson_Greaves.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Crimson Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Crimson_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Crimson Tigerfish": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Crimson_Tigerfish.png",
@@ -615,10 +750,10 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
-  "Crystal Skull": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Crystal_Skull.png",
-    "source": "fargo",
-    "category": "accessory"
+  "Crystal Storm": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Crystal_Storm.png",
+    "source": "terraria",
+    "category": "weapon"
   },
   "Crystalline Congregation": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Crystalline_Congregation.png",
@@ -660,13 +795,23 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Dark Artist's Hat": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Dark_Artist%27s_Hat.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Dark Artist's Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Dark_Artist%27s_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Dark Artist's Robes": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Dark_Artist%27s_Robes.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Dark Harvest": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Dark_Harvest.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
-  "Dart Rifle": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Dart_Rifle.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -714,11 +859,6 @@ window.SPRITES = {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Deer_Thing.png",
     "source": "terraria",
     "category": "summon"
-  },
-  "Deerclawps": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Deerclawps.png",
-    "source": "fargo",
-    "category": "accessory"
   },
   "Deerclops": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Deerclops.png",
@@ -793,7 +933,7 @@ window.SPRITES = {
   "Dragon's Demise": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Dragon%27s_Demise.png",
     "source": "fargo",
-    "category": "weapon"
+    "category": "accessory"
   },
   "Dread Shell": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Dread_Shell.png",
@@ -875,16 +1015,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "boss"
   },
-  "Enchanted Lifeblade": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Enchanted_Lifeblade.png",
-    "source": "fargo",
-    "category": "weapon"
-  },
-  "Enchanted Sword": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Enchanted_Sword_(item).png",
-    "source": "terraria",
-    "category": "weapon"
-  },
   "Endurance Potion": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Endurance_Potion.png",
     "source": "terraria",
@@ -915,11 +1045,6 @@ window.SPRITES = {
     "source": "fargo",
     "category": "accessory"
   },
-  "Eurus Socks": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Eurus_Socks.png",
-    "source": "fargo",
-    "category": "accessory"
-  },
   "Eventide": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Eventide.png",
     "source": "terraria",
@@ -930,10 +1055,30 @@ window.SPRITES = {
     "source": "fargo",
     "category": "weapon"
   },
-  "Explorer Armor": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Explorer_armor.png",
+  "Explorer Hat": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Explorer_Hat.png",
     "source": "fargo",
     "category": "armor"
+  },
+  "Explorer Vest": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Explorer_Vest.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Explosive Trap Cane": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Explosive_Trap_Cane.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Explosive Trap Rod": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Explosive_Trap_Rod.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Explosive Trap Staff": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Explosive_Trap_Staff.png",
+    "source": "terraria",
+    "category": "weapon"
   },
   "Eye of Cthulhu": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Eye_of_Cthulhu.png",
@@ -1015,6 +1160,21 @@ window.SPRITES = {
     "source": "terraria",
     "category": "accessory"
   },
+  "Flameburst Cane": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Flameburst_Cane.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Flameburst Rod": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Flameburst_Rod.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Flameburst Staff": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Flameburst_Staff.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
   "Flamelash": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Flamelash.png",
     "source": "terraria",
@@ -1040,8 +1200,18 @@ window.SPRITES = {
     "source": "fargo",
     "category": "soul"
   },
+  "Flinx Fur Coat": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Flinx_Fur_Coat.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Flinx Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Flinx_Staff.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Flower of Frost": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Flower_of_Frost.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -1052,6 +1222,21 @@ window.SPRITES = {
   },
   "Forbidden Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Forbidden_armor.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Forbidden Mask": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Forbidden_Mask.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Forbidden Robes": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Forbidden_Robes.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Forbidden Treads": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Forbidden_Treads.png",
     "source": "terraria",
     "category": "armor"
   },
@@ -1125,6 +1310,21 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Frost Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Frost_Breastplate.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Frost Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Frost_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Frost Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Frost_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Frost Minnow": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Frost_Minnow.png",
     "source": "terraria",
@@ -1160,8 +1360,23 @@ window.SPRITES = {
     "source": "fargo",
     "category": "armor"
   },
+  "Gaia Greaves": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Gaia_Greaves.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Gaia Helmet": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Gaia_Helmet.png",
+    "source": "fargo",
+    "category": "armor"
+  },
   "Gaia Offense Armor": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Gaia_armor.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Gaia Plate": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Gaia_Plate.png",
     "source": "fargo",
     "category": "armor"
   },
@@ -1180,8 +1395,18 @@ window.SPRITES = {
     "source": "fargo",
     "category": "weapon"
   },
+  "Gi": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Gi.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Gladiator Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Gladiator_armor.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Gladiator Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Gladiator_Breastplate.png",
     "source": "terraria",
     "category": "armor"
   },
@@ -1189,6 +1414,16 @@ window.SPRITES = {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Gladiator_Enchantment.png",
     "source": "fargo",
     "category": "enchantment"
+  },
+  "Gladiator Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Gladiator_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Gladiator Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Gladiator_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Gold Worm": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Gold_Worm.png",
@@ -1240,10 +1475,45 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Hallowed Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hallowed_Greaves.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Hallowed Headgear": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hallowed_Headgear.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Hallowed Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hallowed_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Hallowed Hood": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hallowed_Hood.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Hallowed Mask": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hallowed_Mask.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Hallowed Pendant": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Hallowed_Pendant.png",
     "source": "fargo",
     "category": "accessory"
+  },
+  "Hallowed Plate Mail": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hallowed_Plate_Mail.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Hallowed Repeater": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hallowed_Repeater.png",
+    "source": "terraria",
+    "category": "weapon"
   },
   "Harpy Wings": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Harpy_Wings.png",
@@ -1255,6 +1525,11 @@ window.SPRITES = {
     "source": "terraria",
     "category": "accessory"
   },
+  "Heat Ray": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Heat_Ray.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
   "Hell Zone": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Hell_Zone.png",
     "source": "fargo",
@@ -1263,7 +1538,7 @@ window.SPRITES = {
   "Hellwing Bow": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hellwing_Bow.png",
     "source": "terraria",
-    "category": "weapon"
+    "category": "accessory"
   },
   "Hemopiranha": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hemopiranha.png",
@@ -1272,6 +1547,11 @@ window.SPRITES = {
   },
   "Hermes Boots": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hermes_Boots.png",
+    "source": "terraria",
+    "category": "accessory"
+  },
+  "Hero Shield": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Hero_Shield.png",
     "source": "terraria",
     "category": "accessory"
   },
@@ -1330,6 +1610,21 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Huntress's Jerkin": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Huntress%27s_Jerkin.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Huntress's Pants": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Huntress%27s_Pants.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Huntress's Wig": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Huntress%27s_Wig.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Ice Boomerang": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ice_Boomerang.png",
     "source": "terraria",
@@ -1342,6 +1637,11 @@ window.SPRITES = {
   },
   "Ichor Bullets": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ichor_Bullets.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Ichor Darts": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ichor_Darts.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -1395,6 +1695,16 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Jungle Hat": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Jungle_Hat.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Jungle Pants": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Jungle_Pants.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Kaleidoscope": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Kaleidoscope.png",
     "source": "terraria",
@@ -1414,11 +1724,6 @@ window.SPRITES = {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/King_Slime.png",
     "source": "terraria",
     "category": "boss"
-  },
-  "Kraken": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Kraken.png",
-    "source": "terraria",
-    "category": "weapon"
   },
   "Laser Machinegun": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Laser_Machinegun.png",
@@ -1449,11 +1754,6 @@ window.SPRITES = {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Lead_Enchantment.png",
     "source": "fargo",
     "category": "enchantment"
-  },
-  "Leash of Cthulhu": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Leash_of_Cthulhu.png",
-    "source": "fargo",
-    "category": "weapon"
   },
   "Leather Whip": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Leather_Whip.png",
@@ -1580,11 +1880,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "summon"
   },
-  "Medusa Head": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Medusa_Head.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
   "Megashark": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Megashark.png",
     "source": "terraria",
@@ -1605,6 +1900,16 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Meteor Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Meteor_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Meteor Shot": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Meteor_Shot.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
   "Meteor Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Meteor_Staff.png",
     "source": "terraria",
@@ -1612,6 +1917,11 @@ window.SPRITES = {
   },
   "Molten Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Molten_armor.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Molten Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Molten_Breastplate.png",
     "source": "terraria",
     "category": "armor"
   },
@@ -1625,6 +1935,16 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
+  "Molten Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Molten_Greaves.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Molten Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Molten_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Monk Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Monk_armor.png",
     "source": "terraria",
@@ -1634,6 +1954,21 @@ window.SPRITES = {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Monk_Enchantment.png",
     "source": "fargo",
     "category": "enchantment"
+  },
+  "Monk's Bushy Brow Bald Cap": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Monk%27s_Bushy_Brow_Bald_Cap.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Monk's Pants": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Monk%27s_Pants.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Monk's Shirt": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Monk%27s_Shirt.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Moon Lord": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Moon_Lord.png",
@@ -1685,6 +2020,11 @@ window.SPRITES = {
     "source": "terraria",
     "category": "summon"
   },
+  "Mythril Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Mythril_Greaves.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Naval Rustrifle": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Naval_Rustrifle.png",
     "source": "fargo",
@@ -1703,7 +2043,7 @@ window.SPRITES = {
   "Nebula Blaze": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Nebula_Blaze.png",
     "source": "terraria",
-    "category": "weapon"
+    "category": "accessory"
   },
   "Nebula Enchantment": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Nebula_Enchantment.png",
@@ -1740,10 +2080,20 @@ window.SPRITES = {
     "source": "fargo",
     "category": "armor"
   },
+  "Nekomi Dress": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Nekomi_Dress.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Nekomi Hood": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Nekomi_Hood.png",
+    "source": "fargo",
+    "category": "armor"
+  },
   "Night's Edge": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Night%27s_Edge.png",
     "source": "terraria",
-    "category": "weapon"
+    "category": "accessory"
   },
   "Nightglow": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Nightglow.png",
@@ -1764,6 +2114,21 @@ window.SPRITES = {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Ninja_Enchantment.png",
     "source": "fargo",
     "category": "enchantment"
+  },
+  "Ninja Hood": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ninja_Hood.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Ninja Pants": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ninja_Pants.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Ninja Shirt": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ninja_Shirt.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Nuke Fishron": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Nuke_Fishron.png",
@@ -1799,6 +2164,16 @@ window.SPRITES = {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Obsidian_Lock_Box.png",
     "source": "terraria",
     "category": "accessory"
+  },
+  "Obsidian Longcoat": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Obsidian_Longcoat.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Obsidian Outlaw Hat": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Obsidian_Outlaw_Hat.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Obsidian Shield": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Obsidian_Shield.png",
@@ -1845,6 +2220,16 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Orichalcum Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Orichalcum_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Orichalcum Mask": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Orichalcum_Mask.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Overgrown Key": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Overgrown_Key.png",
     "source": "fargo",
@@ -1854,11 +2239,6 @@ window.SPRITES = {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Palladium_armor.png",
     "source": "terraria",
     "category": "armor"
-  },
-  "Palm Wood Enchantment": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Palm_Wood_Enchantment.png",
-    "source": "fargo",
-    "category": "enchantment"
   },
   "Papyrus Scarab": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Papyrus_Scarab.png",
@@ -1890,11 +2270,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "accessory"
   },
-  "Piranha Gun": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Piranha_Gun.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
   "Pirate Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Pirate_Staff.png",
     "source": "terraria",
@@ -1915,13 +2290,18 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Platinum Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Platinum_Greaves.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Platinum Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Platinum_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Platinum/Gold Bow": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Platinum_Bow.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
-  "Possessed Hatchet": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Possessed_Hatchet.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -1960,6 +2340,11 @@ window.SPRITES = {
     "source": "fargo",
     "category": "accessory"
   },
+  "Putrid Scent": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Putrid_Scent.png",
+    "source": "terraria",
+    "category": "accessory"
+  },
   "Pygmy Necklace": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Pygmy_Necklace.png",
     "source": "terraria",
@@ -1995,11 +2380,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "accessory"
   },
-  "Rain Enchantment": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Rain_Enchantment.png",
-    "source": "fargo",
-    "category": "enchantment"
-  },
   "Rainbow Crystal Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Rainbow_Crystal_Staff.png",
     "source": "terraria",
@@ -2010,6 +2390,11 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
+  "Ranger Emblem": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ranger_Emblem.png",
+    "source": "terraria",
+    "category": "accessory"
+  },
   "Raven Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Raven_Staff.png",
     "source": "terraria",
@@ -2018,7 +2403,7 @@ window.SPRITES = {
   "Razorblade Typhoon": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Razorblade_Typhoon.png",
     "source": "terraria",
-    "category": "weapon"
+    "category": "accessory"
   },
   "Razorpine": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Razorpine.png",
@@ -2040,10 +2425,20 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
-  "Red Riding Enchantment": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Red_Riding_Enchantment.png",
-    "source": "fargo",
-    "category": "enchantment"
+  "Red Riding Dress": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Red_Riding_Dress.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Red Riding Hood": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Red_Riding_Hood.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Red Riding Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Red_Riding_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Refractor Blaster": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Refractor_Blaster.png",
@@ -2085,6 +2480,11 @@ window.SPRITES = {
     "source": "terraria",
     "category": "accessory"
   },
+  "Rolling Cactus Staff": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Rolling_Cactus_Staff.png",
+    "source": "fargo",
+    "category": "weapon"
+  },
   "Rose Tinted Visor": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Rose_Tinted_Visor.png",
     "source": "fargo",
@@ -2105,11 +2505,6 @@ window.SPRITES = {
     "source": "fargo",
     "category": "accessory"
   },
-  "S.D.M.G.": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/S.D.M.G..png",
-    "source": "terraria",
-    "category": "weapon"
-  },
   "Sand Blocks": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Sand_Blocks.png",
     "source": "terraria",
@@ -2129,6 +2524,11 @@ window.SPRITES = {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Sanguine_Staff.png",
     "source": "terraria",
     "category": "weapon"
+  },
+  "Saucer Control Console": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Saucer_Control_Console.png",
+    "source": "fargo",
+    "category": "accessory"
   },
   "Scaly Truffle": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Scaly_Truffle.png",
@@ -2160,11 +2560,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "accessory"
   },
-  "Shadewood Enchantment": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Shadewood_Enchantment.png",
-    "source": "fargo",
-    "category": "enchantment"
-  },
   "Shadow Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shadow_armor.png",
     "source": "terraria",
@@ -2175,10 +2570,25 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Shadow Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shadow_Greaves.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Shadow Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shadow_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Shadow Key": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shadow_Key.png",
     "source": "terraria",
     "category": "accessory"
+  },
+  "Shadowflame Knife": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shadowflame_Knife.png",
+    "source": "terraria",
+    "category": "weapon"
   },
   "Shark Tooth Necklace": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shark_Tooth_Necklace.png",
@@ -2200,13 +2610,23 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Shinobi Infiltrator's Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shinobi_Infiltrator%27s_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Shinobi Infiltrator's Pants": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shinobi_Infiltrator%27s_Pants.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Shinobi Infiltrator's Torso": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shinobi_Infiltrator%27s_Torso.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Shiny Red Balloon": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shiny_Red_Balloon.png",
-    "source": "terraria",
-    "category": "accessory"
-  },
-  "Shoe Spikes": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shoe_Spikes.png",
     "source": "terraria",
     "category": "accessory"
   },
@@ -2217,6 +2637,16 @@ window.SPRITES = {
   },
   "Shroomite Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shroomite_armor.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Shroomite Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shroomite_Breastplate.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Shroomite Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Shroomite_Leggings.png",
     "source": "terraria",
     "category": "armor"
   },
@@ -2260,15 +2690,15 @@ window.SPRITES = {
     "source": "fargo",
     "category": "weapon"
   },
+  "Slime Slinging Slasher": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Slime_Slinging_Slasher.png",
+    "source": "fargo",
+    "category": "weapon"
+  },
   "Slime Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Slime_Staff.png",
     "source": "terraria",
     "category": "weapon"
-  },
-  "Slimy Saddle": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Slimy_Saddle.png",
-    "source": "terraria",
-    "category": "mount"
   },
   "Slimy Shield": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Slimy_Shield.png",
@@ -2305,8 +2735,28 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Solar Flare Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Flare_Breastplate.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Solar Flare Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Flare_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Solar Flare Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Flare_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Sonar Potion": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Sonar_Potion.png",
+    "source": "terraria",
+    "category": "accessory"
+  },
+  "Sorcerer Emblem": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Sorcerer_Emblem.png",
     "source": "terraria",
     "category": "accessory"
   },
@@ -2355,10 +2805,10 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
-  "Spectre Staff": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spectre_Staff.png",
+  "Spectre Mask": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spectre_Mask.png",
     "source": "terraria",
-    "category": "weapon"
+    "category": "armor"
   },
   "Specular Fish": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Specular_Fish.png",
@@ -2367,6 +2817,21 @@ window.SPRITES = {
   },
   "Spider Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spider_armor.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Spider Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spider_Breastplate.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Spider Enchantment": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Spider_Enchantment.png",
+    "source": "fargo",
+    "category": "enchantment"
+  },
+  "Spider Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spider_Greaves.png",
     "source": "terraria",
     "category": "armor"
   },
@@ -2395,6 +2860,16 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Spooky Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spooky_Breastplate.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Spooky Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spooky_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Spooky Wings": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spooky_Wings.png",
     "source": "terraria",
@@ -2407,6 +2882,21 @@ window.SPRITES = {
   },
   "Squire Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Squire_armor.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Squire's Great Helm": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Squire%27s_Great_Helm.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Squire's Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Squire%27s_Greaves.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Squire's Plating": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Squire%27s_Plating.png",
     "source": "terraria",
     "category": "armor"
   },
@@ -2460,10 +2950,30 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Stardust Cell Staff": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Stardust_Cell_Staff.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
   "Stardust Dragon Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Stardust_Dragon_Staff.png",
     "source": "terraria",
     "category": "weapon"
+  },
+  "Stardust Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Stardust_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Stardust Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Stardust_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Stardust Plate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Stardust_Plate.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Starfury": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Starfury.png",
@@ -2495,8 +3005,28 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
+  "Stynger Bolts": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Stynger_Bolts.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
   "Styx Armor": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Styx_armor.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Styx Chestplate": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Styx_Chestplate.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Styx Crown": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Styx_Crown.png",
+    "source": "fargo",
+    "category": "armor"
+  },
+  "Styx Leggings": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Styx_Leggings.png",
     "source": "fargo",
     "category": "armor"
   },
@@ -2665,6 +3195,16 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Tiki Pants": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Tiki_Pants.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Tiki Shirt": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Tiki_Shirt.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Tin Enchantment": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Tin_Enchantment.png",
     "source": "fargo",
@@ -2672,6 +3212,11 @@ window.SPRITES = {
   },
   "Titanium Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Titanium_armor.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Titanium Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Titanium_Breastplate.png",
     "source": "terraria",
     "category": "armor"
   },
@@ -2684,6 +3229,16 @@ window.SPRITES = {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Titanium_Enchantment.png",
     "source": "fargo",
     "category": "enchantment"
+  },
+  "Titanium Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Titanium_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Titanium Mask": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Titanium_Mask.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Titanium Repeater": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Titanium_Repeater.png",
@@ -2735,10 +3290,15 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
-  "Turtle Enchantment": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Turtle_Enchantment.png",
-    "source": "fargo",
-    "category": "enchantment"
+  "Turtle Leggings": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Turtle_Leggings.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Turtle Scale Mail": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Turtle_Scale_Mail.png",
+    "source": "terraria",
+    "category": "armor"
   },
   "Twilight Compendium": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Twilight_Compendium.png",
@@ -2765,6 +3325,21 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Valhalla Knight's Breastplate": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Valhalla_Knight%27s_Breastplate.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Valhalla Knight's Greaves": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Valhalla_Knight%27s_Greaves.png",
+    "source": "terraria",
+    "category": "armor"
+  },
+  "Valhalla Knight's Helm": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Valhalla_Knight%27s_Helm.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Vampire Frog Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Vampire_Frog_Staff.png",
     "source": "terraria",
@@ -2784,11 +3359,6 @@ window.SPRITES = {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Verdant_Doomsayer_Mask.png",
     "source": "fargo",
     "category": "accessory"
-  },
-  "Vilethorn": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Vilethorn.png",
-    "source": "terraria",
-    "category": "weapon"
   },
   "Vineslinger": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Vineslinger.png",
@@ -2822,6 +3392,11 @@ window.SPRITES = {
   },
   "Warmth Potion": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Warmth_Potion.png",
+    "source": "terraria",
+    "category": "accessory"
+  },
+  "Warrior Emblem": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Warrior_Emblem.png",
     "source": "terraria",
     "category": "accessory"
   },
@@ -2865,13 +3440,13 @@ window.SPRITES = {
     "source": "terraria",
     "category": "accessory"
   },
-  "Wyvern Feather": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Wyvern_Feather.png",
-    "source": "fargo",
-    "category": "accessory"
-  },
   "Xeno Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Xeno_Staff.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Xenopopper": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Xenopopper.png",
     "source": "terraria",
     "category": "weapon"
   },

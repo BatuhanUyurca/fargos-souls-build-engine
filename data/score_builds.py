@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Terraria Fargo's Souls Mod 2.0 (Returnal) — v4.2 Real-Stat Scoring Engine
+Terraria Fargo's Souls Mod 2.0 (Returnal) — v7 Real-Stat Scoring Engine
 =============================================================================================
 Pure Terraria 1.4.4.9 + Fargo's Souls Mod 2.0 (Returnal) + Fargo's Mutant Mod (NO Calamity).
 
@@ -17,6 +17,9 @@ Where the numbers come from (see data/v4-degisiklikler.md):
   - TAHMİN : representative boss hit damage, hits per use (`proj`), pierce/homing factors, uptimes and every `effect_dps`.
 Scores are therefore a comparison aid, not a measurement: `close_options` lists the classes
 that would win if one hits-per-use estimate were 25% off.
+
+Score = kill speed (45) + chance to survive the target time (45) + debuff immunity (10), see evaluate_v3.
+Weapons, armor and accessories are searched separately for each difficulty.
 
 DPS, EHP, mobility and sustain are computed from the equipped weapons, armor and accessories;
 no build has a hand-set rating, and the result does not depend on candidate order.
@@ -37,7 +40,9 @@ import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field, replace
-from typing import Dict, List, Optional, Sequence, Tuple
+from functools import lru_cache
+from itertools import permutations, product
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 
 # ---------------------------------------------------------------------------
@@ -159,13 +164,13 @@ def effective_dr(dr_raw: float, is_eternity: bool) -> float:
       - Classic / Expert (Eternity OFF): vanilla additive DR (capped at 95% sanity).
       - Eternity / Masochist (Eternity ON): NO 75% hard cap; past 15% DR:
             dr_eff = 1 - 0.85 ** (dr_raw / 0.15)
+      - Negative DR is not clamped in either mode: you take more damage.
     """
-    dr = max(0.0, dr_raw)
     if not is_eternity:
-        return min(0.95, dr)
-    if dr < 0.15:
-        return dr
-    return 1.0 - (0.85 ** (dr / 0.15))
+        return min(0.95, dr_raw)
+    if dr_raw < 0.15:
+        return dr_raw
+    return 1.0 - (0.85 ** (dr_raw / 0.15))
 
 
 # ---------------------------------------------------------------------------
@@ -356,7 +361,7 @@ SUPPORT_ONLY_WEAPONS = set(DEBUFF_SUPPORT)  # minions and sentries are added bel
 #   et_dmg: verified 2.0 Eternity damage multiplier (EModeItemBalance.cs)
 #   et_spd: verified 2.0 Eternity speed multiplier (EModeItemBalance.cs)
 #   adam_ex: True if exempt from Adamantite Enchantment fire rate (1.4.4 swords, spears, whips, minions)
-#   dot: True if heavily DoT-reliant (penalized on Champion of Life)
+#   dot: True if the damage counted here is itself a debuff (halved on Champion of Life); ÖLÇÜM values hold direct hits only
 
 # Vanilla dmg/crit/use were read from tModLoader.dll (1.4.4.9). `use` is ticks per swing or volley.
 # For flails dmg is the thrown hit (2x base). For minions and held guns `use` is the hit interval (TAHMİN).
@@ -364,14 +369,14 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
     # v6: missing vanilla weapons
     "Flower of Fire": {"dmg": 48, "use": 16, "proj": 0.86, "cls": "Magic", "homing": 0.0, "pierce": 1.0, "mana": 12},  # ÖLÇÜM
     "Chain Guillotines": {"dmg": 59, "use": 14, "proj": 0.97, "cls": "Melee", "homing": 0.0, "pierce": 1.15},  # ÖLÇÜM
-    "Obsidian Swordfish": {"dmg": 70, "use": 20, "proj": 1.61, "cls": "Melee", "homing": 0.0, "pierce": 1.3, "crit": 0.24, "adam_ex": True},  # ÖLÇÜM
+    "Obsidian Swordfish": {"dmg": 70, "use": 20, "proj": 1.61, "cls": "Melee", "homing": 0.0, "pierce": 1.3, "crit": 0.24, "et_dmg": 0.93, "adam_ex": True},  # ÖLÇÜM; et_dmg TAHMİN: KOD SpearRework.cs, Eternity'de savuruşta tek vuruş 1.5x
     "Titanium Repeater": {"dmg": 43, "use": 17, "proj": 1.39, "cls": "Ranged", "homing": 0.0, "ammo": 13, "pierce": 1.3},  # ÖLÇÜM
     "Magic Dagger": {"dmg": 35, "use": 8, "proj": 1.03, "cls": "Magic", "homing": 0.0, "pierce": 1.0, "mana": 6},  # ÖLÇÜM
     "Flower of Frost": {"dmg": 60, "use": 12, "proj": 0.93, "cls": "Magic", "homing": 0.0, "pierce": 1.0, "mana": 11},  # ÖLÇÜM
     "Death Sickle": {"dmg": 57, "use": 24, "proj": 2.14, "cls": "Melee", "homing": 0.0, "pierce": 1.5},  # ÖLÇÜM
     "Ghastly Glaive": {"dmg": 45, "use": 27, "proj": 1.68, "cls": "Melee", "homing": 0.0, "pierce": 1.3, "et_dmg": 1.55, "adam_ex": True},  # ÖLÇÜM
     "Tome of Infinite Wisdom": {"dmg": 36, "use": 25, "proj": 4.03, "cls": "Magic", "homing": 0.0, "pierce": 1.3, "et_dmg": 1.1, "mana": 15},  # ÖLÇÜM
-    "Chlorophyte Partisan": {"dmg": 49, "use": 23, "proj": 2.09, "cls": "Melee", "homing": 0.0, "pierce": 1.4, "adam_ex": True},  # ÖLÇÜM
+    "Chlorophyte Partisan": {"dmg": 49, "use": 23, "proj": 2.09, "cls": "Melee", "homing": 0.0, "pierce": 1.4, "et_dmg": 1.24, "adam_ex": True},  # ÖLÇÜM; et_dmg TAHMİN: KOD SpearRework.cs, Eternity'de savuruşta tek vuruş 1.5x
     "Venom Staff": {"dmg": 44, "use": 30, "proj": 4.61, "cls": "Magic", "homing": 0.0, "pierce": 1.4, "mana": 25},  # ÖLÇÜM
     "Seedler": {"dmg": 50, "use": 22, "proj": 4.33, "cls": "Melee", "homing": 0.0, "pierce": 1.2},  # ÖLÇÜM
     "Nail Gun": {"dmg": 85, "use": 15, "proj": 1.31, "cls": "Ranged", "homing": 0.0, "ammo": 30, "pierce": 1.2},  # ÖLÇÜM
@@ -390,7 +395,7 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
     "Blade of Grass": {"dmg": 18, "use": 20, "proj": 1.0, "cls": "Melee", "homing": 0.0, "pierce": 1.25, "adam_ex": True},  # KOD: savuruş başına 1 temas; TAHMİN
     "Starfury": {"dmg": 25, "use": 20, "proj": 0.74, "cls": "Melee", "homing": 0.15, "pierce": 1.15, "et_dmg": 0.8},  # ÖLÇÜM
     "Leash of Cthulhu": {"dmg": 250, "use": 44, "proj": 4.7, "cls": "Melee", "homing": 0.25, "pierce": 1.4, "adam_ex": True},  # KOD: Items/Weapons/SwarmDrops/LeashofCthulhu.cs; TAHMİN proj/homing/pierce
-    "The Rotted Fork": {"dmg": 17, "use": 31, "proj": 0.88, "cls": "Melee", "homing": 0.0, "pierce": 1.55, "adam_ex": True},  # ÖLÇÜM
+    "The Rotted Fork": {"dmg": 17, "use": 31, "proj": 0.88, "cls": "Melee", "homing": 0.0, "pierce": 1.55, "et_dmg": 1.5, "adam_ex": True},  # ÖLÇÜM; et_dmg TAHMİN: KOD SpearRework.cs, Eternity'de savuruşta tek vuruş 1.5x
     "Volcano":                 {"dmg": 40,  "use": 40, "proj": 1.7, "cls": "Melee",  "homing": 0.0,  "pierce": 1.50, "adam_ex": True},
     "Sunfury": {"dmg": 64, "use": 45, "proj": 1.2, "cls": "Melee", "homing": 0.0, "pierce": 1.45, "adam_ex": True, "crit": 0.11},  # TAHMİN proj (fırlat-çek döngüsü)
     "Night's Edge": {"dmg": 40, "use": 25, "proj": 0.96, "cls": "Melee", "homing": 0.1, "pierce": 1.65, "adam_ex": True},  # ÖLÇÜM
@@ -425,7 +430,7 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
     "The Dicer": {"dmg": 60, "use": 15, "proj": 1.4, "cls": "Melee", "homing": 0.4, "pierce": 1.35, "adam_ex": True},  # KOD: Items/Weapons/BossDrops/Dicer.cs; TAHMİN proj/homing/pierce
     "Influx Waver": {"dmg": 100, "use": 20, "proj": 3.03, "cls": "Melee", "pierce": 1.25},  # ÖLÇÜM
     "Vampire Knives": {"dmg": 29, "use": 16, "proj": 4.75, "cls": "Melee", "pierce": 1.05},  # ÖLÇÜM
-    "Daybreak": {"dmg": 150, "use": 16, "proj": 1.02, "cls": "Melee", "dot": True, "adam_ex": True},  # ÖLÇÜM
+    "Daybreak": {"dmg": 150, "use": 16, "proj": 1.02, "cls": "Melee", "adam_ex": True},  # ÖLÇÜM
     "Solar Eruption": {"dmg": 105, "use": 20, "proj": 2.46, "cls": "Melee", "pierce": 1.75, "et_dmg": 1.25, "adam_ex": True},  # ÖLÇÜM; 2.0 +25% buff!
     # Hardmode Ranged
     "Dart Rifle":              {"dmg": 52,  "use": 38, "proj": 2.6, "cls": "Ranged", "ammo": 10, "pierce": 1.35},
@@ -481,7 +486,7 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
     "Sanguine Staff": {"dmg": 35, "use": 65.93, "proj": 1.0, "cls": "Summon", "homing": 1.0, "adam_ex": True, "minion": True},  # ÖLÇÜM
     "Raven Staff": {"dmg": 55, "use": 28.57, "proj": 1.0, "cls": "Summon", "homing": 0.95, "adam_ex": True, "minion": True, "cap": 4.2},  # ÖLÇÜM
     "Xeno Staff": {"dmg": 36, "use": 27.27, "proj": 1.0, "cls": "Summon", "homing": 1.0, "et_dmg": 0.7, "adam_ex": True, "minion": True},  # ÖLÇÜM
-    "Stardust Cell Staff": {"dmg": 60, "use": 40.0, "proj": 1.0, "cls": "Summon", "homing": 0.95, "dot": True, "adam_ex": True, "minion": True},  # ÖLÇÜM
+    "Stardust Cell Staff": {"dmg": 60, "use": 40.0, "proj": 1.0, "cls": "Summon", "homing": 0.95, "adam_ex": True, "minion": True},  # ÖLÇÜM
     "Houndius Shootius": {"dmg": 24, "use": 100.0, "proj": 1.0, "cls": "Summon", "homing": 0.7, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM
     "Nimbus Rod":              {"dmg": 30,  "use": 22, "proj": 1.5, "cls": "Magic",  "pierce": 1.60},
     "Golden Shower":           {"dmg": 30,  "use": 18, "proj": 1.0, "cls": "Magic", "mana": 7,  "apen": 15},
@@ -555,6 +560,16 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
     "Magical Harp": {"dmg": 42, "use": 12, "proj": 1.1, "cls": "Magic", "mana": 5, "pierce": 1.35},  # TAHMİN proj
     "Spider Staff": {"dmg": 26, "use": 30.0, "proj": 1.0, "cls": "Summon", "homing": 0.75, "adam_ex": True, "minion": True, "cap": 6.0},  # TAHMİN sürü hızı
     "Queen Spider Staff": {"dmg": 26, "use": 23.08, "proj": 1.0, "cls": "Summon", "homing": 0.6, "pierce": 1.1, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM
+    # Old One's Army sentries, sold by the Tavernkeep. Lightning Aura is missing: it never hits in the headless run (DOĞRULANMADI)
+    "Ballista Rod": {"dmg": 30, "use": 187.5, "proj": 1.0, "cls": "Summon", "homing": 0.6, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM
+    "Ballista Cane": {"dmg": 74, "use": 187.5, "proj": 1.0, "cls": "Summon", "homing": 0.6, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM
+    "Ballista Staff": {"dmg": 156, "use": 187.5, "proj": 1.0, "cls": "Summon", "homing": 0.6, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM
+    "Flameburst Rod": {"dmg": 17, "use": 113, "proj": 1.0, "cls": "Summon", "homing": 0.6, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM
+    "Flameburst Cane": {"dmg": 42, "use": 113, "proj": 1.0, "cls": "Summon", "homing": 0.6, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM
+    "Flameburst Staff": {"dmg": 88, "use": 95, "proj": 1.0, "cls": "Summon", "homing": 0.6, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM
+    "Explosive Trap Rod": {"dmg": 24, "use": 88.2, "proj": 0.35, "cls": "Summon", "homing": 0.1, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM; proj TAHMİN: boss menzilde kaldığı sürece
+    "Explosive Trap Cane": {"dmg": 59, "use": 88.2, "proj": 0.35, "cls": "Summon", "homing": 0.1, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM; proj TAHMİN: boss menzilde kaldığı sürece
+    "Explosive Trap Staff": {"dmg": 126, "use": 88.2, "proj": 0.35, "cls": "Summon", "homing": 0.1, "adam_ex": True, "minion": True, "sentry": True},  # ÖLÇÜM; proj TAHMİN: boss menzilde kaldığı sürece
     "Pirate Staff": {"dmg": 40, "use": 46.15, "proj": 1.0, "cls": "Summon", "homing": 0.7, "adam_ex": True, "minion": True, "cap": 4.0},  # ÖLÇÜM
     "Optic Staff": {"dmg": 24, "use": 36.36, "proj": 1.0, "cls": "Summon", "homing": 0.9, "adam_ex": True, "minion": True, "slots": 0.5, "cap": 6.0},  # ÖLÇÜM
     "The Eye of Cthulhu": {"dmg": 115, "use": 10, "proj": 0.96, "cls": "Melee", "pierce": 1.25, "adam_ex": True},  # ÖLÇÜM
@@ -564,7 +579,7 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
     "Scourge of the Corruptor": {"dmg": 70, "use": 20, "proj": 3.42, "cls": "Melee", "homing": 0.6, "pierce": 1.25},  # ÖLÇÜM
     "The Horseman's Blade": {"dmg": 150, "use": 26, "proj": 1.49, "cls": "Melee", "homing": 0.2, "pierce": 1.3, "adam_ex": True},  # ÖLÇÜM
     "Christmas Tree Sword": {"dmg": 86, "use": 22, "proj": 3.09, "cls": "Melee", "pierce": 1.15},  # ÖLÇÜM
-    "North Pole": {"dmg": 80, "use": 30, "proj": 2.64, "cls": "Melee", "pierce": 1.4, "adam_ex": True},  # ÖLÇÜM
+    "North Pole": {"dmg": 80, "use": 30, "proj": 2.64, "cls": "Melee", "pierce": 1.4, "et_dmg": 1.19, "adam_ex": True},  # ÖLÇÜM; et_dmg TAHMİN: KOD SpearRework.cs, Eternity'de savuruşta tek vuruş 1.5x
     "Possessed Hatchet": {"dmg": 80, "use": 14, "proj": 1.02, "cls": "Melee", "homing": 0.8, "pierce": 1.2, "et_dmg": 1.3},  # ÖLÇÜM
     "Golem Fist": {"dmg": 90, "use": 24, "proj": 1.74, "cls": "Melee", "pierce": 1.05, "et_dmg": 1.7},  # ÖLÇÜM
     "Flying Dragon": {"dmg": 180, "use": 19, "proj": 1.09, "cls": "Melee", "pierce": 1.4},  # ÖLÇÜM
@@ -673,6 +688,7 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
 ARMOR_DB: Dict[str, Dict[str, object]] = {
     # Vanilla rows: OYUN (Player.GrabArmorBonuses / UpdateArmorSets of tModLoader.dll, full set with set bonus).
     # by_cls: sets with one helmet per class; each entry already includes the bonuses of the body and legs.
+    # all_cls: the part of those that the body and legs give to every class (OYUN, measured without a helmet).
     # Pre-Hardmode
     "Platinum Armor": {"def": 20},
     "Gladiator Armor":         {"def": 16, "kb_imm": 1.0},
@@ -686,7 +702,7 @@ ARMOR_DB: Dict[str, Dict[str, object]] = {
     "Necro Armor": {"def": 19, "dmg": 0.15, "crit": 0.10, "cls": "Ranged"},
     "Obsidian Armor": {"def": 15, "dmg": 0.31, "atk_spd": 0.15, "minions": 1, "cls": "Summon"},
     "Molten Armor": {"def": 25, "dmg": 0.17, "crit": 0.07, "atk_spd": 0.07, "cls": "Melee"},
-    "Nekomi Armor": {"def": 17, "dmg": 0.07, "crit": 0.07, "dr": 0.04, "minions": 2, "mobility": 0.5, "effect_dps": 15},  # KOD; effect_dps TAHMİN
+    "Nekomi Armor": {"def": 17, "dmg": 0.07, "crit": 0.07, "dr": 0.04, "minions": 2, "mobility": 0.5, "effect_dps": 22},  # KOD; effect_dps TAHMİN
     "Adept Armor": {"def": 15, "dmg": 0.29, "crit": 0.15, "cls": "Summon"},  # KOD: Armor/Adept/AdeptGlasses.cs (TAHMİN: crit)
     "Explorer Armor": {"def": 7, "regen": 0.6, "mobility": 0.3},  # KOD: Armor/Explorer/ExplorerBoots.cs (TAHMİN: regen, mobility)
     "Bramblemage Armor": {"def": 15, "dmg": 0.14, "effect_dps": 18, "cls": "Magic"},  # KOD: Armor/BrambleBattlemage/BrambleBattlemageHat.cs (TAHMİN: effect_dps)
@@ -694,16 +710,16 @@ ARMOR_DB: Dict[str, Dict[str, object]] = {
     # Hardmode
     "Spider Armor": {"def": 20, "dmg": 0.28, "minions": 3, "cls": "Summon"},
     "Forbidden Armor": {"def": 26, "dmg": 0.25, "minions": 2, "cls": "Magic+Summon"},
-    "Cobalt Armor": {"by_cls": {"Melee": {"helmet": "Cobalt Helmet", "def": 32, "dmg": 0.18, "crit": 0.05, "atk_spd": 0.15}, "Ranged": {"helmet": "Cobalt Mask", "def": 23, "dmg": 0.13, "crit": 0.15}, "Magic": {"helmet": "Cobalt Hat", "def": 21, "dmg": 0.13, "crit": 0.14}}},
-    "Palladium Armor": {"regen": 2.0, "by_cls": {"Melee": {"helmet": "Palladium Mask", "def": 32, "dmg": 0.17, "crit": 0.03, "atk_spd": 0.12}, "Ranged": {"helmet": "Palladium Helmet", "def": 23, "dmg": 0.14, "crit": 0.12}, "Magic": {"helmet": "Palladium Headgear", "def": 21, "dmg": 0.14, "crit": 0.12}}},  # set: vuruşta hızlı can yenileme; regen TAHMİN
-    "Mythril Armor": {"by_cls": {"Melee": {"helmet": "Mythril Helmet", "def": 37, "dmg": 0.17, "crit": 0.28}, "Ranged": {"helmet": "Mythril Hat", "def": 27, "dmg": 0.19, "crit": 0.17}, "Magic": {"helmet": "Mythril Hood", "def": 24, "dmg": 0.22, "crit": 0.1}}},
-    "Orichalcum Armor": {"effect_dps": 35, "by_cls": {"Melee": {"helmet": "Orichalcum Mask", "def": 42, "dmg": 0.19, "crit": 0.06, "atk_spd": 0.11}, "Ranged": {"helmet": "Orichalcum Helmet", "def": 30, "dmg": 0.08, "crit": 0.21}, "Magic": {"helmet": "Orichalcum Headgear", "def": 27, "dmg": 0.08, "crit": 0.24}}},  # set: yaprak 36 hasar, en çok 3/sn; effect_dps TAHMİN
-    "Adamantite Armor": {"by_cls": {"Melee": {"helmet": "Adamantite Helmet", "def": 50, "dmg": 0.22, "crit": 0.14, "atk_spd": 0.2}, "Ranged": {"helmet": "Adamantite Mask", "def": 36, "dmg": 0.22, "crit": 0.17}, "Magic": {"helmet": "Adamantite Headgear", "def": 32, "dmg": 0.2, "crit": 0.19}}},
-    "Titanium Armor": {"by_cls": {"Melee": {"helmet": "Titanium Mask", "def": 49, "dmg": 0.16, "crit": 0.15, "atk_spd": 0.09}, "Ranged": {"helmet": "Titanium Helmet", "def": 34, "dmg": 0.23, "crit": 0.13}, "Magic": {"helmet": "Titanium Headgear", "def": 30, "dmg": 0.23, "crit": 0.13}}},
+    "Cobalt Armor": {"all_cls": {"dmg": 0.03, "crit": 0.05}, "by_cls": {"Melee": {"helmet": "Cobalt Helmet", "def": 32, "dmg": 0.18, "crit": 0.05, "atk_spd": 0.15}, "Ranged": {"helmet": "Cobalt Mask", "def": 23, "dmg": 0.13, "crit": 0.15}, "Magic": {"helmet": "Cobalt Hat", "def": 21, "dmg": 0.13, "crit": 0.14}}},
+    "Palladium Armor": {"all_cls": {"dmg": 0.05, "crit": 0.03}, "regen": 2.0, "by_cls": {"Melee": {"helmet": "Palladium Mask", "def": 32, "dmg": 0.17, "crit": 0.03, "atk_spd": 0.12}, "Ranged": {"helmet": "Palladium Helmet", "def": 23, "dmg": 0.14, "crit": 0.12}, "Magic": {"helmet": "Palladium Headgear", "def": 21, "dmg": 0.14, "crit": 0.12}}},  # set: vuruşta hızlı can yenileme; regen TAHMİN
+    "Mythril Armor": {"all_cls": {"dmg": 0.07, "crit": 0.1}, "by_cls": {"Melee": {"helmet": "Mythril Helmet", "def": 37, "dmg": 0.17, "crit": 0.28}, "Ranged": {"helmet": "Mythril Hat", "def": 27, "dmg": 0.19, "crit": 0.17}, "Magic": {"helmet": "Mythril Hood", "def": 24, "dmg": 0.22, "crit": 0.1}}},
+    "Orichalcum Armor": {"all_cls": {"dmg": 0.08, "crit": 0.06}, "effect_dps": 35, "by_cls": {"Melee": {"helmet": "Orichalcum Mask", "def": 42, "dmg": 0.19, "crit": 0.06, "atk_spd": 0.11}, "Ranged": {"helmet": "Orichalcum Helmet", "def": 30, "dmg": 0.08, "crit": 0.21}, "Magic": {"helmet": "Orichalcum Headgear", "def": 27, "dmg": 0.08, "crit": 0.24}}},  # set: yaprak 36 hasar, en çok 3/sn; effect_dps TAHMİN
+    "Adamantite Armor": {"all_cls": {"dmg": 0.08, "crit": 0.07}, "by_cls": {"Melee": {"helmet": "Adamantite Helmet", "def": 50, "dmg": 0.22, "crit": 0.14, "atk_spd": 0.2}, "Ranged": {"helmet": "Adamantite Mask", "def": 36, "dmg": 0.22, "crit": 0.17}, "Magic": {"helmet": "Adamantite Headgear", "def": 32, "dmg": 0.2, "crit": 0.19}}},
+    "Titanium Armor": {"all_cls": {"dmg": 0.07, "crit": 0.06}, "by_cls": {"Melee": {"helmet": "Titanium Mask", "def": 49, "dmg": 0.16, "crit": 0.15, "atk_spd": 0.09}, "Ranged": {"helmet": "Titanium Helmet", "def": 34, "dmg": 0.23, "crit": 0.13}, "Magic": {"helmet": "Titanium Headgear", "def": 30, "dmg": 0.23, "crit": 0.13}}},
     "Frost Armor": {"def": 43, "dmg": 0.26, "crit": 0.11, "atk_spd_Melee": 0.1, "cls": "Melee+Ranged"},
     "Crystal Assassin Armor": {"def": 36, "dmg": 0.15, "crit": 0.15, "atk_spd_Melee": 0.1, "mobility": 0.4},
-    "Hallowed Armor": {"dodge": 0.12, "mobility": 0.4, "et_bonus": {"dodge": -0.04}, "by_cls": {"Melee": {"helmet": "Hallowed Mask", "def": 50, "dmg": 0.17, "crit": 0.17, "atk_spd": 0.1}, "Ranged": {"helmet": "Hallowed Helmet", "def": 35, "dmg": 0.22, "crit": 0.15}, "Magic": {"helmet": "Hallowed Headgear", "def": 31, "dmg": 0.19, "crit": 0.19}, "Summon": {"helmet": "Hallowed Hood", "def": 27, "dmg": 0.17, "minions": 3}}},  # dodge ortalaması TAHMİN
-    "Chlorophyte Armor": {"effect_dps": 70, "by_cls": {"Melee": {"helmet": "Chlorophyte Mask", "def": 51, "dmg": 0.21, "crit": 0.21, "dr": 0.05}, "Ranged": {"helmet": "Chlorophyte Helmet", "def": 44, "dmg": 0.21, "crit": 0.15}, "Magic": {"helmet": "Chlorophyte Headgear", "def": 38, "dmg": 0.21, "crit": 0.15}}},  # set: yaprak kristali; effect_dps TAHMİN
+    "Hallowed Armor": {"all_cls": {"dmg": 0.07, "crit": 0.07}, "dodge": 0.12, "mobility": 0.4, "et_bonus": {"dodge": -0.04}, "by_cls": {"Melee": {"helmet": "Hallowed Mask", "def": 50, "dmg": 0.17, "crit": 0.17, "atk_spd": 0.1}, "Ranged": {"helmet": "Hallowed Helmet", "def": 35, "dmg": 0.22, "crit": 0.15}, "Magic": {"helmet": "Hallowed Headgear", "def": 31, "dmg": 0.19, "crit": 0.19}, "Summon": {"helmet": "Hallowed Hood", "def": 27, "dmg": 0.17, "minions": 3}}},  # dodge ortalaması TAHMİN
+    "Chlorophyte Armor": {"all_cls": {"dmg": 0.05, "crit": 0.15}, "effect_dps": 70, "by_cls": {"Melee": {"helmet": "Chlorophyte Mask", "def": 51, "dmg": 0.21, "crit": 0.21, "dr": 0.05}, "Ranged": {"helmet": "Chlorophyte Helmet", "def": 44, "dmg": 0.21, "crit": 0.15}, "Magic": {"helmet": "Chlorophyte Headgear", "def": 38, "dmg": 0.21, "crit": 0.15}}},  # set: yaprak kristali; effect_dps TAHMİN
     "Squire Armor": {"def": 58, "regen": 2.0, "sentries": 1, "dmg_Melee": 0.15, "crit_Melee": 0.15, "dmg_Summon": 0.3, "cls": "Melee+Summon"},
     "Monk Armor": {"def": 46, "sentries": 1, "dmg_Melee": 0.2, "crit_Melee": 0.15, "atk_spd_Melee": 0.2, "dmg_Summon": 0.3, "cls": "Melee+Summon"},
     "Huntress Armor": {"def": 36, "sentries": 1, "dmg_Ranged": 0.2, "crit_Ranged": 0.1, "dmg_Summon": 0.3, "cls": "Ranged+Summon"},
@@ -729,6 +745,249 @@ ARMOR_DB: Dict[str, Dict[str, object]] = {
     "Eridanus Armor": {"def": 70, "dmg": 0.35, "crit": 0.30, "dr": 0.04, "minions": 4, "effect_dps": 600, "rotation": {"dmg": 0.55, "crit": 0.20, "atk_spd": 0.30}},  # KOD; effect_dps (300 tabanlı minyon) TAHMİN
     "Styx Armor": {"def": 75, "dmg": 0.55, "crit": 0.30, "dr": 0.04, "minions": 3, "effect_dps": 800},  # KOD; effect_dps TAHMİN; DR jetonları Anabasis Cell satırında
 }
+
+
+# (helmets, body, legs) of every ARMOR_DB set; with by_cls the helmets are in the same order
+ARMOR_SETS: Dict[str, Tuple[Tuple[str, ...], str, str]] = {
+    "Platinum Armor": (("Platinum Helmet",), "Platinum Chainmail", "Platinum Greaves"),
+    "Gladiator Armor": (("Gladiator Helmet",), "Gladiator Breastplate", "Gladiator Leggings"),
+    "Ninja Armor": (("Ninja Hood",), "Ninja Shirt", "Ninja Pants"),
+    "Shadow Armor": (("Shadow Helmet",), "Shadow Scalemail", "Shadow Greaves"),
+    "Meteor Armor": (("Meteor Helmet",), "Meteor Suit", "Meteor Leggings"),
+    "Fossil Armor": (("Fossil Helmet",), "Fossil Plate", "Fossil Greaves"),
+    "Bee Armor": (("Bee Headgear",), "Bee Breastplate", "Bee Greaves"),
+    "Jungle Armor": (("Jungle Hat",), "Jungle Shirt", "Jungle Pants"),
+    "Crimson Armor": (("Crimson Helmet",), "Crimson Scalemail", "Crimson Greaves"),
+    "Necro Armor": (("Necro Helmet",), "Necro Breastplate", "Necro Greaves"),
+    "Obsidian Armor": (("Obsidian Outlaw Hat",), "Obsidian Longcoat", "Obsidian Pants"),
+    "Molten Armor": (("Molten Helmet",), "Molten Breastplate", "Molten Greaves"),
+    "Spider Armor": (("Spider Mask",), "Spider Breastplate", "Spider Greaves"),
+    "Forbidden Armor": (("Forbidden Mask",), "Forbidden Robes", "Forbidden Treads"),
+    "Cobalt Armor": (("Cobalt Helmet", "Cobalt Mask", "Cobalt Hat"), "Cobalt Breastplate", "Cobalt Leggings"),
+    "Palladium Armor": (("Palladium Mask", "Palladium Helmet", "Palladium Headgear"), "Palladium Breastplate", "Palladium Leggings"),
+    "Mythril Armor": (("Mythril Helmet", "Mythril Hat", "Mythril Hood"), "Mythril Chainmail", "Mythril Greaves"),
+    "Orichalcum Armor": (("Orichalcum Mask", "Orichalcum Helmet", "Orichalcum Headgear"), "Orichalcum Breastplate", "Orichalcum Leggings"),
+    "Adamantite Armor": (("Adamantite Helmet", "Adamantite Mask", "Adamantite Headgear"), "Adamantite Breastplate", "Adamantite Leggings"),
+    "Titanium Armor": (("Titanium Mask", "Titanium Helmet", "Titanium Headgear"), "Titanium Breastplate", "Titanium Leggings"),
+    "Frost Armor": (("Frost Helmet",), "Frost Breastplate", "Frost Leggings"),
+    "Crystal Assassin Armor": (("Crystal Assassin Hood",), "Crystal Assassin Shirt", "Crystal Assassin Pants"),
+    "Hallowed Armor": (("Hallowed Mask", "Hallowed Helmet", "Hallowed Headgear", "Hallowed Hood"), "Hallowed Plate Mail", "Hallowed Greaves"),
+    "Chlorophyte Armor": (("Chlorophyte Mask", "Chlorophyte Helmet", "Chlorophyte Headgear"), "Chlorophyte Plate Mail", "Chlorophyte Greaves"),
+    "Squire Armor": (("Squire's Great Helm",), "Squire's Plating", "Squire's Greaves"),
+    "Monk Armor": (("Monk's Bushy Brow Bald Cap",), "Monk's Shirt", "Monk's Pants"),
+    "Huntress Armor": (("Huntress's Wig",), "Huntress's Jerkin", "Huntress's Pants"),
+    "Apprentice Armor": (("Apprentice's Hat",), "Apprentice's Robe", "Apprentice's Trousers"),
+    "Turtle Armor": (("Turtle Helmet",), "Turtle Scale Mail", "Turtle Leggings"),
+    "Tiki Armor": (("Tiki Mask",), "Tiki Shirt", "Tiki Pants"),
+    "Shroomite Armor": (("Shroomite Headgear", "Shroomite Mask", "Shroomite Helmet"), "Shroomite Breastplate", "Shroomite Leggings"),
+    "Spectre Armor": (("Spectre Mask",), "Spectre Robe", "Spectre Pants"),
+    "Spooky Armor": (("Spooky Helmet",), "Spooky Breastplate", "Spooky Leggings"),
+    "Beetle Armor": (("Beetle Helmet",), "Beetle Shell", "Beetle Leggings"),
+    "Beetle Scale Armor": (("Beetle Helmet",), "Beetle Scale Mail", "Beetle Leggings"),
+    "Valhalla Knight Armor": (("Valhalla Knight's Helm",), "Valhalla Knight's Breastplate", "Valhalla Knight's Greaves"),
+    "Shinobi Infiltrator Armor": (("Shinobi Infiltrator's Helmet",), "Shinobi Infiltrator's Torso", "Shinobi Infiltrator's Pants"),
+    "Red Riding Armor": (("Red Riding Hood",), "Red Riding Dress", "Red Riding Leggings"),
+    "Dark Artist Armor": (("Dark Artist's Hat",), "Dark Artist's Robes", "Dark Artist's Leggings"),
+    "Solar Flare Armor": (("Solar Flare Helmet",), "Solar Flare Breastplate", "Solar Flare Leggings"),
+    "Vortex Armor": (("Vortex Helmet",), "Vortex Breastplate", "Vortex Leggings"),
+    "Nebula Armor": (("Nebula Helmet",), "Nebula Breastplate", "Nebula Leggings"),
+    "Stardust Armor": (("Stardust Helmet",), "Stardust Plate", "Stardust Leggings"),
+    "Nekomi Armor": (("Nekomi Hood",), "Nekomi Dress", "Nekomi Skirt"),
+    "Adept Armor": (("Adept Glasses",), "Adept Robe", "Adept Leggings"),
+    "Explorer Armor": (("Explorer Hat",), "Explorer Vest", "Explorer Boots"),
+    "Bramblemage Armor": (("Bramblemage Hat",), "Bramblemage Robe", "Bramblemage Leggings"),
+    "Squirreltech Armor": (("Squirreltech Helmet",), "Squirreltech Breastplate", "Squirreltech Greaves"),
+    "Gaia Armor": (("Gaia Helmet",), "Gaia Plate", "Gaia Greaves"),
+    "Eridanus Armor": (("Cosmic Hat",), "Cosmic Battleplate", "Cosmic Starstompers"),
+    "Styx Armor": (("Styx Crown",), "Styx Chestplate", "Styx Leggings"),
+    "Gaia Offense Armor": (("Gaia Helmet",), "Gaia Plate", "Gaia Greaves"),
+}
+# One piece without any set bonus. Vanilla: OYUN (Player.GrantArmorBenefits), Fargo: KOD Content/Items/Armor/**. Move speed is left out, as for most sets above.
+ARMOR_PIECES: Tuple[Dict[str, Dict[str, float]], ...] = (
+    {  # helmets
+        "Platinum Helmet": {"def": 5},
+        "Gladiator Helmet": {"def": 5},
+        "Ninja Hood": {"def": 2, "crit": 0.03},
+        "Shadow Helmet": {"def": 6, "crit": 0.05},
+        "Meteor Helmet": {"def": 5, "dmg_Magic": 0.09},
+        "Fossil Helmet": {"def": 4, "crit_Ranged": 0.04},
+        "Bee Headgear": {"def": 4, "minions": 1, "dmg_Summon": 0.04},
+        "Jungle Hat": {"def": 5, "crit_Magic": 0.06},
+        "Crimson Helmet": {"def": 6, "dmg": 0.03},
+        "Necro Helmet": {"def": 6, "dmg_Ranged": 0.05},
+        "Obsidian Outlaw Hat": {"def": 4, "dmg_Summon": 0.08},
+        "Molten Helmet": {"def": 8, "crit_Melee": 0.07},
+        "Spider Mask": {"def": 5, "minions": 1, "dmg_Summon": 0.05},
+        "Forbidden Mask": {"def": 6, "dmg_Magic": 0.15, "dmg_Summon": 0.15},
+        "Cobalt Helmet": {"def": 14, "dmg_Melee": 0.15},
+        "Cobalt Mask": {"def": 5, "dmg_Ranged": 0.1, "crit_Ranged": 0.1},
+        "Cobalt Hat": {"def": 3, "dmg_Magic": 0.1, "crit_Magic": 0.09},
+        "Palladium Mask": {"def": 14, "dmg_Melee": 0.12, "atk_spd_Melee": 0.12},
+        "Palladium Helmet": {"def": 5, "dmg_Ranged": 0.09, "crit_Ranged": 0.09},
+        "Palladium Headgear": {"def": 3, "dmg_Magic": 0.09, "crit_Magic": 0.09},
+        "Mythril Helmet": {"def": 16, "dmg_Melee": 0.1, "crit_Melee": 0.08},
+        "Mythril Hat": {"def": 6, "dmg_Ranged": 0.12, "crit_Ranged": 0.07},
+        "Mythril Hood": {"def": 3, "dmg_Magic": 0.15},
+        "Orichalcum Mask": {"def": 19, "dmg_Melee": 0.11, "atk_spd_Melee": 0.11},
+        "Orichalcum Helmet": {"def": 7, "crit_Ranged": 0.15},
+        "Orichalcum Headgear": {"def": 4, "crit_Magic": 0.18},
+        "Adamantite Helmet": {"def": 22, "dmg_Melee": 0.14, "crit_Melee": 0.07},
+        "Adamantite Mask": {"def": 8, "dmg_Ranged": 0.14, "crit_Ranged": 0.1},
+        "Adamantite Headgear": {"def": 4, "dmg_Magic": 0.12, "crit_Magic": 0.12},
+        "Titanium Mask": {"def": 23, "dmg_Melee": 0.09, "crit_Melee": 0.09, "atk_spd_Melee": 0.09},
+        "Titanium Helmet": {"def": 8, "dmg_Ranged": 0.16, "crit_Ranged": 0.07},
+        "Titanium Headgear": {"def": 4, "dmg_Magic": 0.16, "crit_Magic": 0.07},
+        "Frost Helmet": {"def": 10, "dmg_Melee": 0.16, "dmg_Ranged": 0.16},
+        "Crystal Assassin Hood": {"def": 12, "crit": 0.05},
+        "Hallowed Mask": {"def": 24, "dmg_Melee": 0.1, "crit_Melee": 0.1, "atk_spd_Melee": 0.1},
+        "Hallowed Helmet": {"def": 9, "dmg_Ranged": 0.15, "crit_Ranged": 0.08},
+        "Hallowed Headgear": {"def": 5, "dmg_Magic": 0.12, "crit_Magic": 0.12},
+        "Hallowed Hood": {"def": 1, "minions": 1, "dmg_Summon": 0.1},
+        "Chlorophyte Mask": {"def": 20, "dmg_Melee": 0.16, "crit_Melee": 0.06},
+        "Chlorophyte Helmet": {"def": 13, "dmg_Ranged": 0.16},
+        "Chlorophyte Headgear": {"def": 7, "dmg_Magic": 0.16},
+        "Squire's Great Helm": {"def": 13, "sentries": 1, "regen": 2},
+        "Monk's Bushy Brow Bald Cap": {"def": 8, "sentries": 1, "atk_spd_Melee": 0.2},
+        "Huntress's Wig": {"def": 7, "sentries": 1, "crit_Ranged": 0.1},
+        "Apprentice's Hat": {"def": 7, "sentries": 1, "dmg_Magic": 0.1},
+        "Turtle Helmet": {"def": 21, "dmg_Melee": 0.06},
+        "Tiki Mask": {"def": 6, "minions": 1, "dmg_Summon": 0.1},
+        "Shroomite Headgear": {"def": 11, "crit_Ranged": 0.05, "dmg_ammo": 0.15},
+        "Shroomite Mask": {"def": 11, "crit_Ranged": 0.05, "dmg_ammo": 0.15},
+        "Shroomite Helmet": {"def": 11, "crit_Ranged": 0.05, "dmg_ammo": 0.15},
+        "Spectre Mask": {"def": 18, "dmg_Magic": 0.1, "crit_Magic": 0.1},
+        "Spooky Helmet": {"def": 9, "minions": 1, "dmg_Summon": 0.11},
+        "Beetle Helmet": {"def": 23, "dmg_Melee": 0.06},
+        "Valhalla Knight's Helm": {"def": 20, "sentries": 2, "dmg_Melee": 0.1, "dmg_Summon": 0.1},
+        "Shinobi Infiltrator's Helmet": {"def": 10, "sentries": 2, "dmg_Melee": 0.2, "dmg_Summon": 0.2},
+        "Red Riding Hood": {"def": 8, "sentries": 2, "crit_Ranged": 0.1, "dmg_Summon": 0.1},
+        "Dark Artist's Hat": {"def": 7, "sentries": 2, "dmg_Magic": 0.15, "dmg_Summon": 0.15},
+        "Solar Flare Helmet": {"def": 24, "regen": 1, "crit_Melee": 0.26},
+        "Vortex Helmet": {"def": 14, "dmg_Ranged": 0.16, "crit_Ranged": 0.07},
+        "Nebula Helmet": {"def": 14, "dmg_Magic": 0.07, "crit_Magic": 0.07},
+        "Stardust Helmet": {"def": 10, "minions": 1, "sentries": 1, "dmg_Summon": 0.22},
+        "Nekomi Hood": {"dmg": 0.07, "minions": 1, "def": 5},
+        "Adept Glasses": {"def": 3, "dmg_Summon": 0.07},
+        "Explorer Hat": {"def": 2, "apen": 2},
+        "Bramblemage Hat": {"def": 4, "dmg_Magic": 0.06},
+        "Squirreltech Helmet": {"def": 2},
+        "Gaia Helmet": {"def": 15, "dmg": 0.1, "crit": 0.06},
+        "Cosmic Hat": {"def": 20, "dmg": 0.1, "crit": 0.05, "minions": 1, "sentries": 1},
+        "Styx Crown": {"def": 20, "dmg": 0.1, "crit": 0.1, "minions": 3, "sentries": 1},
+        "Magic Hat": {"def": 2, "dmg_Magic": 0.06, "crit_Magic": 0.06},
+    },
+    {  # bodies
+        "Platinum Chainmail": {"def": 6},
+        "Gladiator Breastplate": {"def": 6},
+        "Ninja Shirt": {"def": 4, "crit": 0.03},
+        "Shadow Scalemail": {"def": 7, "crit": 0.05},
+        "Meteor Suit": {"def": 6, "dmg_Magic": 0.09},
+        "Fossil Plate": {"def": 5, "dmg_Ranged": 0.05},
+        "Bee Breastplate": {"def": 5, "minions": 1, "dmg_Summon": 0.04},
+        "Jungle Shirt": {"def": 6, "dmg_Magic": 0.06},
+        "Crimson Scalemail": {"def": 7, "dmg": 0.03},
+        "Necro Breastplate": {"def": 7, "dmg_Ranged": 0.05},
+        "Obsidian Longcoat": {"def": 6, "minions": 1},
+        "Molten Breastplate": {"def": 9, "dmg_Melee": 0.07},
+        "Spider Breastplate": {"def": 8, "minions": 1, "dmg_Summon": 0.05},
+        "Forbidden Robes": {"def": 12, "minions": 1, "dmg_Summon": 0.1},
+        "Cobalt Breastplate": {"def": 10, "crit": 0.05},
+        "Palladium Breastplate": {"def": 10, "dmg": 0.03, "crit": 0.02},
+        "Mythril Chainmail": {"def": 12, "dmg": 0.07},
+        "Orichalcum Breastplate": {"def": 13, "crit": 0.06},
+        "Adamantite Breastplate": {"def": 16, "dmg": 0.08},
+        "Titanium Breastplate": {"def": 15, "dmg": 0.04, "crit": 0.03},
+        "Frost Breastplate": {"def": 20, "crit_Melee": 0.11, "crit_Ranged": 0.11},
+        "Crystal Assassin Shirt": {"def": 14, "dmg": 0.05},
+        "Hallowed Plate Mail": {"def": 15, "crit": 0.07},
+        "Chlorophyte Plate Mail": {"def": 18, "dmg": 0.05, "crit": 0.07},
+        "Squire's Plating": {"def": 27, "dmg_Melee": 0.15, "dmg_Summon": 0.15},
+        "Monk's Shirt": {"def": 22, "dmg_Melee": 0.2, "dmg_Summon": 0.2},
+        "Huntress's Jerkin": {"def": 17, "dmg_Ranged": 0.2, "dmg_Summon": 0.2},
+        "Apprentice's Robe": {"def": 15, "dmg_Magic": 0.1, "dmg_Summon": 0.2},
+        "Turtle Scale Mail": {"def": 27, "dmg_Melee": 0.08, "crit_Melee": 0.08},
+        "Tiki Shirt": {"def": 17, "minions": 1, "dmg_Summon": 0.1},
+        "Shroomite Breastplate": {"def": 24, "dmg_Ranged": 0.13, "crit_Ranged": 0.13},
+        "Spectre Robe": {"def": 14, "dmg_Magic": 0.07, "crit_Magic": 0.07},
+        "Spooky Breastplate": {"def": 11, "minions": 2, "dmg_Summon": 0.11},
+        "Beetle Shell": {"def": 32, "dmg_Melee": 0.05, "crit_Melee": 0.05},
+        "Beetle Scale Mail": {"def": 20, "dmg_Melee": 0.08, "crit_Melee": 0.08, "atk_spd_Melee": 0.06},
+        "Valhalla Knight's Breastplate": {"def": 24, "regen": 4, "dmg_Summon": 0.3},
+        "Shinobi Infiltrator's Torso": {"def": 26, "crit_Melee": 0.05, "atk_spd_Melee": 0.2, "dmg_Summon": 0.2},
+        "Red Riding Dress": {"def": 24, "dmg_Ranged": 0.25, "dmg_Summon": 0.25},
+        "Dark Artist's Robes": {"def": 21, "dmg_Magic": 0.1, "dmg_Summon": 0.25},
+        "Solar Flare Breastplate": {"def": 34, "regen": 1, "dmg_Melee": 0.29},
+        "Vortex Breastplate": {"def": 28, "dmg_Ranged": 0.12, "crit_Ranged": 0.12},
+        "Nebula Breastplate": {"def": 18, "dmg_Magic": 0.09, "crit_Magic": 0.09},
+        "Stardust Plate": {"def": 16, "minions": 2, "dmg_Summon": 0.22},
+        "Nekomi Dress": {"def": 7, "dr": 0.04},
+        "Adept Robe": {"def": 7, "dmg_Summon": 0.05, "sentries": 1},
+        "Explorer Vest": {"def": 3},
+        "Bramblemage Robe": {"def": 6, "dmg_Magic": 0.04, "dmg_Melee": 0.04},
+        "Squirreltech Breastplate": {"def": 3},
+        "Gaia Plate": {"def": 20, "dmg": 0.1, "crit": 0.06, "dr": 0.04, "minions": 2},
+        "Cosmic Battleplate": {"def": 30, "dmg": 0.05, "crit": 0.1, "dr": 0.04},
+        "Styx Chestplate": {"def": 35, "dmg": 0.15, "crit": 0.1, "dr": 0.04},
+        "Mystic Robe": {"def": 2, "dmg_Magic": 0.06, "crit_Magic": 0.06},
+        "Gi": {"def": 4, "dmg": 0.05, "crit": 0.05, "atk_spd_Melee": 0.1},
+        "Flinx Fur Coat": {"def": 1, "minions": 1, "dmg_Summon": 0.05},
+    },
+    {  # legs
+        "Platinum Greaves": {"def": 5},
+        "Gladiator Leggings": {"def": 5},
+        "Ninja Pants": {"def": 3, "crit": 0.03},
+        "Shadow Greaves": {"def": 6, "crit": 0.05},
+        "Meteor Leggings": {"def": 5, "dmg_Magic": 0.09},
+        "Fossil Greaves": {"def": 4, "crit_Ranged": 0.04},
+        "Bee Greaves": {"def": 4, "dmg_Summon": 0.05},
+        "Jungle Pants": {"def": 6, "crit_Magic": 0.06},
+        "Crimson Greaves": {"def": 6, "dmg": 0.03},
+        "Necro Greaves": {"def": 6, "dmg_Ranged": 0.05},
+        "Obsidian Pants": {"def": 5, "dmg_Summon": 0.08},
+        "Molten Greaves": {"def": 8, "atk_spd_Melee": 0.07},
+        "Spider Greaves": {"def": 7, "minions": 1, "dmg_Summon": 0.06},
+        "Forbidden Treads": {"def": 8, "minions": 1, "dmg_Magic": 0.1},
+        "Cobalt Leggings": {"def": 8, "dmg": 0.03},
+        "Palladium Leggings": {"def": 8, "dmg": 0.02, "crit": 0.01},
+        "Mythril Greaves": {"def": 9, "crit": 0.1},
+        "Orichalcum Leggings": {"def": 10, "dmg": 0.08},
+        "Adamantite Leggings": {"def": 12, "crit": 0.07},
+        "Titanium Leggings": {"def": 11, "dmg": 0.03, "crit": 0.03},
+        "Frost Leggings": {"def": 13, "atk_spd_Melee": 0.1},
+        "Crystal Assassin Pants": {"def": 10, "atk_spd_Melee": 0.1},
+        "Hallowed Greaves": {"def": 11, "dmg": 0.07},
+        "Chlorophyte Greaves": {"def": 13, "crit": 0.08},
+        "Squire's Greaves": {"def": 18, "crit_Melee": 0.15, "dmg_Summon": 0.15},
+        "Monk's Pants": {"def": 16, "crit_Melee": 0.15, "dmg_Summon": 0.1},
+        "Huntress's Pants": {"def": 12, "dmg_Summon": 0.1},
+        "Apprentice's Trousers": {"def": 10, "crit_Magic": 0.2, "dmg_Summon": 0.1},
+        "Turtle Leggings": {"def": 17, "crit_Melee": 0.04},
+        "Tiki Pants": {"def": 12, "minions": 1, "dmg_Summon": 0.1},
+        "Shroomite Leggings": {"def": 16, "crit_Ranged": 0.07},
+        "Spectre Pants": {"def": 10, "dmg_Magic": 0.08},
+        "Spooky Leggings": {"def": 10, "minions": 1, "dmg_Summon": 0.11},
+        "Beetle Leggings": {"def": 18, "atk_spd_Melee": 0.06},
+        "Valhalla Knight's Greaves": {"def": 24, "crit_Melee": 0.2, "dmg_Summon": 0.2},
+        "Shinobi Infiltrator's Pants": {"def": 18, "crit_Melee": 0.2, "dmg_Summon": 0.2},
+        "Red Riding Leggings": {"def": 16, "crit_Ranged": 0.1, "dmg_Summon": 0.25},
+        "Dark Artist's Leggings": {"def": 14, "crit_Magic": 0.25, "dmg_Summon": 0.2},
+        "Solar Flare Leggings": {"def": 20, "regen": 1, "atk_spd_Melee": 0.15},
+        "Vortex Leggings": {"def": 20, "dmg_Ranged": 0.08, "crit_Ranged": 0.08},
+        "Nebula Leggings": {"def": 14, "dmg_Magic": 0.1},
+        "Stardust Leggings": {"def": 12, "minions": 2, "dmg_Summon": 0.22},
+        "Nekomi Skirt": {"def": 5, "crit": 0.07},
+        "Adept Leggings": {"def": 5, "dmg_Summon": 0.07},
+        "Explorer Boots": {"def": 2},
+        "Bramblemage Leggings": {"def": 5, "dmg_Magic": 0.04, "dmg_Melee": 0.04},
+        "Squirreltech Greaves": {"def": 3},
+        "Gaia Greaves": {"def": 15, "dmg": 0.1, "crit": 0.06},
+        "Cosmic Starstompers": {"def": 20, "dmg": 0.05, "crit": 0.05},
+        "Styx Leggings": {"def": 20, "dmg": 0.1, "crit": 0.1},
+    },
+)
+# Good single pieces that belong to no set above
+LOOSE_PIECE_GATES = {"Magic Hat": 1, "Mystic Robe": 1, "Gi": 1, "Flinx Fur Coat": 1}  # OYUN: Chest.SetupTravelShop; the coat is Snow biome crafting
+PIECE_JOIN = " + "  # "Hallowed Mask + Squire's Plating + Squire's Greaves" is an armor name too, see armor_row
 
 
 # How far away a weapon still works: 0 only next to the boss, 1 middle, 2 far. Vanilla: ÖLÇÜM at 60/200/400 px, Fargo: TAHMİN
@@ -784,8 +1043,8 @@ ACCESSORY_DB: Dict[str, Dict[str, object]] = {
     "Terraspark Boots":          {"mobility": 2.8, "debuff_imm": 0.15},
     "Terraspark/Zephyrus Boots":   {"mobility": 3.0, "debuff_imm": 0.15},
     "Amphibian Boots":           {"mobility": 2.5},
-    "Zephyrus Boots":              {"mobility": 3.2},
-    "Aeolus Boots": {"mobility": 3.8},
+    "Zephyrus Boots":              {"mobility": 3.2, "debuff_imm": 0.15},  # KOD: Accessories/Eternity/ZephyrBoots.cs: the lava and fire protection of Terraspark Boots
+    "Aeolus Boots": {"mobility": 3.8, "debuff_imm": 0.15},  # KOD: Accessories/Eternity/AeolusBoots.cs, same
     "Magiluminescence":          {"mobility": 1.2},
     # Jump / Wings / Flight
     "Cloud in a Bottle":         {"mobility": 1.3},
@@ -866,9 +1125,9 @@ ACCESSORY_DB: Dict[str, Dict[str, object]] = {
     "Summoner Emblem": {"dmg": 0.15, "cls": "Summon"},
     "Avenger Emblem": {"dmg": 0.12, "et_bonus": {"dmg": 0.03}},
     "Destroyer Emblem":          {"dmg": 0.10, "crit": 0.08},
-    "Fire Gauntlet": {"dmg": 0.12, "atk_spd": 0.12, "cls": "Melee", "atk_spd_Summon": 0.12},
-    "Feral Claws": {"atk_spd_Melee": 0.12, "atk_spd_Summon": 0.12},  # OYUN; kırbaçlar yakın dövüş hızını kullanır
-    "Berserker's Glove": {"def": 8, "atk_spd_Melee": 0.12, "atk_spd_Summon": 0.12},  # OYUN
+    "Fire Gauntlet": {"dmg": 0.12, "atk_spd": 0.12, "cls": "Melee"},
+    "Feral Claws": {"atk_spd_Melee": 0.12},  # OYUN
+    "Berserker's Glove": {"def": 8, "atk_spd_Melee": 0.12},  # OYUN
     "Flesh Knuckles": {"def": 8},  # OYUN
     "Putrid Scent": {"dmg": 0.05, "crit": 0.05},  # OYUN
     "Magic Quiver": {"dmg_arrow": 0.10},  # OYUN
@@ -879,7 +1138,7 @@ ACCESSORY_DB: Dict[str, Dict[str, object]] = {
     "Hercules Beetle": {"dmg": 0.15, "cls": "Summon"},  # OYUN
     "Apprentice's Scarf": {"dmg": 0.10, "sentries": 1, "cls": "Summon"},  # WIKI
     "Recon Scope": {"dmg": 0.10, "crit": 0.10, "cls": "Ranged"},
-    "Celestial Shell":           {"def": 6, "dmg": 0.10, "crit": 0.02, "atk_spd": 0.10, "regen": 1.5},
+    "Celestial Shell":           {"def": 6, "dmg": 0.10, "crit": 0.02, "atk_spd_Melee": 0.10, "regen": 1.5},  # OYUN: skyStoneEffects writes meleeSpeed
     "Papyrus Scarab": {"dmg": 0.15, "minions": 1, "cls": "Summon"},
     # Enchantments (wiz_bonus: extra when upgraded by Wizard Enchantment)
     "Wizard Enchantment":        {"is_wizard": True},
@@ -931,7 +1190,7 @@ ACCESSORY_DB: Dict[str, Dict[str, object]] = {
     "Arch Wizard's Soul": {"dmg": 0.22, "crit": 0.10, "cls": "Magic"},
     "Conjurist's Soul": {"dmg": 0.22, "minions": 3, "cls": "Summon"},
     "Colossus Soul": {"def": 10, "hp": 50, "dr": 0.20, "regen": 2.0, "heal_mult": 0.33, "debuff_imm": 0.90},
-    "Supersonic Soul": {"mobility": 4.5, "active_dash": 1.2, "dodge": 0.167, "iframe": 1.0},
+    "Supersonic Soul": {"mobility": 4.5, "active_dash": 1.2, "dodge": 0.167, "iframe": 1.0, "debuff_imm": 0.15},  # KOD: Accessories/Souls/SupersonicSoul.cs:96-99, same
     "Flight Mastery Soul":       {"mobility": 5.2},
     "Soul of the Universe": {"dmg": 0.50, "crit": 0.25, "atk_spd": 0.25, "minions": 3},
     "Soul of Dimensions": {"def": 12, "hp": 100, "dr": 0.2, "regen": 2.0, "heal_mult": 0.33, "mobility": 5.8, "active_dash": 1.5, "dodge": 0.167, "iframe": 1.0, "debuff_imm": 0.9, "effect_dps": 20},  # KOD: Accessories/Souls/DimensionSoul.cs; ortalamalar TAHMİN
@@ -1063,19 +1322,19 @@ for _idx, _names in {  # v5 additions
     4: "Light's Bane|Blood Butcherer|Ball O' Hurt|The Undertaker|Crimson Rod|Gray Zapinator|Ommatophore Staff|Organ Pile|Desert Eagle|Mantis Blade|Rocksong|Ancient Shadow Enchantment|Freezing Lungs|Bramblemage Armor",
     5: "Gilded Sceptre|Sisyphean Gauntlet|Spirit Longbow|Nekhakha",
     6: "The Blastbiter|Lightning Glaive|Rotting Heart|Adept Armor",
-    7: "The Meatball|Flamarang|Mind Break|Bursting Bulb|Jade Dragon|Dark Tome|Meteor Enchantment|Gutted Heart",
+    7: "Ballista Rod|Flameburst Rod|Explosive Trap Rod|The Meatball|Flamarang|Mind Break|Bursting Bulb|Jade Dragon|Dark Tome|Meteor Enchantment|Gutted Heart",
     8: "Bee Keeper|Blowgun|Bee Gun|Hive Staff|The Small Sting",
     9: "Muramasa|Blue Moon|Cascade|Handgun|Quad-Barrel Shotgun|Magic Missile|Aqua Scepter|Book of Skulls|Flamelash|The Bone Zone",
     10: "Lucy the Axe|Pew-matic Horn|Weather Pain|Deerclawps",
     12: "Breaker Blade|Fetid Baghnakhs|Dao of Pow|Sergeant United Shield|Amarok|Hel-Fire|Ice Sickle|Clockwork Assault Rifle|Uzi|Shotgun|Gatligator|Laser Rifle|Life Drain|Cursed Flames|Crystal Storm|Frost Staff|Medusa Head|Spider Staff|Queen Spider Staff|Pirate Staff|Vineslinger|Mahoguny|Overgrown Key|Flesh Hand|Captain's Handcannon|The Pirate Canon|Runeflame Staff|Frost Enchantment|Pearlwood Enchantment|Spider Enchantment|Dread Shell|Pungent Eyeball|Wretched Pouch|Wyvern Feather",
     13: "Slime Queen's Scepter|Crystal Assassin Enchantment",
     14: "The Baron's Tusk|Naval Rustrifle|Rose Tinted Visor|Decrepit Airstrike Remote",
-    15: "Yelets|Excalibur|Light Discs|Flamethrower|Hallowed Repeater|Phantom Phoenix|Unholy Trident|Destroyer Gun|Voltaic Chain|Ancient Hallowed Enchantment|Apprentice Enchantment|Huntress Enchantment|Monk Enchantment|Squire Enchantment|Hallowed Pendant",
+    15: "Ballista Cane|Flameburst Cane|Explosive Trap Cane|Yelets|Excalibur|Light Discs|Flamethrower|Hallowed Repeater|Phantom Phoenix|Unholy Trident|Destroyer Gun|Voltaic Chain|Ancient Hallowed Enchantment|Apprentice Enchantment|Huntress Enchantment|Monk Enchantment|Squire Enchantment|Hallowed Pendant",
     16: "Refractor Blaster",
     17: "Rainbow Rod|Magical Harp|Optic Staff|Twinrangs",
     18: "Enchanted Lifeblade|Crystalline Congregation|Lightslinger|Expixive Staff",
     19: "The Eye of Cthulhu|Kraken|Paladin's Hammer|Flower Pow|Scourge of the Corruptor|The Horseman's Blade|Christmas Tree Sword|North Pole|Venus Magnum|Tactical Shotgun|Sniper Rifle|Rocket Launcher|Stake Launcher|Candy Corn Rifle|Piranha Gun|Pulse Bow|Nettle Burst|Leaf Blower|Wasp Gun|Magnet Sphere|Spectre Staff|Shadowbeam Staff|Inferno Fork|Toxic Flask|Bat Scepter|Rainbow Gun|Pygmy Staff|Deadly Sphere Staff|Staff of the Frost Hydra|The Dicer|Tiki Enchantment|Ice Queen's Tiara|Pumpking's Cape",
-    20: "Possessed Hatchet|Golem Fist|Stynger|Celebration|Electrosphere Launcher|Heat Ray|Charged Blaster Cannon|The Rockslide|Dark Artist Enchantment|Shinobi Infiltrator Enchantment|Saucer Control Console|Devilshield",
+    20: "Ballista Staff|Flameburst Staff|Explosive Trap Staff|Possessed Hatchet|Golem Fist|Stynger|Celebration|Electrosphere Launcher|Heat Ray|Charged Blaster Cannon|The Rockslide|Dark Artist Enchantment|Shinobi Infiltrator Enchantment|Saucer Control Console|Devilshield",
     21: "Flying Dragon|Sky Dragon's Fury|Aerial Bane|Dragon's Breath|Red Riding Enchantment",
     22: "Flairon|Bubble Gun|Tempest Staff|Fish Stick",
     23: "Starlight|Nightglow|Prisma Regalia",
@@ -1159,7 +1418,7 @@ BOSSES: List[BossProfile] = [
         {"burst": 6, "pierce": 9, "homing": 4, "mobility": 6, "def_dr": 6, "sustain": 5, "debuff": 2},
         flags=("multi_part",), target_ttk=45.0, reach_uptime=(0.85, 0.95, 1)),
     BossProfile(2, "King Slime", "Pre-HM", "Pre-Boss #2",
-        (2000, 2800, 2800, 3570), (10, 10), (40, 64, 56, 76), (0.0, 0.0),
+        (2000, 2800, 2800, 3570), (10, 10), (40, 64, 59, 80), (0.0, 0.0),
         {"burst": 6, "pierce": 5, "homing": 5, "mobility": 7, "def_dr": 6, "sustain": 5, "debuff": 3},
         target_ttk=45.0, reach_uptime=(0.85, 0.95, 1)),
     BossProfile(3, "Eye of Cthulhu", "Pre-HM", "Early Pre-HM",
@@ -1167,19 +1426,19 @@ BOSSES: List[BossProfile] = [
         {"burst": 7, "pierce": 5, "homing": 6, "mobility": 8, "def_dr": 6, "sustain": 6, "debuff": 4},
         time_limit=540.0, limit_label="Şafak Despawn (540s)", target_ttk=50.0, reach_uptime=(0.55, 0.85, 1)),
     BossProfile(4, "Cursed Coffin", "Pre-HM", "Post-EoC",
-        (3500, 7000, 7000, 10500), (15, 15), (33, 66, 66, 89), (0.0, 0.0),
+        (3500, 7000, 7000, 10500), (15, 15), (35, 70, 70, 94), (0.0, 0.0),
         {"burst": 7, "pierce": 5, "homing": 7, "mobility": 7, "def_dr": 7, "sustain": 7, "debuff": 4},
         target_ttk=55.0),
     BossProfile(5, "Eater of Worlds", "Pre-HM", "Evil Boss (Corruption)",
-        (10050, 15120, 15120, 19224), (5, 6), (22, 48, 63, 85), (0.0, 0.0),
+        (10050, 15120, 15120, 19224), (5, 6), (22, 48, 72, 97), (0.0, 0.0),
         {"burst": 5, "pierce": 10, "homing": 4, "mobility": 6, "def_dr": 7, "sustain": 7, "debuff": 6},
         flags=("multi_part",), target_ttk=55.0),
     BossProfile(6, "Brain of Cthulhu", "Pre-HM", "Evil Boss (Crimson)",
-        (3250, 5525, 7969, 10137), (11, 6), (30, 54, 67, 90), (0.0, 0.12),
+        (3250, 5525, 7969, 10137), (11, 6), (30, 54, 72, 97), (0.0, 0.12),
         {"burst": 6, "pierce": 8, "homing": 7, "mobility": 7, "def_dr": 6, "sustain": 6, "debuff": 6},
         flags=("multi_part",), target_ttk=55.0, reach_uptime=(0.55, 0.85, 1)),
     BossProfile(7, "Queen Bee", "Pre-HM", "Mid Pre-HM",
-        (3400, 4760, 4760, 6069), (12, 8), (30, 54, 72, 97), (0.0, 0.0),
+        (3400, 4760, 4760, 6069), (12, 8), (30, 54, 76, 102), (0.0, 0.0),
         {"burst": 7, "pierce": 4, "homing": 7, "mobility": 8, "def_dr": 6, "sustain": 7, "debuff": 8},
         target_ttk=55.0, reach_uptime=(0.6, 0.85, 1)),
     BossProfile(8, "Skeletron", "Pre-HM", "Late Pre-HM",
@@ -1195,7 +1454,7 @@ BOSSES: List[BossProfile] = [
         {"burst": 7, "pierce": 5, "homing": 8, "mobility": 9, "def_dr": 7, "sustain": 8, "debuff": 6},
         target_ttk=70.0),
     BossProfile(11, "Wall of Flesh", "Pre-HM", "Pre-HM Final",
-        (8000, 11200, 21280, 24419), (6, 6), (45, 75, 120, 155), (0.0, 0.0),
+        (8000, 11200, 22400, 25704), (6, 6), (45, 75, 120, 155), (0.0, 0.0),
         {"burst": 8, "pierce": 8, "homing": 6, "mobility": 8, "def_dr": 7, "sustain": 7, "debuff": 6},
         time_limit=170.5, limit_label="Harita Sonu (170.5s)", target_ttk=65.0),
     # --- HARDMODE (13) ---
@@ -1296,7 +1555,7 @@ BOSSES: List[BossProfile] = [
         (5000000, 7500000, 10000000, 15000000), (200, 200), (400, 400, 400, 540), (0.0, 0.0),
         {"burst": 10, "pierce": 6, "homing": 10, "mobility": 10, "def_dr": 7, "sustain": 9, "debuff": 10},
         flags=("mutant_presence", "disable_dodge"), target_ttk=185.0,
-        breakers=("mutant_presence", "mutant_fang", "desperation_gate")),
+        breakers=("mutant_presence", "mutant_fang", "curse_of_the_moon", "desperation_gate")),
 ]
 
 
@@ -1458,11 +1717,40 @@ def infer_sub_role(name: str, slot: str) -> str:
     return "offense_acc"
 
 
-def swap_options(name: str, slot: str, equipped: Sequence[str], boss_index: int, diff_key: str, mount: Optional[str] = None, wide: bool = False, weapon_cls: Optional[str] = None) -> List[str]:
+# shortcut: only the Masochist builds from Golem on use flight time and look for boots in any slot; drop the check when the other builds are computed again
+def counts_flight(boss_index: int, diff_key: str) -> bool:
+    return diff_key == "masochist" and boss_index >= 19
+
+
+# Boots with rockets. OYUN Player.Update: 7 x 10 frames of rocket alone, but only 7 x 6 frames more wing time when worn with wings
+ROCKET_BOOTS = {"Spectre Boots", "Lightning Boots", "Frostspark Boots", "Terraspark Boots", "Zephyrus Boots", "Aeolus Boots"}
+RUN_BOOTS = BOOTS_ITEMS - {"Magiluminescence", "Supersonic Soul"}  # their run speeds do not add up
+
+
+def flight_bonus(accessories: Sequence[str]) -> float:
+    """
+    Mobility to add because wings, boots and flight time bonuses change each other (each row in ACCESSORY_DB is the item worn alone).
+    TAHMİN: a wing's mobility grows in proportion to its flight time; 170 frames is Spooky Wings.
+    """
+    wing = max((float(ACCESSORY_DB[a].get("mobility", 0.0)) for a in accessories if a in WINGS_SET), default=0.0)  # type: ignore[arg-type]
+    endless = "Flight Mastery Soul" in accessories or "Soaring Insignia" in accessories
+    longer = 0.0 if endless else wing
+    bonus = 0.0
+    if "Pure Heart" in accessories:
+        bonus += 0.3 * longer - 0.6  # KOD PureHeart.cs#L59: +30% wing time; 0.3 of its 0.9 is run speed
+    if "Chalice of the Moon" in accessories:
+        bonus += longer - 1.2  # KOD ChaliceofTheMoon.cs#L65: +100% wing time and no other mobility
+    if wing and any(a in ROCKET_BOOTS for a in accessories):
+        bonus -= wing * (70 - 42) / 170
+    return bonus
+
+
+def swap_options(name: str, slot: str, equipped: Sequence[str], boss_index: int, diff_key: str, mount: Optional[str] = None, wide: bool = False, weapon_cls: Optional[str] = None, any_role: bool = False) -> List[str]:
     """
     Obtainable items of the same role that may replace `name` without breaking a slot, wing, combo or Wizard rule.
     wide: any role may take the slot, except that boots, wings and the only dash stay (best_gear uses this).
     weapon_cls: only armor with bonuses for this class (see build_armor_cls).
+    any_role: every obtainable item that fits the slot (swap_panel uses this).
     """
     if slot == "mount":
         rank = DIFFICULTY_KEYS.index(diff_key)
@@ -1479,6 +1767,8 @@ def swap_options(name: str, slot: str, equipped: Sequence[str], boss_index: int,
         # Boots and dashes do nothing while mounted, and only one dash works at a time, so their slot may hold anything else.
         # Wings stay as the backup.
         roles |= {"sustain", "defense", "force", "soul", "enchantment", "offense_acc"}
+    if wide and slot == "accessory" and not mount and counts_flight(boss_index, diff_key) and "wings_jump" not in roles and roles != {"dash"} and not any(x in RUN_BOOTS for x in others):
+        roles |= {"boots", "dash", "sustain", "defense", "force", "soul", "enchantment", "offense_acc"}
     has_other_wings = any(x in WINGS_SET for x in others)
     pact_slot = slot == "accessory" and slot_cap_for(boss_index, diff_key)[1] and name == equipped[-1]
     needs_ench = "Wizard Enchantment" in others and not any(x.endswith("Enchantment") and x != "Wizard Enchantment" for x in others)
@@ -1487,7 +1777,7 @@ def swap_options(name: str, slot: str, equipped: Sequence[str], boss_index: int,
         if not (
             alt in equipped or "/" in alt and alt not in ("Platinum/Gold Bow", "Demon/Tendon Bow", "Dart Rifle/Pistol")
             or alt == "Wizard Enchantment" or ITEM_MIN_BOSS.get(alt, 99) > boss_index
-            or infer_sub_role(alt, slot) not in roles
+            or not any_role and infer_sub_role(alt, slot) not in roles
             or slot == "armor" and weapon_cls is not None and not armor_fits(alt, weapon_cls)
             or slot == "weapon" and alt in SUPPORT_ONLY_WEAPONS
             or slot == "support" and WEAPON_DB[alt]["cls"] != "Summon" and alt not in SUPPORT_ONLY_WEAPONS
@@ -1608,19 +1898,30 @@ AUTO_REFORGE_POOL: Tuple[str, ...] = (
 )
 
 
+ANY_REFORGE = "*"  # not a real reforge: the best of each bonus, so no real one scores higher
+
+
+@lru_cache(maxsize=None)
 def reforge_bonuses_v3(reforge: str, slots: int, stage: str, is_eternity: bool) -> Dict[str, float]:
     """
-    Verified 2.0 Reforge Rework (EModeGlobalItem.cs#L89-L114):
+    Verified 2.0 Reforge Rework (EModeGlobalItem.cs#L93-L125, 2.0.0.15):
       - Classic/Expert: Warding +4 Def, Armored +3 Def, Menacing +4% Dmg, Lucky +4% Crit, Violent +4% Melee Spd
       - Eternity/Masochist:
-          Warding: Pre-HM +2 Def, HM+ +4 Def
+          Warding: Pre-HM +2 Def, Hardmode +3 Def, after Moon Lord +4 Def
           Armored: +3% DR (0 Def!)
           Violent: +2% universal Attack Speed (all classes!)
           Menacing: +4% Dmg
           Lucky: +4% Crit
+    A comma list ("Warding,Lucky,...") gives each accessory its own reforge.
     """
+    if "," in reforge:
+        each = [reforge_bonuses_v3(r, 1, stage, is_eternity) for r in reforge.split(",")]
+        return {k: each[0][k] if k == "melee_only_spd" else round(sum(e[k] for e in each), 6) for k in each[0]}
+    if reforge == ANY_REFORGE:
+        each = [reforge_bonuses_v3(r, slots, stage, is_eternity) for r in AUTO_REFORGE_POOL]
+        return {k: max(e[k] for e in each) for k in each[0]}
     r = reforge.lower()
-    w_def = (2.0 if (is_eternity and stage == "Pre-HM") else 4.0)
+    w_def = {"Pre-HM": 2.0, "HM": 3.0}.get(stage, 4.0) if is_eternity else 4.0
     a_def = 0.0 if is_eternity else 3.0
     a_dr = 0.03 if is_eternity else 0.0
     v_spd = 0.02 if is_eternity else 0.04  # universal in 2.0, melee-only in vanilla
@@ -1656,17 +1957,95 @@ CLASS_KEYS: Tuple[str, ...] = ("dmg", "crit", "atk_spd")
 SUFFIXED_KEYS = {f"{k}_{c}" for k in CLASS_KEYS for c in WEAPON_CLASSES} | {"dmg_ammo", "dmg_arrow"}
 
 
+def matching_sets(pieces: Sequence[str]) -> List[str]:
+    """ARMOR_DB sets these three pieces complete (Gaia has two rows, one per mode)."""
+    return [s for s, (helmets, body, legs) in ARMOR_SETS.items() if pieces[0] in helmets and tuple(pieces[1:]) == (body, legs)]
+
+
+def armor_pieces(name: str, weapon_cls: str) -> List[str]:
+    """Helmet, body and legs of a set (with the helmet armor_row uses for this class) or of a mix."""
+    if PIECE_JOIN in name:
+        return name.split(PIECE_JOIN)
+    helmets, body, legs = ARMOR_SETS[name]
+    by_cls = list(ARMOR_DB[name].get("by_cls", {}))  # type: ignore[call-overload]
+    return [helmets[by_cls.index(weapon_cls) if weapon_cls in by_cls else 0], body, legs]
+
+
+@lru_cache(maxsize=None)
 def armor_row(name: str, weapon_cls: str) -> Dict[str, object]:
-    """Armor stats with the helmet made for the weapon's class (the first helmet when there is none)."""
+    """
+    Three pieces joined with PIECE_JOIN: the whole set's row when they are one, else the sum of the pieces.
+    Armor stats with the helmet made for the weapon's class (the first helmet when there is none).
+    What the helmet adds to dmg/crit/atk_spd only helps its own class; the body and legs (all_cls) help every class.
+    """
+    if PIECE_JOIN in name:
+        pieces = [p.strip() for p in name.split("+")]  # an empty first or last slot has lost its outer space
+        for match in matching_sets(pieces):
+            classes = list(ARMOR_DB[match].get("by_cls", {}))  # type: ignore[call-overload]
+            return armor_row(match, classes[ARMOR_SETS[match][0].index(pieces[0])] if classes else weapon_cls)
+        total: Dict[str, object] = {}
+        for table, piece in zip(ARMOR_PIECES, pieces):
+            for k, v in (table[piece] if piece else {}).items():  # "" = empty slot
+                total[k] = round(float(total.get(k, 0.0)) + v, 3)  # type: ignore[arg-type]
+        return total
     row = ARMOR_DB[name]
     helmets: Dict[str, Dict[str, object]] = row.get("by_cls", {})  # type: ignore[assignment]
-    return {**row, **helmets.get(weapon_cls, next(iter(helmets.values())))} if helmets else row
+    if not helmets:
+        return row
+    cls = weapon_cls if weapon_cls in helmets else next(iter(helmets))
+    helmet, shared = helmets[cls], row["all_cls"]
+    own = {k: round(float(helmet[k]) - float(shared.get(k, 0.0)), 3) for k in CLASS_KEYS if k in helmet}  # type: ignore[arg-type, attr-defined]
+    return {**row, **{k: v for k, v in helmet.items() if k not in CLASS_KEYS}, **shared, **{f"{k}_{cls}": v for k, v in own.items() if v}}  # type: ignore[dict-item]
 
 
 def armor_fits(name: str, weapon_cls: str) -> bool:
     """True when the set has bonuses for this class or for every class."""
     row = ARMOR_DB[name]
     return weapon_cls in (row.get("by_cls") or str(row.get("cls", weapon_cls)).split("+"))  # type: ignore[operator]
+
+
+def piece_gate(piece: str) -> int:
+    """First boss before which the piece can be worn."""
+    gates = [ITEM_MIN_BOSS[s] for s, (helmets, body, legs) in ARMOR_SETS.items() if piece in (*helmets, body, legs)]
+    return min(gates, default=LOOSE_PIECE_GATES.get(piece, 99))
+
+
+@lru_cache(maxsize=None)
+def is_mix(armor: str) -> bool:
+    return PIECE_JOIN in armor and not matching_sets(armor.split(PIECE_JOIN))
+
+
+def _undominated(rows: Dict[str, Dict[str, float]]) -> List[str]:
+    """Names whose stats no other row matches or beats everywhere (the first of two equal rows stays)."""
+    keys = sorted({k for r in rows.values() for k in r})
+    left: List[Tuple[str, Tuple[float, ...]]] = []
+    for name, r in sorted(rows.items(), key=lambda x: -sum(x[1].values())):  # what dominates a row has a larger sum, so it comes first
+        v = tuple(round(r.get(k, 0.0), 4) for k in keys)
+        if not any(all(a >= b for a, b in zip(w, v)) for _, w in left):
+            left.append((name, v))
+    return [name for name, _ in left]
+
+
+@lru_cache(maxsize=None)
+def armor_mixes(boss_index: int, is_eternity: bool, classes: Tuple[str, ...]) -> List[str]:
+    """
+    Every obtainable mix of three pieces (and set with another class's helmet) that could be the best for weapons of these
+    classes: one that no other mix or set beats in every stat. More of any stat is never worse in evaluate_v3.
+    """
+    helps = {*classes, "Summon"}  # every build has a minion
+
+    def useful(row: Dict[str, float]) -> Dict[str, float]:
+        out = {k: float(v) for k, v in row.items() if k not in CLASS_KEYS and k not in SUFFIXED_KEYS and (k not in ("dmg_ammo", "dmg_arrow") or "Ranged" in helps)}
+        out.update({f"{k}_{c}": row.get(k, 0.0) + row.get(f"{k}_{c}", 0.0) for k in CLASS_KEYS for c in helps})
+        out["atk_spd_Melee"] = row.get("atk_spd", 0.0) + row.get("atk_spd_Melee", 0.0)  # whips use it too
+        return out
+
+    slots = [_undominated({p: useful(r) for p, r in table.items() if piece_gate(p) <= boss_index}) for table in ARMOR_PIECES]
+    sets = [s for s in ARMOR_DB if ITEM_MIN_BOSS[s] <= boss_index]
+    names = {*sets, *(PIECE_JOIN.join(x) for x in product(*slots)), *(PIECE_JOIN.join((h, *ARMOR_SETS[s][1:])) for s in sets for h in ARMOR_SETS[s][0])}
+    boss = BOSSES[boss_index - 1]
+    rows = {n: useful(aggregate_equipment_stats(n, [], [], boss, is_eternity, classes[0])) for n in sorted(names)}
+    return [n for n in _undominated(rows) if n not in ARMOR_DB]
 
 
 # KOD: MutantBoss.cs:107-114, Golem.cs:59 and BrainofCthulhu.cs:125 (Ichor, Eternity only).
@@ -1688,6 +2067,7 @@ def aggregate_equipment_stats(
     boss: BossProfile,
     is_eternity: bool,
     weapon_cls: str = "Melee",
+    flight: bool = False,
 ) -> Dict[str, float]:
     """
     Dynamically aggregate ALL combat stats strictly from equipped armor, accessories,
@@ -1709,6 +2089,7 @@ def aggregate_equipment_stats(
         "dmg_ammo": 0.0, "dmg_arrow": 0.0,  # only for arrows/bullets/rockets, only for arrows
         "hp_bonus": 0.0,
         "regen": 0.0,
+        "regen_loss": 0.0,  # negative regen: debuffs that stop healing do not remove it
         "lifesteal": 0.0,
         "heal_mult": 1.0,
         "overheal": 0.0,
@@ -1745,7 +2126,7 @@ def aggregate_equipment_stats(
                 for c in classes:
                     stats[f"{k}_{c}"] += v
             else:
-                stats[k] += v
+                stats["regen_loss" if k == "regen" and v < 0 else k] += v
         for k in SUFFIXED_KEYS & row.keys():  # e.g. dmg_Melee: one row with different bonuses per class
             stats[k] += float(row[k])  # type: ignore[arg-type]
 
@@ -1754,8 +2135,7 @@ def aggregate_equipment_stats(
     if arm_clean:
         # Match exact or strip parenthetical note
         arm_key = re.sub(r"\s*\([^)]*\)", "", arm_clean).strip()
-        adata = ARMOR_DB.get(arm_key)
-        if adata:
+        if arm_key in ARMOR_DB or PIECE_JOIN in arm_key:
             adata = armor_row(arm_key, weapon_cls)
             add(adata, ("def", "dr", "dmg", "crit", "atk_spd", "minions", "sentries", "regen", "lifesteal", "dodge", "mobility", "graze", "effect_dps", "apen"))
             stats["hp_bonus"] += float(adata.get("hp", 0.0))  # type: ignore[arg-type]
@@ -1817,7 +2197,7 @@ def aggregate_equipment_stats(
                 stats["dr"] += 0.12  # KOD: en çok +0.20 (jetona bağlı); ortalama TAHMİN
         if "magical bulb" in alow or "soul of the master" in alow:
             stats["ivy_immune"] = 1.0
-        if "dubious circuitry" in alow or "soul of the master" in alow:
+        if acc == "Reinforced Plating" or "dubious circuitry" in alow or "soul of the master" in alow:
             stats["defenseless_immune"] = 1.0
         if "mutant antibodies" in alow or "mark of the master" in alow or "soul of the master" in alow:
             stats["maul_immune"] = 1.0
@@ -1831,10 +2211,15 @@ def aggregate_equipment_stats(
         stats["apen"] += 25.0 if is_eternity else 40.0
 
     # Only one dash works at a time, so the dash share of the other dash items is wasted
-    dashes = [ACCESSORY_DB[a] for a in acc_list if float(ACCESSORY_DB.get(a, {}).get("active_dash", 0.0)) >= 1.0]  # type: ignore[arg-type]
-    shares = [min(DASH_MOBILITY, float(d.get("mobility", 0.0))) for d in dashes]  # type: ignore[arg-type]
+    dashes = {a: float(ACCESSORY_DB[a]["active_dash"]) for a in acc_list if ACCESSORY_DB.get(a, {}).get("active_dash")}  # type: ignore[arg-type]
+    shares = [min(DASH_MOBILITY, float(ACCESSORY_DB[a].get("mobility", 0.0))) for a, power in dashes.items() if power >= 1.0]  # type: ignore[arg-type]
     stats["mobility"] -= sum(shares) - max(shares, default=0.0)
-    stats["active_dash"] = max((float(d["active_dash"]) for d in dashes), default=stats["active_dash"])  # type: ignore[arg-type]
+    if wizard_target in dashes:
+        dashes[wizard_target] += float(ACCESSORY_DB[wizard_target].get("wiz_bonus", {}).get("active_dash", 0.0))  # type: ignore[attr-defined]
+    stats["active_dash"] = max(dashes.values(), default=0.0)
+
+    if flight:
+        stats["mobility"] += flight_bonus(acc_list)
 
     # Cap debuff immunity to 1.0 and mobility to 10.0
     stats["debuff_imm"] = min(1.0, stats["debuff_imm"])
@@ -1871,7 +2256,6 @@ def calc_weapon_dps(
     diff_key: str,
     realistic_hit_rate: float,
     classes_covered: int,
-    archetype: str,
     proj_scale: float = 1.0,
 ) -> Dict[str, float]:
     """
@@ -1927,6 +2311,8 @@ def calc_weapon_dps(
         hits = count * 60.0 / float(m["use"]) * float(m.get("proj", 1.0))  # type: ignore[arg-type]
         if pierce_resist and not sentry:
             net *= 0.6  # KOD Destroyer.cs PierceResistance: summon projectiles with unlimited pierce
+        if m.get("dot") and "dot_resist" in boss.flags:
+            net *= 0.5  # KOD LifeChampion.cs UpdateLifeRegen, in every mode
         # Minions that share hit immunity cannot land more than `cap` hits per second together
         return net * min(hits, float(m.get("cap", 1e9))) * proj_scale * 0.92  # type: ignore[arg-type]
 
@@ -1958,11 +2344,9 @@ def calc_weapon_dps(
     boss_mob_w = boss.weights.get("mobility", 7)
 
     # Evaluate each primary weapon and pick the best active primary (or average rotation)
-    weapon_dps_list: List[float] = []
-    weapon_cls_list: List[str] = []
+    hands: List[Tuple[float, float, str]] = []  # (weapon DPS, minion army DPS while it is held, class)
     avg_homing = 0.0
     avg_pierce = 0.0
-    any_dot = False
 
     active_list = list(primary_weapons) if primary_weapons else []
     for wname in active_list:
@@ -2012,7 +2396,8 @@ def calc_weapon_dps(
             # Verified 2.0 Adamantite Enchantment: halved on homing weapons!
             adam_bonus = eq["adam_spd"] * (0.50 if homing >= 0.45 else 1.0)
         rf_spd += BUFF_MELEE_SPD if w_cls == "Melee" or w.get("whip") else 0.0
-        atk_spd_mult = 1.0 + eq["atk_spd"] + eq[f"atk_spd_{w_cls}"] + eq["rot_atk_spd"] * rot + rf_spd + adam_bonus
+        # OYUN SummonMeleeSpeedDamageClass: whips inherit all melee attack speed
+        atk_spd_mult = 1.0 + eq["atk_spd"] + eq["atk_spd_Melee" if w.get("whip") else f"atk_spd_{w_cls}"] + eq["rot_atk_spd"] * rot + rf_spd + adam_bonus
 
         shots_per_sec = (60.0 / max(1.0, use_time)) * atk_spd_mult * et_spd
 
@@ -2037,60 +2422,47 @@ def calc_weapon_dps(
         # Mana Potion (100) before Hardmode, Super Mana Potion (300) after
         class_tax = mana_uptime(float(w.get("mana", 0.0)) * shots_per_sec, 100.0 if boss.stage == "Pre-HM" else 300.0)  # type: ignore[arg-type]
 
-        # Whips are held while the minion army fights; their tag adds to every minion hit
-        minion_army_dps = 0.0
-        if w_cls == "Summon" and not w.get("minion"):
-            minion_army_dps = support_dps(w)
-
-        wdps = net_hit * proj * shots_per_sec * (1.0 + eff_crit) * pierce_factor * uptime * class_tax + minion_army_dps
+        wdps = net_hit * proj * shots_per_sec * (1.0 + eff_crit) * pierce_factor * uptime * class_tax
         if w.get("minion"):
             wdps = army_dps(wname, None)
-
-        if bool(w.get("dot", False)):
-            any_dot = True
 
         # Lunatic Cultist: OYUN ProjectileID.Sets.CultistIsResistantTo, in all modes (the list is read here as "homing").
         # KOD EmpressofLight.cs: homing, non-summon projectiles deal 0.75x
         if (is_et or boss.index == 23) and "homing_resist" in boss.flags and homing >= 0.45 and w_cls != "Summon":
             wdps *= 0.75
 
-        weapon_dps_list.append(wdps)
-        weapon_cls_list.append(w_cls)
+        # The minion army fights whatever weapon is held; a held whip's tag adds to every minion hit
+        hands.append((wdps, 0.0 if w.get("minion") else support_dps(w), w_cls))
         avg_homing += homing
         avg_pierce += pierce
 
-    if not weapon_dps_list:
-        base_active_dps = 1.0
+    if hands:
+        avg_homing /= len(hands)
+        avg_pierce /= len(hands)
     else:
-        # Primary weapon DPS (if rotation build with multiple primaries, take 65% best + 35% avg)
-        best_w = max(weapon_dps_list)
-        mean_w = sum(weapon_dps_list) / len(weapon_dps_list)
-        base_active_dps = best_w if len(weapon_dps_list) == 1 else (0.65 * best_w + 0.35 * mean_w)
-        if is_et and "class_vulnerability" in boss.flags:
-            # KOD MoonLord.cs: five turns; the called class (all of them in the fifth) deals 1.75x, others 1x (no immunity outside For the
-            # Worthy); summon damage while holding a summon weapon is halved outside the Summon turn.
-            base_active_dps = sum(
-                max(d * (1.75 if turn in (c, "All") else 1.0) * (0.5 if c == "Summon" != turn else 1.0) for d, c in zip(weapon_dps_list, weapon_cls_list))
-                for turn in ("Melee", "Ranged", "Magic", "Summon", "All")
-            ) / 5.0
-        avg_homing /= len(weapon_dps_list)
-        avg_pierce /= len(weapon_dps_list)
+        hands = [(1.0, support_dps(None), "")]
+    if is_et and "class_vulnerability" in boss.flags:
+        # KOD MoonLord.cs:78-107: five turns; the called class (all of them in the fifth) deals 1.75x, others 1x (no immunity outside
+        # For the Worthy); with Chalice of the Moon worn every turn counts as "All"; summon damage while holding a summon weapon is halved outside the Summon turn, so in the fifth one too.
+        def turn_mult(cls: str, held: str, turn: str) -> float:
+            return (1.75 if turn in (cls, "All") or eq["has_chalice"] else 1.0) * (0.5 if cls == held == "Summon" != turn else 1.0)
 
-    # Every build has minion slots: a non-Summoner fills them with its support minion too
-    passive_support_dps = 0.0
-    if archetype != "Summon":
-        passive_support_dps = support_dps(None)
-        if is_et and "class_vulnerability" in boss.flags:
-            passive_support_dps *= 1.3  # 1.75x during two of the five turns
+        base_active_dps = sum(
+            max(d * turn_mult(c, c, turn) + army * turn_mult("Summon", c, turn) for d, army, c in hands)
+            for turn in ("Melee", "Ranged", "Magic", "Summon", "All")
+        ) / 5.0
+    else:
+        # A rotation takes 65% best + 35% average; for one weapon both are the same
+        totals = [d + army for d, army, _ in hands]
+        base_active_dps = 0.65 * max(totals) + 0.35 * sum(totals) / len(totals)
 
     # effect_dps values are already final averages, so graze and class bonuses do not scale them
-    total_dps = ((base_active_dps + passive_support_dps) * graze_mult + eq["effect_dps"]) * (1.0 - boss_dr)
+    total_dps = (base_active_dps * graze_mult + eq["effect_dps"]) * (1.0 - boss_dr)
 
     return {
         "effective_dps": round(max(1.0, total_dps), 1),
         "avg_homing": avg_homing,
         "avg_pierce": avg_pierce,
-        "any_dot": 1.0 if any_dot else 0.0,
         "graze_mult": graze_mult,
     }
 
@@ -2098,6 +2470,15 @@ def calc_weapon_dps(
 # ---------------------------------------------------------------------------
 # 7. Core v3.0 Physics & Survival Evaluation (100% Order-Invariant)
 # ---------------------------------------------------------------------------
+
+_LAST_WORN: Dict[str, Any] = {}  # equipment totals of the last evaluation: trying every reforge on one set adds them up once
+PROJ_UNCERTAINTY = 0.25  # hits per use is estimated for nearly every weapon
+SKILL_SPREAD = 0.7  # TAHMİN: how much players differ in damage taken, as a log-normal spread
+
+
+def _logistic(z: float) -> float:
+    return 1.0 / (1.0 + math.exp(-1.7 * z))
+
 
 def evaluate_v3(
     build: CandidateBuild,
@@ -2135,7 +2516,10 @@ def evaluate_v3(
     slots_used = len(acc_list)
     rf = reforge_bonuses_v3(reforge, slots_used, boss.stage, is_et)
     main = WEAPON_DB.get(primary_weps[0], {}) if primary_weps else {}
-    eq = aggregate_equipment_stats(arm_str, acc_list, support_weps, boss, is_et, str(main.get("cls", "Melee")))
+    worn = (arm_str, tuple(acc_list), tuple(support_weps), diff_key, str(main.get("cls", "Melee")))
+    if _LAST_WORN.get("key") != worn or _LAST_WORN.get("boss") is not boss:
+        _LAST_WORN.update(key=worn, boss=boss, eq=aggregate_equipment_stats(arm_str, acc_list, support_weps, boss, is_et, worn[-1], counts_flight(boss.index, diff_key)))
+    eq = dict(_LAST_WORN["eq"])
     hitbox_mult = 1.0
     if mount:
         eq["mobility"], mount_dmg, hitbox_mult = mount_stats(mount, acc_list)
@@ -2163,24 +2547,31 @@ def evaluate_v3(
     raw_dr = eq["dr"] + rf["dr"] + buff_dr
     eff_dodge = eq["dodge"]
     has_cross = eq["iframe"] > 0.0
-    m_regen, m_potion, m_lifesteal = 1.0, 1.0, 1.0
+    m_regen, m_potion, m_lifesteal = 1.0, 1.0, 1.0  # m_regen: item and Regeneration Potion regen only
+    m_heal = 1.0
+    dot_share = 0.0  # share of the time a damage-over-time debuff is on you
     bypass_dot = 0.0
 
     # Verified 2.0 Eternity/Masochist boss debuffs (data/v3-audit-items-rules.md!)
-    breakers = set(boss.breakers) if is_et else set()
-    if is_et:
+    # KOD MutantBoss.cs:4060: Mutant's Curse of the Moon is the one debuff here without an Eternity check
+    breakers = set(boss.breakers) if is_et else {"curse_of_the_moon"} if boss.index == 35 else set()
+    if breakers:
         if "defenseless" in breakers and eq["defenseless_immune"] == 0.0:
             # KOD HitEffectsPlayer.cs: each hit removes a third of its damage, up to 2/3 of defense
             eff_def -= min(eff_def * 2.0 / 3.0, bstats["raw_dmg"] / 3.0)
         if "oceanic_maul" in breakers and eq["maul_immune"] == 0.0:
             eff_def = max(0.0, eff_def - 10.0)
-            raw_dr = max(0.0, raw_dr - 0.10)
-            m_regen = 0.0  # Bleeding
+            raw_dr -= 0.10
+            # OYUN Player.UpdateLifeRegen: bleeding keeps lifeRegenTime at 0; KOD EModePlayer.cs UpdateBadLifeRegen:
+            # Eternity multiplies item and potion regen by lifeRegenTime / 5 s, so by 0
+            m_regen = 0.0
         if "curse_of_the_moon" in breakers and eq["has_chalice"] == 0.0:
             eff_def = max(0.0, eff_def - 20.0)
             bypass_dot += 5.0  # lifeRegen -10 = 5 HP/s
+            m_regen, dot_share = 0.0, 1.0  # KOD UpdatesPlayer.cs DamageOverTime, like Ivy Venom
         if "ivy_venom" in breakers and eq["ivy_immune"] == 0.0:
             bypass_dot += 8.0  # lifeRegen -16 = 8 HP/s
+            m_regen, dot_share = 0.0, 1.0  # KOD UpdatesPlayer.cs DamageOverTime: positive regen so far is set to 0
         if "moon_bite" in breakers:
             m_lifesteal = 0.0
         if "abominable_presence" in breakers:
@@ -2192,7 +2583,7 @@ def evaluate_v3(
             eff_dodge = 0.0
             m_lifesteal = 0.0
             m_potion *= 0.80
-            m_regen *= 0.80
+            m_heal *= 0.80
 
     # Apply verified 2.0 DR diminishing returns (or vanilla additive DR in Classic/Expert)
     eff_dr = effective_dr(raw_dr, is_et)
@@ -2205,7 +2596,8 @@ def evaluate_v3(
     if is_et and eq["precision"] > 0.0:
         base_hit_rate *= 0.65
     if eq["active_dash"] > 0.0:
-        base_hit_rate *= (0.82 if eq["active_dash"] >= 1.4 else 0.90)
+        # TAHMİN: 0.90 for a plain dash down to 0.82 for the best one (1.4)
+        base_hit_rate *= 0.90 - 0.20 * min(0.4, max(0.0, eq["active_dash"] - 1.0))
     reach_risk = sum(REACH_RISK[WEAPON_REACH.get(w, 2)] for w in primary_weps) / len(primary_weps) if primary_weps else 1.0
     realistic_hit_rate = min(0.85, max(0.05, base_hit_rate * hitbox_mult * reach_risk))
 
@@ -2214,26 +2606,29 @@ def evaluate_v3(
         fang_uptime = min(0.55, realistic_hit_rate * 1.1)
         eff_def = max(0.0, eff_def - 10.0 * fang_uptime)
         bypass_dot += 50.0 * fang_uptime  # lifeRegen -100 = 50 HP/s
-        raw_dr = max(0.0, raw_dr - 0.30 * fang_uptime)
+        m_regen *= 1.0 - fang_uptime  # same DamageOverTime
+        dot_share = max(dot_share, fang_uptime)
+        raw_dr -= 0.30 * fang_uptime
         eff_dr = effective_dr(raw_dr, is_et)
 
     boss_hit = bstats["raw_dmg"]
     dmg_taken = max(1, math.floor((boss_hit - math.ceil(eff_def * k_diff)) * (1.0 - eff_dr)))
     dmg_taken_max = max(1, math.floor((1.15 * boss_hit - math.ceil(eff_def * k_diff)) * (1.0 - eff_dr)))
 
-    # Terraria 1.4.4 1-damage i-frame exception
-    if dmg_taken == 1:
-        iframe_sec = 0.67 if has_cross else 0.33
-    else:
-        iframe_sec = 1.33 if has_cross else 0.67
+    def iframe_for(dmg: int) -> float:
+        """Terraria 1.4.4: a hit for 1 damage gives half the i-frames."""
+        return (0.67 if has_cross else 0.33) if dmg == 1 else (1.33 if has_cross else 0.67)
 
-    # Sustain HPS (Campfire + Heart Lantern + Honey + Regen Potion = 4.5 base)
-    flat_regen = 4.5 + eq["regen"]
+    iframe_sec = iframe_for(dmg_taken)
+
+    # OYUN Player.UpdateLifeRegen: the game adds Campfire 0.5, Heart Lantern 1 and Honey 1 after those debuffs, so they always heal,
+    # and Honey takes 2 HP/s off a debuff's damage. Regeneration Potion (2) and items come before and stop.
+    regen_hps = 2.5 + 2.0 * dot_share + (2.0 + eq["regen"]) * m_regen
     base_potion_hps = (1.67 if boss.stage == "Pre-HM" else (2.50 if boss.stage == "HM" else 3.33)) * eq["heal_mult"]
     lifesteal_hps = eq["lifesteal"] * 1.15
-    net_sustain_hps = round(flat_regen * m_regen + base_potion_hps * m_potion + lifesteal_hps * m_lifesteal, 2)
+    net_sustain_hps = round(regen_hps * m_heal + eq["regen_loss"] + base_potion_hps * m_potion + lifesteal_hps * m_lifesteal, 2)
 
-    max_contact_dps = (dmg_taken_max / iframe_sec) + bypass_dot
+    max_contact_dps = (dmg_taken_max / iframe_for(dmg_taken_max)) + bypass_dot
     incoming_dps = round((dmg_taken / iframe_sec) * realistic_hit_rate * (1.0 - eff_dodge) + bypass_dot, 2)
 
     revive_ehp = eq["revive"] + eq["overheal"] * 0.6
@@ -2245,17 +2640,18 @@ def evaluate_v3(
     # --- Layer 3: Real Dynamic Weapon DPS & TTK ---
     dps_info = calc_weapon_dps(
         primary_weps, support_weps, eq, rf, boss, diff_key,
-        realistic_hit_rate, build.classes_covered, build.archetype, proj_scale,
+        realistic_hit_rate, build.classes_covered, proj_scale,
     )
     effective_dps = dps_info["effective_dps"] * (0.95 if sinew else 1.0)
     boss_hp = bstats["hp"]
-    ttk_sec = round(boss_hp / max(1.0, effective_dps), 1)
+    ttk = boss_hp / max(1.0, effective_dps)
+    ttk_sec = round(ttk, 1)
 
     # --- Layer 1: Hard Gates ---
     time_limit = boss.time_limit
     hard_fail = False
     hard_fail_reason = ""
-    if time_limit is not None and ttk_sec >= time_limit:
+    if time_limit is not None and ttk >= time_limit:
         hard_fail = True
         hard_fail_reason = f"Süre Aşımı ({ttk_sec:.0f}s >= {time_limit:.0f}s — {boss.limit_label})"
     elif is_et and "desperation_gate" in breakers and ttd_sec < 20.0 and eq["has_cheat_death"] == 0.0:
@@ -2274,7 +2670,21 @@ def evaluate_v3(
         and (time_limit is None or ttk_sec <= 0.70 * time_limit)
     )
 
-    # --- Layer 4: 100% Order-Invariant Absolute Score (0..100) ---
+    # --- Layer 4: score = kill speed (45) + survival (45) + debuff immunity (10). 45/45/10 are TAHMİN. ---
+    # Bigger bosses of a harder difficulty may take longer; target_ttk is for Eternity HP
+    target_sec = boss.target_ttk * boss_hp / boss.hp_by_diff[2]
+    speed = target_sec / ttk
+    # Chance to last target_sec: how many times more damage you could take than you will, against skill and few-hit luck.
+    # It ignores your own kill time, so DPS counts only in the first part.
+    margin = (eff_hp + revive_ehp + max(0.0, net_sustain_hps) * target_sec) / (max(0.1, incoming_dps) * target_sec)
+    p_win = _logistic(math.log(margin) / math.sqrt(SKILL_SPREAD ** 2 + 1.0 / max(0.5, hits_to_die)))
+    # The kill time itself is an estimate, so a tight time limit costs points before it is passed
+    in_time = 1.0 if time_limit is None else _logistic(math.log(time_limit / ttk) / PROJ_UNCERTAINTY)
+    parts = {"speed": in_time * 45.0 * speed / (speed + 1.0), "survival": in_time * 45.0 * p_win, "immunity": in_time * 10.0 * eq["debuff_imm"]}
+    raw_score = min(35.0, sum(parts.values())) if hard_fail else sum(parts.values())
+    total_score = round(raw_score, 1)
+
+    # --- Axes (0..10): shown on the site, not part of the score ---
     # 1. Offense / TTK score (0..10 axis, driven strictly by real weapon DPS & TTK!)
     ttk_ratio = boss.target_ttk / max(5.0, ttk_sec)
     # Smooth log-sigmoid curve so 2x faster TTK always scores clearly higher, and Copper Shortsword collapses to ~0.3
@@ -2284,9 +2694,9 @@ def evaluate_v3(
 
     # 2. Survival / EHP & Sustain axes (0..10, driven strictly by equipped armor/accessories/reforge!)
     htd_bench = 6.5 if boss.stage == "Pre-HM" else (6.0 if boss.stage == "HM" else 5.0)
-    def_dr_axis = 10.0 if is_immortal else round(min(10.0, max(0.5, 10.0 * (hits_to_die / (hits_to_die + htd_bench * 0.55)))), 2)
-    sustain_ratio = (net_sustain_hps + (revive_ehp / 45.0)) / max(4.0, incoming_dps * 0.65 + 4.0)
-    sustain_axis = 10.0 if is_immortal else round(min(10.0, max(1.0, 10.0 * (sustain_ratio / (sustain_ratio + 0.55)))), 2)
+    def_dr_axis = round(min(10.0, max(0.5, 10.0 * (hits_to_die / (hits_to_die + htd_bench * 0.55)))), 2)
+    sustain_ratio = max(0.0, net_sustain_hps + (revive_ehp / 45.0)) / max(4.0, incoming_dps * 0.65 + 4.0)
+    sustain_axis = round(min(10.0, max(1.0, 10.0 * (sustain_ratio / (sustain_ratio + 0.55)))), 2)
 
     # 3. Mobility axis (0..10, driven strictly by equipped boots/wings/dash/insignia!)
     mobility_axis = round(min(10.0, max(0.5, mobility * 0.92 + (0.8 if eq["active_dash"] > 0 else 0.0))), 2)
@@ -2303,26 +2713,10 @@ def evaluate_v3(
         "debuff": debuff_axis,
     }
 
-    w = dict(boss.weights)
-    if is_maso:
-        w["mobility"] = min(10, w["mobility"] + 1)
-        w["sustain"] = min(10, w["sustain"] + 1)
-
-    tactical_100 = 100.0 * sum(w[k] * axes[k] for k in w) / sum(w[k] * 10.0 for k in w)
-
-    # Physics survival-margin & TTK score (0..100)
-    survival_margin = ttd_sec / max(1.0, ttk_sec)
-    p_win = 1.0 / (1.0 + math.exp(-1.6 * (min(6.0, survival_margin) - 0.85)))
-    s_ttk = burst_axis / 10.0  # never flat, so more DPS always counts
-    s_skill = min(1.0, 0.42 * min(1.0, hits_to_die / 6.5) + 0.35 * (mobility_axis / 10.0) + 0.23 * (1.0 if revive_ehp > 0 else 0.45))
-    physics_100 = 100.0 * (0.44 * p_win + 0.36 * s_ttk + 0.20 * s_skill)
-
-    if time_limit is not None and not hard_fail and ttk_sec > 0.85 * time_limit:
-        physics_100 *= 0.82
-
     tactical_note = ""
     if is_et and "class_vulnerability" in boss.flags:
-        tactical_note = f"Çağrılan sınıf +%75 hasar verir ({build.classes_covered} sınıf hazır)"
+        tactical_note = ("`Chalice of the Moon` etkisiyle her sınıf her turda +%75 hasar verir" if eq["has_chalice"]
+                         else f"Çağrılan sınıf +%75 hasar verir ({build.classes_covered} sınıf hazır)")
     elif boss.index == 28:
         tactical_note = "Gövdeye vur: kafalar yalnızca 1/5 hasar alır"
     elif boss.index == 29:
@@ -2334,22 +2728,21 @@ def evaluate_v3(
 
     if is_immortal:
         regime = "immortal"
-        ttk_eff = boss.target_ttk / (boss.target_ttk + max(1.0, ttk_sec))
-        total_score = round(min(99.5, 90.0 + 9.5 * ttk_eff), 1)
         tactical_note = f"Ölümsüz Facetank ({dmg_taken_max} max dmg, +{net_sustain_hps:.1f} HP/s >= {max_contact_dps:.1f} DPS)"
     elif hard_fail:
         regime = "hard_fail"
-        total_score = round(min(35.0, 0.45 * tactical_100), 1)
         tactical_note = f"HARD FAIL: {hard_fail_reason}"
     else:
         regime = "normal"
-        total_score = round(0.58 * physics_100 + 0.42 * tactical_100, 1)
 
     return {
         "build": build.name,
         "archetype": build.archetype,
         "class_key": build.class_key or CLASS_KEY_MAP.get(build.archetype, "mixed"),
         "score": total_score,
+        "raw_score": raw_score,  # for comparing builds; "score" is rounded for display
+        "parts": parts,
+        "p_win": p_win,
         "regime": regime,
         "is_immortal": is_immortal,
         "hard_fail": hard_fail,
@@ -2375,10 +2768,11 @@ def evaluate_v3(
         "note": tactical_note,
         # Inputs the site's comparison panel needs to repeat the formula above
         "panel": {
-            "hp": eff_hp, "rawDr": raw_dr, "overhealHp": overheal_hp, "reviveEhp": revive_ehp,
+            "hp": eff_hp, "def": eff_def, "rawDr": raw_dr, "overhealHp": overheal_hp, "reviveEhp": revive_ehp,
             "hitRate": realistic_hit_rate, "dodge": eff_dodge, "bypassDot": bypass_dot,
             "iframe": 1.33 if has_cross else 0.67, "iframeOne": 0.67 if has_cross else 0.33,
-            "canFacetank": not facetank_breakers_active, "htdBench": htd_bench, "targetTtk": boss.target_ttk,
+            "targetSec": target_sec, "debuffImm": eq["debuff_imm"], "mobility": mobility,
+            "skillSpread": SKILL_SPREAD, "projUncertainty": PROJ_UNCERTAINTY,
             "needsTtd20": is_et and "desperation_gate" in breakers and eq["has_cheat_death"] == 0.0,
         },
     }
@@ -2396,85 +2790,169 @@ def _reforge_pool(build: CandidateBuild, diff_key: str) -> Tuple[str, ...]:
         return AUTO_REFORGE_POOL if is_et else ("Warding", "Menacing", "Lucky", "Warding/Menacing", "Lucky/Menacing")
 
 
-Gear = Tuple[float, str, Tuple[str, ...], Optional[str]]  # score, armor, accessories, mount
+Gear = Tuple[float, str, Tuple[str, ...], Optional[str]]  # unrounded score, armor, accessories, mount
+GearPair = Tuple[Gear, Optional[Gear]]  # best on foot, best on a mount
 
 
-_GEAR: Dict[Tuple[CandidateBuild, int, str], Tuple[Gear, Optional[Gear]]] = {}
+_GEAR: Dict[Tuple[CandidateBuild, int, str], GearPair] = {}
 
 
-def gear_options(build: CandidateBuild, boss_index: int, diff_key: str) -> Tuple[Gear, Optional[Gear]]:
+def gear_options(build: CandidateBuild, boss_index: int, diff_key: str) -> GearPair:
     key = (build, boss_index, diff_key)
     if key not in _GEAR:
         _GEAR[key] = _find_gear(build, boss_index, diff_key)
     return _GEAR[key]
 
 
-def _boss_gear(boss_index: int) -> Tuple[int, List[CandidateBuild], Dict[Tuple[CandidateBuild, int, str], Tuple[Gear, Optional[Gear]]]]:
-    cands = build_five_class_candidates(BOSSES[boss_index - 1])
-    for c in cands:
-        for diff_key in DIFFICULTY_KEYS:
-            gear_options(c, boss_index, diff_key)
-    return boss_index, cands, {k: v for k, v in _GEAR.items() if k[1] == boss_index}
+def _table_gear(table: Tuple[int, str]) -> Tuple[Tuple[int, str], List[CandidateBuild], List[GearPair]]:
+    boss_index, diff_key = table
+    cands = build_five_class_candidates(BOSSES[boss_index - 1], diff_key)
+    return table, cands, [gear_options(c, boss_index, diff_key) for c in cands]
 
 
 def warm_gear() -> None:
     """Fill the gear cache for all 700 builds on several CPU cores; the results are the same as one by one."""
-    if len(_CANDS) == len(BOSSES):
+    tables = [(b.index, d) for b in reversed(BOSSES) for d in DIFFICULTY_KEYS]  # late bosses take longest
+    if len(_CANDS) == len(tables):
         return
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) // 2)) as pool:
-        for index, cands, gear in pool.map(_boss_gear, range(1, len(BOSSES) + 1)):
-            _CANDS[index] = cands
-            _GEAR.update(gear)
+        for table, cands, gear in pool.map(_table_gear, tables):
+            _CANDS[table] = cands
+            _GEAR.update({(c, *table): g for c, g in zip(cands, gear)})
 
 
-def _find_gear(build: CandidateBuild, boss_index: int, diff_key: str) -> Tuple[Gear, Optional[Gear]]:
+PAIR_WIDTH = 5
+ARMOR_WIDTH = 20  # armors tried with every reforge before the last round, which tries them all
+# A mix must beat a full set by this much: some set bonuses are not in the engine (Squire's Ballista panic is worth 0.2-0.4 points)
+MIX_MARGIN = 0.5
+
+
+def _gear_value(gear: Gear) -> float:
+    return gear[0] - MIX_MARGIN * is_mix(gear[1])
+
+
+def _climb(build: CandidateBuild, boss: BossProfile, diff_key: str, armor: str, accs: Sequence[str], mount: Optional[str], goal: str = "", thorough: bool = True) -> Gear:
     """
-    (best set on foot, best set on a mount or None when none can be used). No single same-role swap beats either.
-    shortcut: one swap at a time, so a pair of swaps that only helps together is missed.
+    Swap one item at a time while the unrounded score rises (or only one of its parts, named by goal).
+    thorough: a last round tries every swap with every reforge, so no single swap beats the result, then pairs of swaps.
     """
-    boss = BOSSES[boss_index - 1]
     pool = _reforge_pool(build, diff_key)
+    worn = list(accs)
 
-    def climb(armor: str, accs: List[str], mount: Optional[str]) -> Gear:
-        def score(rf: str) -> float:
-            return float(evaluate_v3(build, boss, diff_key, rf, equipped_accessories=accs, override_armor=armor, mount=mount)["score"])
+    def points(rf: str) -> float:
+        res = evaluate_v3(build, boss, diff_key, rf, equipped_accessories=worn, override_armor=armor, mount=mount)
+        return float(res["parts"][goal] if goal else res["raw_score"]) - MIX_MARGIN * is_mix(armor)  # type: ignore[index, arg-type]
 
-        while True:
-            rf = max(pool, key=score)
-            start = top = score(rf)
-            for alt in swap_options(mount, "mount", [], boss_index, diff_key) if mount else []:
-                old_mount, mount = mount, alt
-                new = score(rf)
-                if new > top:
-                    top = new
-                else:
-                    mount = old_mount
-            for alt in swap_options(armor, "armor", [armor], boss_index, diff_key, weapon_cls=build_armor_cls(build)):
-                old, armor = armor, alt
-                new = score(rf)
-                if new > top:
-                    top = new
-                else:
-                    armor = old
-            for i in range(len(accs)):
-                for alt in swap_options(accs[i], "accessory", accs, boss_index, diff_key, mount, wide=True):
-                    old, accs[i] = accs[i], alt
-                    new = score(rf)
-                    if new > top:
-                        top = new
-                    else:
-                        accs[i] = old
-            if top <= start:
-                return top, armor, tuple(accs), mount
+    classes = tuple(dict.fromkeys(str(WEAPON_DB[w]["cls"]) for w in parse_primary_weapons(build.weapons)[0]))
+    armors = [a for a in ARMOR_DB if ITEM_MIN_BOSS[a] <= boss.index and (build_armor_cls(build) is None or armor_fits(a, build_armor_cls(build)))]
+    armors += armor_mixes(boss.index, diff_key in ("eternity", "masochist"), classes)
 
-    foot = climb(build.armor.strip("`"),
-                 adapt_accessories_for_diff(parse_backtick_items(build.accessories), boss_index, diff_key), None)
-    mounts = swap_options("", "mount", [], boss_index, diff_key)
+    top, reforge = max((points(rf), rf) for rf in pool)
+    last_round = False
+
+    def better() -> bool:
+        nonlocal top, reforge
+        if last_round and points(ANY_REFORGE) < top - 0.01:
+            return False
+        new = points(reforge), reforge
+        if last_round or new[0] > top - 1.0:  # a swap far behind is not worth the other reforges until the last round
+            new = max(new, *((points(rf), rf) for rf in pool if rf != reforge))
+        if new[0] <= top + 1e-9:
+            return False
+        top, reforge = new
+        return True
+
+    def in_armor(alt: str) -> float:
+        nonlocal armor
+        old, armor = armor, alt
+        found = points(reforge)
+        armor = old
+        return found
+
+    def options(i: int) -> List[str]:
+        return swap_options(worn[i], "accessory", worn, boss.index, diff_key, mount, wide=True)
+
+    def swap_pair() -> bool:
+        """Two swaps that only help together: two of the best single swaps, or an item that a worn one blocks (one is made from the other) and a swap for that one."""
+        nonlocal top
+        before = list(worn)
+        free = [options(i) for i in range(len(worn))]
+        best = []
+        for i, old in enumerate(before):
+            tried = []
+            for alt in free[i]:
+                worn[i] = alt
+                tried.append((points(reforge), alt))
+            worn[i] = old
+            best.append([alt for _, alt in sorted(tried, reverse=True)[:PAIR_WIDTH]])
+        for i, k in permutations(range(len(before)), 2):
+            worn[k] = ""
+            blocked = [alt for alt in options(i) if alt not in free[i] and alt != before[k]]
+            worn[k] = before[k]
+            for alt in blocked + (best[i] if i < k else []):
+                worn[i] = alt
+                allowed = options(k)
+                for other in best[k]:
+                    if other in allowed:
+                        worn[k] = other
+                        if points(reforge) > top + 1e-9:
+                            top = points(reforge)
+                            return True
+                worn[:] = before
+        return False
+
+    shortlist = sorted(armors, key=in_armor, reverse=True)[:5 * ARMOR_WIDTH]
+    while True:
+        start = top
+        for alt in swap_options(mount, "mount", [], boss.index, diff_key) if mount else []:
+            old_mount, mount = mount, alt
+            if not better():
+                mount = old_mount
+        for alt in armors if last_round else sorted(shortlist, key=in_armor, reverse=True)[:ARMOR_WIDTH]:
+            old, armor = armor, alt
+            if not better():
+                armor = old
+        for i in range(len(worn)):
+            for alt in swap_options(worn[i], "accessory", worn, boss.index, diff_key, mount, wide=True):
+                old, worn[i] = worn[i], alt
+                if not better():
+                    worn[i] = old
+        if top > start:
+            last_round = False
+        elif goal or not thorough:
+            return top + MIX_MARGIN * is_mix(armor), armor, tuple(worn), mount
+        elif not last_round:
+            last_round = True
+        elif swap_pair():
+            last_round = False
+        else:
+            return top + MIX_MARGIN * is_mix(armor), armor, tuple(worn), mount
+
+
+def _seed_gear(build: CandidateBuild, boss_index: int, diff_key: str) -> Tuple[str, Tuple[str, ...]]:
+    return build.armor.strip("`"), tuple(adapt_accessories_for_diff(parse_backtick_items(build.accessories), boss_index, diff_key))
+
+
+def _with_mount(build: CandidateBuild, boss: BossProfile, diff_key: str, foot: Gear, thorough: bool = True) -> GearPair:
+    mounts = swap_options("", "mount", [], boss.index, diff_key)
     if not mounts:
         return foot, None
-    mounted = climb(foot[1], list(foot[2]), mounts[-1])
+    mounted = _climb(build, boss, diff_key, foot[1], foot[2], mounts[-1], thorough=thorough)
     # The mounted set can also be a better set on foot
-    return max(foot, climb(mounted[1], list(mounted[2]), None), key=lambda g: g[0]), mounted
+    return max(foot, _climb(build, boss, diff_key, mounted[1], mounted[2], None, thorough=thorough), key=_gear_value), mounted
+
+
+def _find_gear(build: CandidateBuild, boss_index: int, diff_key: str) -> GearPair:
+    """
+    (best set on foot, best set on a mount or None when none can be used).
+    Climbs from three sets: the seed, and the sets the same search finds for kill speed alone and for survival alone.
+    shortcut: a pair of swaps is only tried among the PAIR_WIDTH best per slot; widen it if a better set is found by hand.
+    """
+    boss = BOSSES[boss_index - 1]
+    armor, accs = _seed_gear(build, boss_index, diff_key)
+    starts = [(armor, accs), *(_climb(build, boss, diff_key, armor, accs, None, goal)[1:3] for goal in ("speed", "survival"))]
+    foot = max((_climb(build, boss, diff_key, a, x, None) for a, x in starts), key=_gear_value)
+    return _with_mount(build, boss, diff_key, foot)
 
 
 def best_gear(build: CandidateBuild, boss_index: int, diff_key: str) -> Tuple[str, Tuple[str, ...], Optional[str]]:
@@ -2515,7 +2993,7 @@ def score_build(
         sc = float(res["score"])
         if sc < worst_score:
             worst_score = sc
-        if best is None or sc > float(best["score"]):
+        if best is None or float(res["raw_score"]) > float(best["raw_score"]):  # type: ignore[arg-type]
             best = res
 
     assert best is not None
@@ -2523,7 +3001,52 @@ def score_build(
     return best
 
 
-PROJ_UNCERTAINTY = 0.25  # hits per use is estimated for nearly every weapon
+def swap_panel(request: str) -> str:
+    """
+    For the site's item swap panel, which runs this file in the browser: JSON in, JSON out.
+    in: boss, diff, classKey, weapons, support, armor, accessories ("" = empty slot), mount (null = on foot);
+        armor is a set name or [helmet, body, legs]; reforges: one per accessory slot, "" = whatever scores best
+    out: result with the best reforge, the armor pieces, the set they complete ("" = none), and what may go into each slot
+    """
+    q = json.loads(request)
+    boss, dk = BOSSES[q["boss"] - 1], q["diff"]
+    seed = next(c for c in _seed_candidates(boss) if c.class_key == q["classKey"])
+    ticks = lambda names, sep: sep.join(f"`{n}`" for n in names if n)
+    build = replace(seed, weapons=" + ".join(map(weapon_text, q["weapons"])), support_weapons=ticks(q["support"], ", "))
+    pins = [r for a, r in zip(q["accessories"], q.get("reforges") or [""] * len(q["accessories"])) if a]
+
+    def per_slot(rf: str) -> List[str]:
+        """The chosen reforges; the open slots share `rf` ("A/B" = first half A, the rest B)."""
+        parts, open_slots = rf.split("/"), pins.count("")
+        fill = iter([parts[0]] * (open_slots // 2 if len(parts) > 1 else open_slots) + [parts[-1]] * open_slots)
+        return [p or next(fill) for p in pins]
+
+    def reforged(rf: str) -> str:
+        return ",".join(per_slot(rf)) if any(pins) and len(pins) > 1 else per_slot(rf)[0] if any(pins) else rf
+
+    armor = q["armor"] if isinstance(q["armor"], list) else armor_pieces(q["armor"], str(WEAPON_DB[q["weapons"][0]]["cls"]))
+    sets = matching_sets(armor)
+    names = sets if len(sets) > 1 else [PIECE_JOIN.join(armor)]
+    res = max((evaluate_v3(build, boss, dk, rf, equipped_accessories=[a for a in q["accessories"] if a], override_armor=name, mount=q["mount"])
+               for name in names for rf in dict.fromkeys(map(reforged, _reforge_pool(build, dk)))), key=lambda r: float(r["raw_score"]))  # type: ignore[arg-type]
+
+    def options(slot: str, names: Sequence[str]) -> List[List[str]]:
+        worn = [n or f"empty {i}" for i, n in enumerate(names)]  # the engine finds a slot by its item, so empty slots need distinct names
+        any_role = slot != "weapon" or seed.class_key == "mixed"
+        return [sorted(alt for alt in swap_options(n, slot, worn, boss.index, dk, q["mount"], weapon_cls=build_armor_cls(seed), any_role=any_role)
+                       if slot != "support" or alt not in WHIP_ITEMS or n in WHIP_ITEMS) for n in worn]
+
+    return json.dumps({
+        "armor": armor,
+        "set": sets[0] if sets else "",
+        "reforges": str(res["reforge"]).split(",") if any(pins) else per_slot(str(res["reforge"])),  # of the filled slots, in order
+        "reforgeOptions": {r: reforge_bonuses_v3(r, 1, boss.stage, dk in ("eternity", "masochist")) for r in AUTO_REFORGE_POOL if "/" not in r},
+        "result": {k: res[k] for k in ("raw_score", "reforge", "effective_dps", "ttk_sec", "effective_def", "effective_dr", "dmg_taken", "hits_to_die",
+                                       "net_sustain_hps", "p_win", "hard_fail_reason")}
+                  | {"hp": res["panel"]["hp"], "mobility": res["panel"]["mobility"], "debuff_imm": res["panel"]["debuffImm"]},  # type: ignore[index]
+        "options": {"weapons": options("weapon", q["weapons"]), "support": options("support", q["support"]), "armor": [sorted(p for p in table if piece_gate(p) <= boss.index) for table in ARMOR_PIECES],
+                    "accessories": options("accessory", q["accessories"]), "mount": [sorted(swap_options("", "mount", [], boss.index, dk))]},
+    })
 
 
 def close_options(cands: Sequence[CandidateBuild], boss: BossProfile, diff_key: str) -> List[str]:
@@ -2570,46 +3093,47 @@ def weapon_text(name: str) -> str:
     return f"`{name}` (`{WEAPON_AMMO[name]}`)" if name in WEAPON_AMMO else f"`{name}`"
 
 
-_CANDS: Dict[int, List[CandidateBuild]] = {}
+_CANDS: Dict[Tuple[int, str], List[CandidateBuild]] = {}
 
 
-def build_five_class_candidates(boss: BossProfile) -> List[CandidateBuild]:
-    if boss.index not in _CANDS:
-        _CANDS[boss.index] = _pick_weapons(_seed_candidates(boss), boss)
-    return _CANDS[boss.index]
+def build_five_class_candidates(boss: BossProfile, diff_key: str) -> List[CandidateBuild]:
+    key = (boss.index, diff_key)
+    if key not in _CANDS:
+        _CANDS[key] = _pick_weapons(_seed_candidates(boss), boss, diff_key)
+    return _CANDS[key]
 
 
-def weapon_pool(boss_index: int, support: bool) -> List[str]:
-    """Weapons (or minions and sentries) obtainable before the boss on every difficulty, without very rare drops."""
+def weapon_pool(boss_index: int, support: bool, diff_key: str) -> List[str]:
+    """Weapons (or minions and sentries) obtainable before the boss on this difficulty, without very rare drops."""
+    closed = {"classic": ETERNITY_ONLY_ITEMS | EXPERT_ONLY_ITEMS, "expert": ETERNITY_ONLY_ITEMS}.get(diff_key, set())
     return [
         n for n, w in WEAPON_DB.items()
         if ITEM_MIN_BOSS.get(n, 99) <= boss_index and bool(w.get("minion")) == support and not w.get("rare")
-        and n not in ETERNITY_ONLY_ITEMS and n not in DEBUFF_SUPPORT and "/" not in n
+        and n not in closed and n not in DEBUFF_SUPPORT and "/" not in n
     ]
 
 
-def _pick_weapons(seeds: List[CandidateBuild], boss: BossProfile) -> List[CandidateBuild]:
+def _pick_weapons(seeds: List[CandidateBuild], boss: BossProfile, diff_key: str) -> List[CandidateBuild]:
     """
-    Give each class its best Eternity weapon, minion and sentry; "mixed" gets the best weapon no other class uses.
-    All weapons are compared in the starting gear, then the best four again, each in its own best gear.
-    shortcut: a weapon that is fifth or lower in the starting gear is never tried in better gear.
+    Give each class its best weapon, minion and sentry on this difficulty; "mixed" gets the best weapon no other class uses.
+    All weapons are compared in the starting gear, then the best four again, each in its own best gear,
+    then minion, sentry and weapon once more in the winner's gear.
+    shortcut: a weapon that needs its own different gear to win is missed when it is fifth or lower in the starting gear.
     """
-    minions = [n for n in weapon_pool(boss.index, True) if not WEAPON_DB[n].get("sentry")]
-    sentries = [n for n in weapon_pool(boss.index, True) if WEAPON_DB[n].get("sentry")]
-    weapons = weapon_pool(boss.index, False)
+    minions = [n for n in weapon_pool(boss.index, True, diff_key) if not WEAPON_DB[n].get("sentry")]
+    sentries = [n for n in weapon_pool(boss.index, True, diff_key) if WEAPON_DB[n].get("sentry")]
+    weapons = weapon_pool(boss.index, False, diff_key)
+    is_et = diff_key in ("eternity", "masochist")
 
     def rank(b: CandidateBuild) -> Tuple[float, float, str]:
-        res = evaluate_v3(b, boss, "eternity", "Menacing")
-        return float(res["score"]), float(res["effective_dps"]), b.weapons  # type: ignore[arg-type]
-
-    def gear_score(b: CandidateBuild) -> float:
-        return max(g[0] for g in gear_options(b, boss.index, "eternity") if g)
+        res = evaluate_v3(b, boss, diff_key, "Menacing")
+        return float(res["raw_score"]), float(res["effective_dps"]), b.weapons  # type: ignore[arg-type]
 
     out: List[CandidateBuild] = []
     best_of: Dict[str, str] = {}
     for seed in seeds:
         debuffs = [x for x in parse_backtick_items(seed.support_weapons) if x in DEBUFF_SUPPORT
-                   and not debuff_immune(boss, "betsy" if x == "Betsy's Wrath" else "ichor", True)]
+                   and not debuff_immune(boss, "betsy" if x == "Betsy's Wrath" else "ichor", is_et)]
         rotation = len(parse_primary_weapons(seed.weapons)[0]) > 1
 
         def with_gear(names: Sequence[str], sup: Sequence[str]) -> CandidateBuild:
@@ -2627,7 +3151,24 @@ def _pick_weapons(seeds: List[CandidateBuild], boss: BossProfile) -> List[Candid
             minion = max(minions, key=lambda m: rank(with_gear(names, [m])))
             sup = [minion, *([max(sentries, key=lambda t: rank(with_gear(names, [minion, t])))] if sentries else [])]
         finalists = sorted(options, key=lambda ns: rank(with_gear(ns, sup)), reverse=True)[:4]
-        names = max(finalists, key=lambda ns: (gear_score(with_gear(ns, sup)), ns))
+        armor, accs = _seed_gear(seed, boss.index, diff_key)
+        found = []
+        for ns in finalists:
+            b = with_gear(ns, sup)
+            pair = _with_mount(b, boss, diff_key, _climb(b, boss, diff_key, armor, accs, None, thorough=False), thorough=False)
+            found.append((max(g[0] for g in pair if g), ns, pair[0]))
+            armor, accs = pair[0][1:3]  # the next weapon starts from this set, which is close to its own best
+        _, names, (_, armor, accs, _) = max(found, key=lambda f: f[:2])
+
+        def in_gear(ns: Sequence[str], support: Sequence[str]) -> float:
+            b = with_gear(ns, support)
+            return max(float(evaluate_v3(b, boss, diff_key, rf, equipped_accessories=accs, override_armor=armor)["raw_score"]) for rf in _reforge_pool(b, diff_key))  # type: ignore[arg-type]
+
+        # The starting gear chose the minion, sentry and finalists: choose each once more in the gear that was found
+        sup = [max(minions, key=lambda m: in_gear(names, [m, *sup[1:]])), *sup[1:]]
+        if sentries:
+            sup = [sup[0], max(sentries, key=lambda t: in_gear(names, [sup[0], t]))]
+        names = max(options, key=lambda ns: in_gear(ns, sup))
         if not rotation and seed.class_key != "mixed":
             best_of[seed.class_key] = names[0]
         picked = with_gear(names, sup)
@@ -2734,7 +3275,7 @@ def _seed_candidates(boss: BossProfile) -> List[CandidateBuild]:
     elif o <= 20:
         core = accs("Spooky Wings", "Master Ninja Gear", "Supreme Deathbringer Fairy", "Sparkling Adoration", "Spectre Enchantment", "Biotonic")
         mage = accs("Spooky Wings", "Master Ninja Gear", "Supreme Deathbringer Fairy", "Wizard Enchantment", "Shroomite Enchantment", "Star Veil")
-        minion = "`Raven Staff`" if o == 19 else "`Raven Staff`, `Golden Shower`"  # Golem Eternity'de Ichor'a bağışık
+        minion = "`Raven Staff`, `Golden Shower`"
         melee_a = "Turtle Armor" if o == 19 else "Beetle Armor"
         magic_w = "Refractor Blaster" if o == 19 else "Laser Machinegun"
         specs = [
@@ -2833,8 +3374,6 @@ def evaluate_all() -> List[Dict[str, object]]:
     assert len(BOSSES) == 35, f"Expected 35 bosses, got {len(BOSSES)}"
     results: List[Dict[str, object]] = []
     for boss in BOSSES:
-        cands = build_five_class_candidates(boss)
-        assert len(cands) == 5, f"Boss {boss.name} must have 5 class candidates"
         boss_entry: Dict[str, object] = {
             "index": boss.index,
             "boss": boss.name,
@@ -2848,6 +3387,7 @@ def evaluate_all() -> List[Dict[str, object]]:
             "difficulties": {},
         }
         for diff_key in DIFFICULTY_KEYS:
+            cands = build_five_class_candidates(boss, diff_key)
             scored = [score_build(c, boss, diff_key) for c in cands]
             # Deterministic tie-breaker on build name guarantees 100% order-invariance
             scored.sort(key=lambda x: (-float(x["score"]), str(x["build"])))
@@ -2869,7 +3409,7 @@ def print_table(results: List[Dict[str, object]]) -> None:
         f"{'Eternity #1':<28} | {'Masochist #1':<28}"
     )
     print("=" * len(header))
-    print("FARGO'S SOULS MOD 2.0 (RETURNAL) — v4.0 REAL-STAT ENGINE (35 BOSSES x 5 CLASSES x 4 DIFFS = 700)")
+    print("FARGO'S SOULS MOD 2.0 (RETURNAL) — v7 REAL-STAT ENGINE (35 BOSSES x 5 CLASSES x 4 DIFFS = 700)")
     print("=" * len(header))
     print(header)
     print("-" * len(header))
@@ -2885,7 +3425,7 @@ def print_table(results: List[Dict[str, object]]) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fargo's Souls 2.0 v4.1 Real-Stat Build Scoring Engine")
+    parser = argparse.ArgumentParser(description="Fargo's Souls 2.0 v7 Real-Stat Build Scoring Engine")
     parser.add_argument("--json", action="store_true", help="Output full JSON results (700 evaluations)")
     parser.add_argument("--boss", type=int, help="Show detailed breakdown for a specific boss index (1-35)")
     args = parser.parse_args()

@@ -31,8 +31,13 @@ def ticks(items: List[str]) -> str:
     return ", ".join(f"`{i}`" for i in items)
 
 
-def cand_of(boss: sb.BossProfile, build: str) -> sb.CandidateBuild:
-    return next(c for c in sb.build_five_class_candidates(boss) if c.name == build)
+def armor_text(name: str) -> str:
+    """`Set` or `Helmet` + `Body` + `Legs`"""
+    return " + ".join(f"`{p}`" for p in name.split(sb.PIECE_JOIN))
+
+
+def cand_of(boss: sb.BossProfile, build: str, diff_key: str = "eternity") -> sb.CandidateBuild:
+    return next(c for c in sb.build_five_class_candidates(boss, diff_key) if c.name == build)
 
 
 def close_text(d: Dict[str, object]) -> str:
@@ -63,15 +68,16 @@ def recipe(i: int, head: str = "") -> str:
         c, r = cand_of(boss, easy), next(x for x in et["rankings"] if x["build"] == easy)
         out.append(f"- **En rahat:** {easy} ({CLASS_TR[r['class_key']]}) · kolaylık `{rated[easy]['score']:.1f}/5` · `{r['score']}` puan")
     out += [f"- **Silah:** {cand.weapons}" + (f" · **destek:** {cand.support_weapons}" if cand.support_weapons else ""),
-            f"- **Zırh:** `{top['armor']}`",
+            f"- **Zırh:** {armor_text(top['armor'])}",
             f"- **Aksesuarlar ({len(top['accessories'])}):** {ticks(top['accessories'])}",
             *mount_line(cand, i, "eternity")]
     for r in et["rankings"][1:]:
         c = cand_of(boss, r["build"])
-        out.append(f"- {CLASS_TR[r['class_key']]} (`{r['score']}` · kolaylık `{rated[r['build']]['score']:.1f}`): {c.weapons}" + (f" + {c.support_weapons}" if c.support_weapons else "") + f" · `{r['armor']}`")
+        out.append(f"- {CLASS_TR[r['class_key']]} (`{r['score']}` · kolaylık `{rated[r['build']]['score']:.1f}`): {c.weapons}" + (f" + {c.support_weapons}" if c.support_weapons else "") + f" · {armor_text(r['armor'])}")
     for dk in ("masochist", "expert", "classic"):
         d = diffs[dk]  # type: ignore[index]
-        out.append(f"- **{DIFF[dk]} #1:** {d['winner']} (`{d['winner_score']}` · `{d['winner_reforge']}`): **`{d['rankings'][0]['armor']}`** · {ticks(d['rankings'][0]['accessories'])}"
+        c = cand_of(boss, d["winner"], dk)
+        out.append(f"- **{DIFF[dk]} #1:** {d['winner']} (`{d['winner_score']}` · `{d['winner_reforge']}`): {c.weapons} + {c.support_weapons} · **{armor_text(d['rankings'][0]['armor'])}** · {ticks(d['rankings'][0]['accessories'])}"
                    + (f" · binek `{d['rankings'][0]['mount']}`" if d['rankings'][0]['mount'] else ""))
         easy_d = ease.table(boss, dk, d["rankings"])[1]
         if easy_d:
@@ -101,11 +107,12 @@ def details() -> str:
                 f"- HP: Classic `{hp[0]}` · Expert `{hp[1]}` · Eternity `{hp[2]}` · Masochist `{hp[3]}`",
                 f"- Savunma: vanilla `{b.def_by_mode[0]}` / Eternity `{b.def_by_mode[1]}` · DR: `{b.dr_by_mode[0]:.0%}` / `{b.dr_by_mode[1]:.0%}`", "",
                 "| Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |", "| :-: | :--- | :-: | :-: | :--- | :--- |"]
-        by = {dk: {x["build"]: x for x in r["difficulties"][dk]["rankings"]} for dk in sb.DIFFICULTY_KEYS}  # type: ignore[index]
-        for n, name in enumerate(by["eternity"], 1):
-            e, m = by["eternity"][name], by["masochist"][name]
-            long = [f"`{x['score']}` ({x['reforge']} · {x['effective_dps']:.0f} · {x['ttk_sec']:.0f} sn)" for x in (e, m)]
-            out.append(f"| {n} | {name} *({CLASS_TR[e['class_key']]})* | `{by['classic'][name]['score']}` | `{by['expert'][name]['score']}` | {long[0]} | {long[1]} |")
+        # One row per class; a cell names its build where that difficulty uses another weapon
+        by = {dk: {x["class_key"]: x for x in r["difficulties"][dk]["rankings"]} for dk in sb.DIFFICULTY_KEYS}  # type: ignore[index]
+        for n, (cls, e) in enumerate(by["eternity"].items(), 1):
+            other = {dk: "" if by[dk][cls]["build"] == e["build"] else f" {by[dk][cls]['build']}" for dk in sb.DIFFICULTY_KEYS}
+            long = [f"`{x['score']}`{other[dk]} ({x['reforge']} · {x['effective_dps']:.0f} · {x['ttk_sec']:.0f} sn)" for dk, x in (("eternity", e), ("masochist", by["masochist"][cls]))]
+            out.append(f"| {n} | {e['build']} *({CLASS_TR[cls]})* | `{by['classic'][cls]['score']}`{other['classic']} | `{by['expert'][cls]['score']}`{other['expert']} | {long[0]} | {long[1]} |")
         out += ["", recipe(i)]
     return "\n".join(out)
 
@@ -165,7 +172,7 @@ def catalog() -> str:
     rest = [a for a in acc if a not in ench + force + soul]
     out = ["# Eşya Kataloğu (Fargo's Souls 2.0)", "",
            "> Bu dosyayı `python data/export_docs.py` üretir, elle düzenleme. Değerler puanlama motorundaki tabloların kendisidir.", ">",
-           "> - Fargo eşyaları: mod kaynak kodu, `2.0` dalı ([FargosSoulsMod](https://github.com/Fargo-Team/FargosSoulsMod/tree/2.0)).",
+           "> - Fargo eşyaları: mod kaynak kodu, `2.0` dalı ([FargosSoulsMod](https://github.com/Fargo-Team/FargosSoulsMod/tree/7d8653d009d03c83a36133ddb79130ef495935e7)).",
            "> - Vanilla silahların hasarı, hızı ve manası yerel `tModLoader.dll`'den okundu. Vanilla zırh set bonusları ve aksesuarlar, oyunun `Player` kodu ekransız çalıştırılarak okundu; `ACCESSORY_DB`'de `WIKI` notu olanlar hariç.",
            "> - Binekler: hız ve hitbox oyunun kendi kodundan (`Terraria.Mount.Initialize`), düşme oranı `ItemDropDatabase`'den okundu.",
            "> - Vanilla silahların çoğunda kullanım başına isabet, oyunun kendi kodu ekransız çalıştırılarak **ÖLÇÜLDÜ** (60, 200 ve 400 piksel). Fargo silahlarında, topuzlarda ve birkaç silahta isabet **TAHMİN**'dir; hangisi olduğu `score_builds.py` satırındaki notta yazar.",

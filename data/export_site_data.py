@@ -731,7 +731,9 @@ def describe(name: str, weapon_cls: Optional[str] = None) -> str:
     weapon_cls: name the helmet for this class; without it all helmets are listed."""
     if name == "Wizard Enchantment":
         return "Altındaki Enchantment'ı Force seviyesine çıkarır"
-    row = sb.ACCESSORY_DB.get(name) or sb.ARMOR_DB.get(name)
+    row = sb.ACCESSORY_DB.get(name) or sb.ARMOR_DB.get(name) or next((t[name] for t in sb.ARMOR_PIECES if name in t), None)
+    if sb.PIECE_JOIN in name:
+        row = {k: v for k, v in sb.armor_row(name, weapon_cls or "Melee").items() if k != "helmet"}
     if row and "by_cls" in row:
         if weapon_cls is None:
             return "; ".join(describe(name, c) for c in row["by_cls"])  # type: ignore[attr-defined]
@@ -739,6 +741,8 @@ def describe(name: str, weapon_cls: Optional[str] = None) -> str:
     if row:
         parts = [fmt.format(round(float(row[k]) * (100 if pct else 1), 1)) for k, fmt, pct in STAT_LABELS if row.get(k)]  # type: ignore[arg-type]
         by_class = {c: [f.format(round(float(row[f"{k}_{c}"]) * 100, 1)) for k, f, _ in STAT_LABELS if f"{k}_{c}" in row] for c in sb.WEAPON_CLASSES}  # type: ignore[arg-type]
+        if by_class["Melee"] and ("atk_spd_Melee" in row or row.get("cls") == "Melee" and "atk_spd" in row):
+            by_class["Melee"].append("(hız kırbaçta da)")
         parts += [f"{c}: {' '.join(v)}" for c, v in by_class.items() if v]
         if "helmet" in row:
             parts.insert(0, f"`{row['helmet']}` ile")
@@ -876,7 +880,9 @@ def get_alternatives(
     total: float, score_with: Callable[[str], float], mount: Optional[str], weapon_cls: Optional[str],
 ) -> List[Dict[str, object]]:
     """Best 2 obtainable swaps for the same role, with the score change measured by the engine."""
-    found = [(score_with(alt), alt) for alt in sb.swap_options(name, slot, equipped, boss.index, diff_key, mount, weapon_cls=weapon_cls)]
+    table = next((t for t in sb.ARMOR_PIECES if name in t), None) if slot == "armor" else None
+    options = [p for p in table if p != name and sb.piece_gate(p) <= boss.index] if table else sb.swap_options(name, slot, equipped, boss.index, diff_key, mount, weapon_cls=weapon_cls)
+    found = [(score_with(alt), alt) for alt in options]
     found.sort(key=lambda x: (-x[0], x[1]))
     return [{"name": n, "delta": round(sc - total, 1), "note": describe(n, weapon_cls)} for sc, n in found[:2]]
 
@@ -898,14 +904,7 @@ def compute_item_breakdown(
     Measures each item's real marginal score delta (FullScore - AblatedScore)
     under the scoring engine and normalizes so sum(item.points) === total identically.
     """
-    is_et = diff_key in ("eternity", "masochist")
-    is_maso = diff_key == "masochist"
-
-    w = dict(boss.weights)
-    if is_maso:
-        w["mobility"] = min(10, w["mobility"] + 1)
-        w["sustain"] = min(10, w["sustain"] + 1)
-
+    w = boss.weights
     axes: Dict[str, float] = score_entry["axes"]  # type: ignore[assignment]
     total = float(score_entry["total"])
     best_reforge = str(score_entry["reforge"])
@@ -947,14 +946,12 @@ def compute_item_breakdown(
         prof, reason = item_axis_profile(mount, "mount", is_primary_weapon=False)
         items_meta.append((mount, "mount", prof, reason))
 
-    # Axis-based baseline contribution (for topAxes & smooth ablation tie-breaking)
-    axis_pts = [0.0 for _ in items_meta]
+    # Which axes each item serves (for topAxes only)
     item_axis_contrib: List[Dict[str, float]] = [{} for _ in items_meta]
     for axis_k, pool_val in axis_pools.items():
         denom = sum(m[2].get(axis_k, 0.08) for m in items_meta)
         for i, m in enumerate(items_meta):
             share = pool_val * (m[2].get(axis_k, 0.08) / denom)
-            axis_pts[i] += share
             item_axis_contrib[i][axis_k] = share
 
     def score_with(iname: str, slot: str, repl: str) -> float:
@@ -965,7 +962,7 @@ def compute_item_breakdown(
         if slot == "weapon":
             ov_weps = " + ".join(f"`{x}`" for x in swap(weapons)) or "`Copper Shortsword`"
         elif slot == "armor":
-            ov_armor = repl
+            ov_armor = sb.PIECE_JOIN.join(repl if p == iname else p for p in armor_pieces)
         elif slot == "accessory":
             accs = swap(accessories)
         else:
@@ -974,14 +971,9 @@ def compute_item_breakdown(
                                     override_weapons=ov_weps, override_armor=ov_armor,
                                     mount=(repl or None) if slot == "mount" else mount)["score"])
 
-    # Leave-one-out: score lost when the item is removed (70%) + its role on the axes (30%)
-    ablation_weights = []
-    for i, (iname, slot, _, _) in enumerate(items_meta):
-        real_delta = max(0.8, total - score_with(iname, slot, ""))
-        ablation_weights.append(0.70 * real_delta + 0.30 * max(0.8, axis_pts[i]))
-
-    w_sum = sum(ablation_weights)
-    raw_points = [total * (aw / w_sum) for aw in ablation_weights] if w_sum > 0 else axis_pts
+    # Leave-one-out: score lost when the item is removed; the floor keeps items that only matter together visible
+    ablation_weights = [max(0.8, total - score_with(iname, slot, "")) for iname, slot, _, _ in items_meta]
+    raw_points = [total * (aw / sum(ablation_weights)) for aw in ablation_weights]
 
     # Round to 1 decimal and absorb any rounding delta into the highest-scoring item
     rounded = [round(p, 1) for p in raw_points]
@@ -1387,7 +1379,7 @@ def extract_backtick_items(text: str) -> List[str]:
 
 
 def is_fargo_item(name: str) -> bool:
-    if name in FARGO_ITEMS:
+    if name in FARGO_ITEMS or any(name in (*helmets, body, legs) for s, (helmets, body, legs) in sb.ARMOR_SETS.items() if s in FARGO_ITEMS):
         return True
     if name.endswith("Enchantment") or name.startswith("Force of ") or name.endswith("Force"):
         return True
@@ -1791,7 +1783,7 @@ def build_farming_arcs() -> List[Dict[str, object]]:
                 },
             ],
             "fastFarmTips": [
-                "`Pungent Eyeball` (5x nadir mob) + `Battle Cry` (3x spawn, etkinlikte 2x) açıkken Hallow/Evil/Blood Moon farmı hızlanır; `War Horn` bunu 5x'e (etkinlikte 3x) çıkarır.",
+                "`Pungent Eyeball` (5x nadir mob) + `Battle Cry` (3x spawn, etkinlikte 2x) açıkken Hallow/Evil/Blood Moon farmı hızlanır; `War Horn` bunu 6x'e (etkinlikte 3.25x) çıkarır.",
                 "`Wizard Enchantment` sadece **hemen altındaki** tekil Enchantment'ı Force seviyesine çıkarır — yanlış slota koyarsan 'Inactive' yazar!",
             ],
             "avoidMistakes": [
@@ -2032,7 +2024,7 @@ def build_anti_grind_shortcuts() -> List[Dict[str, object]]:
             "id": "sc-pungent-battlecry",
             "title": "Pungent Eyeball (5x) + Battle Cry (3x)",
             "category": "Hızlı Drop",
-            "detail": "Wall of Flesh drop'u `Pungent Eyeball` nadir mob spawn oranını 5 kat artırır; Mutant Mod `Battle Cry` spawn hızını 3 katına (etkinlikte 2), `War Horn` 5 katına (etkinlikte 3) çıkarır. Birlikte `Rod of Discord`, `Ectoplasm` ve Biome Mimic farmını hızlandırır.",
+            "detail": "Wall of Flesh drop'u `Pungent Eyeball` nadir mob spawn oranını 5 kat artırır; Mutant Mod `Battle Cry` spawn hızını 3 katına (etkinlikte 2), `War Horn` 6 katına (etkinlikte 3.25) çıkarır. Birlikte `Rod of Discord`, `Ectoplasm` ve Biome Mimic farmını hızlandırır.",
             "items": ["Pungent Eyeball", "Battle Cry", "Rod of Discord"],
         },
         {
@@ -2298,6 +2290,17 @@ def build_fishing_guide() -> Dict[str, object]:
     }
 
 
+def export_engine() -> None:
+    """The scoring engine as text: the site's item swap panel runs it in the browser."""
+    path = os.path.join(ROOT, "site", "data", "engine.js")
+    with open(os.path.join(ROOT, "data", "score_builds.py"), encoding="utf-8") as f:
+        source = f.read()
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("// Auto-generated by data/export_site_data.py — do not hand-edit.\n")
+        f.write(f"window.ENGINE_SOURCE = {json.dumps(source, ensure_ascii=False)};\n")
+    print(f"Exported {path}")
+
+
 def export_all() -> None:
     sprites: Dict[str, Dict[str, str]] = {}
 
@@ -2309,22 +2312,12 @@ def export_all() -> None:
     bosses_out = []
     for boss in sb.BOSSES:
         meta = BOSS_META[boss.index]
-        five_cands = sb.build_five_class_candidates(boss)
+        cands = {dk: {c.class_key: c for c in sb.build_five_class_candidates(boss, dk)} for dk in sb.DIFFICULTY_KEYS}
 
         register(boss.name, "boss")
         register(str(meta["summon"]), "summon")
         et_drop = dict(meta["eternityDrop"])  # type: ignore[arg-type]
         register(str(et_drop["name"]), "accessory")
-
-        # Pre-compute loadout components for all 5 class candidates (engine output)
-        prepped = []
-        for c in five_cands:
-            ck = c.class_key or CLASS_KEY_FROM_ARCH.get(c.archetype, "mixed")
-            w_list, support_list, weapon_ammo, is_rotation, rotation_note = split_weapons(c)
-            gear = {dk: sb.best_gear(c, boss.index, dk) for dk in sb.DIFFICULTY_KEYS}
-            armor_by_diff = {dk: armor for dk, (armor, _, _) in gear.items()}
-            accs_by_diff = {dk: list(accs) for dk, (_, accs, _) in gear.items()}
-            prepped.append((ck, c, w_list, support_list, weapon_ammo, is_rotation, rotation_note, armor_by_diff, accs_by_diff))
 
         # Score all 5 class candidates across all 4 difficulties (classic, expert, eternity, masochist)!
         diff_maps: Dict[str, Dict[str, Dict[str, object]]] = {}
@@ -2334,43 +2327,40 @@ def export_all() -> None:
         close: Dict[str, List[str]] = {}  # classes within the hits-per-use uncertainty of #1
         for dk in sb.DIFFICULTY_KEYS:
             scored_list = []
-            for c in five_cands:
+            for c in cands[dk].values():
                 scored_list.append(sb.score_build(c, boss, dk))
             scored_list.sort(key=lambda x: (-float(x["score"]), str(x["build"])))
             winners[dk] = str(scored_list[0]["build"])
-            close[dk] = sb.close_options(five_cands, boss, dk)
+            close[dk] = sb.close_options(list(cands[dk].values()), boss, dk)
             diff_maps[dk] = {str(entry["build"]): entry for entry in scored_list}
             ease_maps[dk], easiest[dk] = ease.table(boss, dk, scored_list)
 
         builds_out = []
-        for ck, c, w_list, support_list, weapon_ammo, is_rotation, rotation_note, armor_by_diff, accs_by_diff in prepped:
-            for item in w_list:
-                register(item, "weapon")
-            for ammo_item in weapon_ammo.values():
-                register(ammo_item, "weapon")
-            for item in support_list:
-                register(item, "weapon")
-            for item in armor_by_diff.values():
-                register(item, "armor")
-            for d_accs in accs_by_diff.values():
-                for item in d_accs:
-                    register(item, "accessory")
-
-            winner_for = [k for k in sb.DIFFICULTY_KEYS if winners[k] == c.name]
-
-            mount_by_diff = {dk: sb.mount_report(c, boss.index, dk) for dk in sb.DIFFICULTY_KEYS}
-            for rep in mount_by_diff.values():
+        for ck in cands["eternity"]:
+            by_diff, scores_obj, item_breakdown_obj, ease_obj = {}, {}, {}, {}
+            for dk in sb.DIFFICULTY_KEYS:
+                c = cands[dk][ck]
+                e = diff_maps[dk][c.name]
+                w_list, support_list, weapon_ammo, is_rotation, rotation_note = split_weapons(c)
+                armor, accs, mount = sb.best_gear(c, boss.index, dk)
+                armor_cls = sb.build_armor_cls(c) or str(sb.WEAPON_DB[w_list[0]]["cls"])
+                rep = sb.mount_report(c, boss.index, dk)
                 if rep:
                     rep["tie"] = abs(float(rep["delta"])) < sb.MOUNT_MARGIN  # type: ignore[arg-type]
                     rep["note"] = describe(str(rep["name"]))
                     register(str(rep["name"]), "mount")
+                for item in [*w_list, *weapon_ammo.values(), *support_list]:
+                    register(item, "weapon")
+                pieces = armor.split(sb.PIECE_JOIN)  # one name for a full set
+                for item in pieces:
+                    register(item, "armor")
+                for item in accs:
+                    register(item, "accessory")
 
-            scores_obj = {}
-            item_breakdown_obj = {}
-            for dk in sb.DIFFICULTY_KEYS:
-                e = diff_maps[dk][c.name]
                 scores_obj[dk] = {
                     "total": e["score"],
+                    "parts": {k: round(float(v), 1) for k, v in e["parts"].items()},  # type: ignore[attr-defined]
+                    "pWin": round(float(e["p_win"]), 3),  # type: ignore[arg-type]
                     "regime": e["regime"],
                     "isImmortal": e["is_immortal"],
                     "hardFail": e["hard_fail"],
@@ -2395,50 +2385,50 @@ def export_all() -> None:
                     "panel": e["panel"],
                 }
                 bd = compute_item_breakdown(
-                    boss, dk, replace(c, armor=armor_by_diff[dk]), scores_obj[dk], w_list, support_list, [armor_by_diff[dk]],
-                    accs_by_diff[dk], weapon_ammo, diff_maps[dk][c.name]["mount"],
+                    boss, dk, replace(c, armor=armor), scores_obj[dk], w_list, support_list, pieces, list(accs), weapon_ammo, mount,
                 )
                 for entry in bd:
                     alt_cat = "weapon" if entry["slot"] in ("weapon", "support") else str(entry["slot"])
                     for alt in entry["alternatives"]:  # type: ignore[index]
                         register(str(alt["name"]), alt_cat)
                 item_breakdown_obj[dk] = bd
-
-            et_stats = diff_maps["eternity"][c.name]
-            eq_et = sb.aggregate_equipment_stats(armor_by_diff["eternity"], accs_by_diff["eternity"], support_list, boss, True, sb.build_armor_cls(c) or str(sb.WEAPON_DB[w_list[0]]["cls"]))
+                ease_obj[dk] = ease_maps[dk][c.name]
+                eq = sb.aggregate_equipment_stats(armor, accs, support_list, boss, dk in ("eternity", "masochist"), armor_cls)
+                by_diff[dk] = {
+                    "name": c.name,
+                    "weapons": w_list,
+                    "weaponAmmo": weapon_ammo,
+                    "isRotationBuild": is_rotation,
+                    "rotationNote": rotation_note,
+                    "supportWeapons": support_list,
+                    "weaponsText": c.weapons,
+                    "armor": armor,
+                    "armorNote": f"{'Karışık zırh, set bonusu yok' if sb.is_mix(armor) else 'Tam set'}: {describe(armor, armor_cls)}.",
+                    "mount": rep,
+                    "accessories": list(accs),
+                    "stats": {
+                        "hp": int(e["panel"]["hp"]),  # type: ignore[index]
+                        "defense": int(round(float(e["effective_def"]))),  # type: ignore[arg-type]
+                        "dr": round(float(e["effective_dr"]) * 100, 1),  # type: ignore[arg-type]
+                        "grazeMult": round(1.0 + eq["graze"], 2),
+                        "hasRevive": eq["revive"] > 0,
+                        "classesCovered": c.classes_covered,
+                    },
+                }
             builds_out.append({
-                "name": c.name,
                 "classKey": ck,
                 "classLabel": CLASS_LABEL_FROM_KEY[ck],
-                "archetype": c.archetype,
-                "weapons": w_list,
-                "weaponAmmo": weapon_ammo,
-                "isRotationBuild": is_rotation,
-                "rotationNote": rotation_note,
-                "supportWeapons": support_list,
-                "weaponsText": c.weapons,
-                "armorByDiff": armor_by_diff,
-                "armorNoteByDiff": {dk: f"Tam set: {describe(a, sb.build_armor_cls(c) or str(sb.WEAPON_DB[w_list[0]]['cls']))}." for dk, a in armor_by_diff.items()},
-                "mountByDiff": mount_by_diff,
-                "accessories": accs_by_diff["eternity"],
-                "accessoriesByDiff": accs_by_diff,
-                "reforge": {dk: str(scores_obj[dk]["reforge"]) for dk in sb.DIFFICULTY_KEYS},
+                "archetype": cands["eternity"][ck].archetype,
                 "buffs": meta["buffs"],
-                "stats": {
-                    "hp": int(et_stats["panel"]["hp"]),  # type: ignore[index]
-                    "defense": int(round(float(et_stats["effective_def"]))),
-                    "dr": round(float(et_stats["effective_dr"]) * 100, 1),
-                    "grazeMult": round(1.0 + eq_et["graze"], 2),
-                    "hasRevive": eq_et["revive"] > 0,
-                    "classesCovered": c.classes_covered,
-                },
+                "byDiff": by_diff,  # weapons and gear of each difficulty; app.js copies the chosen one onto the build
+                "reforge": {dk: str(scores_obj[dk]["reforge"]) for dk in sb.DIFFICULTY_KEYS},
                 "scores": scores_obj,
                 "itemBreakdown": item_breakdown_obj,
-                "winnerFor": winner_for,
-                "ease": {dk: ease_maps[dk][c.name] for dk in sb.DIFFICULTY_KEYS},
+                "winnerFor": [dk for dk in sb.DIFFICULTY_KEYS if winners[dk] == by_diff[dk]["name"]],
+                "ease": ease_obj,
             })
 
-        builds_out.sort(key=lambda b: (-b["scores"]["eternity"]["total"], b["name"]))
+        builds_out.sort(key=lambda b: (-b["scores"]["eternity"]["total"], b["byDiff"]["eternity"]["name"]))
 
         cl_win, ex_win, et_win, ma_win = winners["classic"], winners["expert"], winners["eternity"], winners["masochist"]
         diff_notes = {
@@ -2550,7 +2540,7 @@ def export_all() -> None:
         "meta": {
             "title": "Fargo's Souls Mod 2.0 (Returnal) — İnteraktif Build & Puanlama Rehberi",
             "version": "2.0 (Returnal)",
-            "engineVersion": "v5.0",
+            "engineVersion": "v7.0",
             "totalBosses": len(bosses_out),
             "totalEvaluations": len(bosses_out) * 5 * 4,
             "classes": [
@@ -2607,4 +2597,6 @@ def export_all() -> None:
 
 
 if __name__ == "__main__":
-    export_all()
+    export_engine()
+    if "--engine-only" not in sys.argv:  # seconds instead of minutes, when no value or rule changed
+        export_all()

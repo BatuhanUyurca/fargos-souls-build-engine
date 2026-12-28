@@ -13,6 +13,11 @@ Runs the mandatory engineering invariants from AGENTS.md §4.4 & Stage 2:
   11. Best Gear Test (no listed armor or accessory alternative scores higher than the recommended one)
   12. Mount Test (gates, Low Ground, and the mount is only chosen when it beats fighting on foot)
   14. Weapon Model Test (whips, minions, sentries, mana, and the engine's own weapon choice)
+  28-30. Score parts, gear search, weapons per difficulty
+  31-32. Bleeding and Chalice of the Moon
+  33. Terraspark Boots upgrades
+  34. Gear search: pairs of swaps
+  15-27. One test per engine rule fixed in v7 (regen, minions, helmets, melee speed, DR, immunities, dashes, i-frames, DoT, Moon Lord)
 
 Usage:
   python data/test_score_builds.py          # all tests, in parallel processes
@@ -45,13 +50,14 @@ def test_1_weapon_swap_sensitivity() -> None:
     failures = []
 
     for boss in sb.BOSSES:
-        cands = sb.build_five_class_candidates(boss)
-        for cand in cands:
-            for diff in sb.DIFFICULTY_KEYS:
+        for diff in sb.DIFFICULTY_KEYS:
+            for cand in sb.build_five_class_candidates(boss, diff):
                 total += 1
                 base = sb.score_build(cand, boss, diff)
                 swapped = sb.score_build(cand, boss, diff, override_weapons="`Copper Shortsword`")
-                if float(swapped["effective_dps"]) < float(base["effective_dps"]):
+                # KOD MoonLord.cs:103-107: minions deal half while a summon weapon is held, so there any other weapon can win
+                halved = boss.index == 24 and diff in ("eternity", "masochist") and cand.class_key == "summoner"
+                if halved or float(swapped["effective_dps"]) < float(base["effective_dps"]):
                     dps_changed += 1
                 else:
                     failures.append((boss.index, boss.name, cand.name, diff, "DPS", base["effective_dps"], swapped["effective_dps"]))
@@ -73,7 +79,7 @@ def test_2_equipment_removal_sensitivity() -> None:
     failures = []
 
     for boss in sb.BOSSES:
-        cands = sb.build_five_class_candidates(boss)
+        cands = sb.build_five_class_candidates(boss, "eternity")
         # Test on the #1 Eternity winner for each boss
         scored = [(sb.score_build(c, boss, "eternity"), c) for c in cands]
         scored.sort(key=lambda x: (-float(x[0]["score"]), x[1].name))
@@ -103,8 +109,8 @@ def test_3_candidate_order_invariance() -> None:
     checked = 0
 
     for boss in sb.BOSSES:
-        cands = sb.build_five_class_candidates(boss)
         for diff in sb.DIFFICULTY_KEYS:
+            cands = sb.build_five_class_candidates(boss, diff)
             checked += 1
             orig = [sb.score_build(c, boss, diff) for c in cands]
             orig.sort(key=lambda x: (-float(x["score"]), str(x["build"])))
@@ -136,9 +142,8 @@ def test_4_strict_slot_cap_and_gates() -> None:
     dup_mega = 0
 
     for boss in sb.BOSSES:
-        cands = sb.build_five_class_candidates(boss)
-        for cand in cands:
-            for diff in sb.DIFFICULTY_KEYS:
+        for diff in sb.DIFFICULTY_KEYS:
+            for cand in sb.build_five_class_candidates(boss, diff):
                 total += 1
                 res = sb.score_build(cand, boss, diff)
                 accs = list(res["accessories"])  # type: ignore[arg-type]
@@ -184,8 +189,8 @@ def test_5_estimate_sensitivity() -> None:
     rng = random.Random(2026)
     fragile = 0
     for boss in sb.BOSSES:
-        cands = sb.build_five_class_candidates(boss)
         for diff in sb.DIFFICULTY_KEYS:
+            cands = sb.build_five_class_candidates(boss, diff)
             base = {c.class_key: float(sb.score_build(c, boss, diff)["score"]) for c in cands}
             top = max(base.values())
             close = set(sb.close_options(cands, boss, diff))
@@ -204,17 +209,17 @@ def test_6_progression_gates() -> None:
     """Every recommended item must be obtainable before its boss, and Classic must not use Expert-only drops."""
     late = []
     for boss in sb.BOSSES:
-        for cand in sb.build_five_class_candidates(boss):
-            primary, support = sb.parse_primary_weapons(cand.weapons)
-            gear = primary + sb.parse_backtick_items(cand.support_weapons)
-            for diff in sb.DIFFICULTY_KEYS:
+        for diff in sb.DIFFICULTY_KEYS:
+            for cand in sb.build_five_class_candidates(boss, diff):
+                primary, _ = sb.parse_primary_weapons(cand.weapons)
                 res = sb.score_build(cand, boss, diff)
-                accs = list(res["accessories"]) + [str(res["armor"])] + [m for m in [res["mount"]] if m]  # type: ignore[arg-type]
-                late += [(boss.index, diff, n) for n in gear + accs if sb.ITEM_MIN_BOSS[n] > boss.index]
-                if diff == "classic":
-                    late += [(boss.index, diff, n) for n in accs if n in sb.EXPERT_ONLY_ITEMS]
-            for n in primary:
-                assert n in sb.WEAPON_DB, n
+                items = primary + sb.parse_backtick_items(cand.support_weapons)
+                items += list(res["accessories"]) + [m for m in [res["mount"]] if m]  # type: ignore[arg-type]
+                late += [(boss.index, diff, n) for n in items if sb.ITEM_MIN_BOSS[n] > boss.index]
+                late += [(boss.index, diff, p) for p in sb.armor_pieces(str(res["armor"]), "Melee") if sb.piece_gate(p) > boss.index]
+                if diff in ("classic", "expert"):
+                    late += [(boss.index, diff, n) for n in items if n in sb.ETERNITY_ONLY_ITEMS or diff == "classic" and n in sb.EXPERT_ONLY_ITEMS]
+                assert all(n in sb.WEAPON_DB for n in primary), primary
     assert not late, f"unobtainable items: {late[:5]}"
     print("[PASS] Test 6 — Progression Gates: every recommended item is obtainable before its boss (700/700)")
 
@@ -224,7 +229,7 @@ def test_7_ease_rating() -> None:
     by = {}
     for boss in sb.BOSSES:
         for diff in sb.DIFFICULTY_KEYS:
-            rows = [sb.score_build(c, boss, diff) for c in sb.build_five_class_candidates(boss)]
+            rows = [sb.score_build(c, boss, diff) for c in sb.build_five_class_candidates(boss, diff)]
             rated, easy = ease.table(boss, diff, rows)
             power = {str(r["build"]): float(r["score"]) for r in rows}
             assert len(rated) == 5 and all(1.0 <= float(v["score"]) <= 5.0 for v in rated.values()), (boss.index, diff)
@@ -271,8 +276,8 @@ def test_9_vanilla_differences() -> None:
 def test_10_distinct_builds_and_lifeforce() -> None:
     """No two class builds of a boss may be the same gear, and Lifeforce Potion adds 20% base HP from Hardmode on."""
     for boss in sb.BOSSES:
-        cands = sb.build_five_class_candidates(boss)
         for diff in sb.DIFFICULTY_KEYS:
+            cands = sb.build_five_class_candidates(boss, diff)
             gear = set()
             for c in cands:
                 res = sb.score_build(c, boss, diff)
@@ -294,8 +299,8 @@ def test_11_recommended_gear_beats_its_alternatives() -> None:
     # KOD BionomicCluster.cs: Anvil recipe, only Deviantt's Deviating Energy gates it
     assert sb.ITEM_MIN_BOSS["Biotonic"] == 11
     for boss in sb.BOSSES:
-        for c in sb.build_five_class_candidates(boss):
-            for diff in sb.DIFFICULTY_KEYS:
+        for diff in sb.DIFFICULTY_KEYS:
+            for c in sb.build_five_class_candidates(boss, diff):
                 res = sb.score_build(c, boss, diff)
                 armor, accs, rf = str(res["armor"]), list(res["accessories"]), str(res["reforge"])  # type: ignore[arg-type]
                 mount = res["mount"]
@@ -323,11 +328,11 @@ def test_12_mounts() -> None:
                 assert not any(sb.MOUNT_DB[m].get("diff") == "masochist" for m in allowed)
             elif boss.index in sb.LOW_GROUND_BOSSES:
                 assert not any(sb.MOUNT_DB[m].get("flies") for m in allowed), (boss.name, diff)
-            for c in sb.build_five_class_candidates(boss):
+            for c in sb.build_five_class_candidates(boss, diff):
                 foot, mounted = sb.gear_options(c, boss.index, diff)
                 res = sb.score_build(c, boss, diff)
                 rides = bool(mounted) and round(mounted[0] - foot[0], 1) >= sb.MOUNT_MARGIN  # type: ignore[index]
-                assert bool(res["mount"]) == rides and res["score"] == (mounted if rides else foot)[0], (boss.name, diff, c.name)  # type: ignore[index]
+                assert bool(res["mount"]) == rides and res["raw_score"] == (mounted if rides else foot)[0], (boss.name, diff, c.name)  # type: ignore[index]
                 if res["mount"]:
                     used += 1
                     assert res["mount"] in allowed, (boss.name, diff, res["mount"])
@@ -347,7 +352,7 @@ def test_13_permanents() -> None:
     inert = 0
     for boss in sb.BOSSES[9:]:
         for diff in ("eternity", "masochist"):
-            for c in sb.build_five_class_candidates(boss):
+            for c in sb.build_five_class_candidates(boss, diff):
                 for gear in sb.gear_options(c, boss.index, diff):
                     if gear is None:
                         continue
@@ -357,7 +362,8 @@ def test_13_permanents() -> None:
                     a, b = (sb.evaluate_v3(c, boss, diff, "Warding", equipped_accessories=accs, override_armor=armor, mount=mount, sinew=s)["score"] for s in (False, True))
                     assert a == b, (boss.name, diff, c.name)
                     inert += not mount
-    gains = [permanent.sinew_gain(b.index, d) for b in sb.BOSSES[9:] for d in ("eternity", "masochist")]
+    # Not on Mutant: there the dash comes from two Souls, and without them the build is dead with or without Deer Sinew
+    gains = [permanent.sinew_gain(b.index, d) for b in sb.BOSSES[9:34] for d in ("eternity", "masochist")]
     assert min(gains) > 0, gains
     print(f"[PASS] Test 13 — Permanent Upgrades: {len(rows)} items; Deer Sinew inert on {inert}/260 recommended sets, +{min(gains)}..+{max(gains)} without a dash")
 
@@ -365,7 +371,7 @@ def test_13_permanents() -> None:
 def test_14_weapon_model() -> None:
     """Summons, mana and weapon choice follow the game's rules."""
     boss = sb.BOSSES[24]
-    cand = next(c for c in sb.build_five_class_candidates(boss) if c.class_key == "summoner")
+    cand = next(c for c in sb.build_five_class_candidates(boss, "eternity") if c.class_key == "summoner")
 
     def dps(weapon: str, support: str) -> float:
         return float(sb.score_build(sb.replace(cand, support_weapons=support), boss, "eternity", override_weapons=f"`{weapon}`")["effective_dps"])
@@ -380,22 +386,304 @@ def test_14_weapon_model() -> None:
     assert ladder[0] == 1.0 and ladder == sorted(ladder, reverse=True) and ladder[-1] >= 0.5
     assert set(sb.WEAPON_REACH) >= {n for n, w in sb.WEAPON_DB.items() if not w.get("minion") and n not in sb.DEBUFF_SUPPORT}
     for b in sb.BOSSES:
-        pool = set(sb.weapon_pool(b.index, False))
-        for c in sb.build_five_class_candidates(b):
+        for c, diff in ((c, d) for d in sb.DIFFICULTY_KEYS for c in sb.build_five_class_candidates(b, d)):
             for name in sb.parse_primary_weapons(c.weapons)[0]:
-                assert name in pool and sb.ITEM_MIN_BOSS[name] <= b.index and name not in sb.ETERNITY_ONLY_ITEMS, (b.name, name)
+                assert name in sb.weapon_pool(b.index, False, diff), (b.name, diff, name)
                 if c.archetype in ("Melee", "Ranged", "Magic", "Summon") and c.class_key != "mixed":
                     assert sb.WEAPON_DB[name]["cls"] == c.archetype, (b.name, c.name, name)
     # Sets with one helmet per class: a mage gets the mage helmet, never the melee one
     assert sb.armor_row("Hallowed Armor", "Magic")["helmet"] == "Hallowed Headgear"
+    # Armor pieces: a complete set is the set's own row, a mix is the plain sum
+    assert set(sb.ARMOR_SETS) == set(sb.ARMOR_DB)
+    for name in sb.ARMOR_DB:
+        for cls in sb.WEAPON_CLASSES:
+            if name != "Gaia Offense Armor":
+                assert sb.armor_row(sb.PIECE_JOIN.join(sb.armor_pieces(name, cls)), cls) == sb.armor_row(name, cls), (name, cls)
+    mix = sb.armor_row("Hallowed Mask + Squire's Plating + Squire's Greaves", "Melee")
+    assert (mix["def"], mix["dmg_Melee"], mix["crit_Melee"], mix.get("dodge")) == (69, 0.25, 0.25, None), mix
+    # Dropping the dominated mixes loses nothing: no mix from a third of all pieces beats the best one kept
+    golem, c = sb.BOSSES[18], sb.CandidateBuild("test", "Melee", "`Terra Blade`", "Squire Armor", "", "", class_key="melee")
+    value = lambda a: float(sb.evaluate_v3(c, golem, "masochist", "Warding", equipped_accessories=["Pure Heart"], override_armor=a)["raw_score"])  # type: ignore[arg-type]
+    pieces = [[p for p in t if sb.piece_gate(p) <= 19][::3] for t in sb.ARMOR_PIECES]
+    listed = max(value(a) for a in [*sb.armor_mixes(19, True, ("Melee",)), *(s for s in sb.ARMOR_DB if sb.ITEM_MIN_BOSS[s] <= 19)])
+    assert max(value(sb.PIECE_JOIN.join((h, b, l))) for h in pieces[0] for b in pieces[1] for l in pieces[2]) <= listed + 1e-9
     assert not sb.armor_fits("Beetle Armor", "Magic") and sb.armor_fits("Gaia Armor", "Magic")
     # Betsy's Curse: helps on Moon Lord, does nothing on the immune Cultist
     for index, helps in ((24, True), (23, False)):
         b = sb.BOSSES[index - 1]
-        c = next(x for x in sb.build_five_class_candidates(b) if x.class_key == "summoner")
+        c = next(x for x in sb.build_five_class_candidates(b, "eternity") if x.class_key == "summoner")
         with_, without = (float(sb.score_build(sb.replace(c, support_weapons=s), b, "eternity")["effective_dps"]) for s in (one + ", `Betsy's Wrath`", one))
         assert (with_ > without) == helps, (b.name, with_, without)
     print("[PASS] Test 14 — Weapon Model: summon slots, whip tags, mana cost and engine-chosen weapons follow the rules")
+
+
+def _aggregate(accs: list, index: int = 24, armor: str = "", cls: str = "Melee") -> dict:
+    return sb.aggregate_equipment_stats(armor, accs, [], sb.BOSSES[index - 1], True, cls)
+
+
+def _fight(boss: sb.BossProfile, diff: str, accs: list, weapons: str = "`Terra Blade`", support: str = "", armor: str = "") -> dict:
+    """One evaluation with exactly this gear: no gear search and no reforge search."""
+    build = sb.CandidateBuild("test", "Multiclass", weapons, armor, "", support, class_key="mixed")
+    return sb.evaluate_v3(build, boss, diff, "Warding", equipped_accessories=accs)
+
+
+def test_15_dot_debuffs_stop_regen() -> None:
+    """Ivy Venom, and Curse of the Moon with the same code, stop positive life regen unless you are immune."""
+    for index, cure in ((18, "Magical Bulb"), (24, "Chalice of the Moon")):
+        boss = sb.BOSSES[index - 1]
+        gain = [_fight(boss, "eternity", [*worn, "Band of Regeneration"])["net_sustain_hps"] - _fight(boss, "eternity", worn)["net_sustain_hps"] for worn in ([], [cure])]
+        assert gain[0] == 0 and abs(gain[1] - 1.0) < 0.011, (boss.name, gain)
+    print("[PASS] Test 15 — Ivy Venom and Curse of the Moon stop regen")
+
+
+def test_16_minions_count_once() -> None:
+    """The minion army adds the same DPS beside a sword and a whip without a tag, and a rotation of both adds it once too."""
+    boss = sb.BOSSES[27]
+
+    def army(weapons: str) -> float:
+        with_, without = (_fight(boss, "eternity", [], weapons, m)["effective_dps"] for m in ("`Stardust Dragon Staff`", ""))
+        return with_ - without
+
+    sword, whip, both = army("`Solar Eruption`"), army("`Firecracker`"), army("`Solar Eruption` + `Firecracker`")
+    assert sword > 0 and abs(whip - sword) < 0.3 and abs(both - sword) < 0.3, (sword, whip, both)
+    print("[PASS] Test 16 — Minion army counts once per held weapon")
+
+
+def test_17_helmet_bonus_is_class_only() -> None:
+    """The helmet's bonus helps its own class, the body and legs help all, and together they are the measured full set."""
+    eq = _aggregate([], armor="Hallowed Armor")
+    assert (eq["dmg"], eq["dmg_Melee"], eq["dmg_Magic"], eq["atk_spd"]) == (0.07, 0.1, 0.0, 0.0), eq
+    for name, row in sb.ARMOR_DB.items():
+        for cls, helmet in row.get("by_cls", {}).items():  # type: ignore[attr-defined]
+            worn = sb.armor_row(name, cls)
+            for k in sb.CLASS_KEYS:
+                if k in helmet:
+                    assert abs(float(worn.get(k, 0.0)) + float(worn.get(f"{k}_{cls}", 0.0)) - helmet[k]) < 1e-9, (name, cls, k)  # type: ignore[arg-type]
+    print("[PASS] Test 17 — Helmet bonuses only help their own class")
+
+
+def test_18_melee_speed() -> None:
+    """Celestial Shell gives melee speed: it helps swords and whips, not guns or staves."""
+    eq = _aggregate(["Celestial Shell"])
+    assert eq["atk_spd"] == 0 and eq["atk_spd_Melee"] == 0.1, eq
+    dps = lambda weapon, accs: _fight(sb.BOSSES[27], "eternity", accs, f"`{weapon}`")["effective_dps"]
+    for weapon, helps in (("Terra Blade", True), ("Kaleidoscope", True), ("Megashark", False), ("Razorblade Typhoon", False)):
+        assert (dps(weapon, ["Feral Claws"]) > dps(weapon, [])) == helps, weapon
+    print("[PASS] Test 18 — Melee speed: melee weapons and whips only")
+
+
+def test_19_negative_dr() -> None:
+    """Negative DR means more damage in every mode; it is not rounded up to zero."""
+    assert sb.effective_dr(-0.1, True) == sb.effective_dr(-0.1, False) == -0.1
+    # 10% Endurance Potion - 10% Oceanic Maul - 15% Crystal Skull
+    assert _fight(sb.BOSSES[20], "eternity", ["Crystal Skull"])["effective_dr"] == -0.15
+    print("[PASS] Test 19 — Negative DR is kept")
+
+
+def test_20_reinforced_plating() -> None:
+    assert _aggregate(["Reinforced Plating"])["defenseless_immune"] == 1.0
+    print("[PASS] Test 20 — Reinforced Plating blocks Defenseless")
+
+    # Warding in Eternity and Masochist: +2 before Hardmode, +3 until Moon Lord is dead, then +4; always +4 elsewhere
+    for index, eternity, each in ((11, True, 2), (12, True, 3), (24, True, 3), (25, True, 4), (11, False, 4), (12, False, 4)):
+        assert sb.reforge_bonuses_v3("Warding", 6, sb.BOSSES[index - 1].stage, eternity)["def"] == 6 * each
+    # One reforge per accessory adds up to the same as one for all
+    for diff_et in (False, True):
+        for rf in sb.AUTO_REFORGE_POOL:
+            one, two = rf.split("/")[0], rf.split("/")[-1]
+            whole = sb.reforge_bonuses_v3(rf, 7, "HM", diff_et)
+            split = sb.reforge_bonuses_v3(",".join([one] * 3 + [two] * 4), 7, "HM", diff_et)
+            assert all(abs(whole[k] - split[k]) < 1e-9 for k in whole), (rf, whole, split)
+
+
+def test_21_ichor_on_golem() -> None:
+    """Golem is immune to Ichor only in Eternity/Masochist, so Classic and Expert builds bring Golden Shower."""
+    boss = sb.BOSSES[18]
+    for diff in sb.DIFFICULTY_KEYS:
+        for c in sb.build_five_class_candidates(boss, diff):
+            helps = diff in ("classic", "expert")
+            assert ("`Golden Shower`" in c.support_weapons) == helps, (c.name, diff)
+            a, b = (_fight(boss, diff, [], c.weapons, x)["effective_dps"] for x in ("`Hive Staff`, `Golden Shower`", "`Hive Staff`"))
+            assert a > b if helps else a == b, (c.name, diff, a, b)
+    print("[PASS] Test 21 — Ichor works on Golem in Classic/Expert only")
+
+
+def test_22_one_dash() -> None:
+    """Dashes do not add up, and Wizard's bonus on Crystal Assassin lowers the hit rate."""
+    assert _aggregate(["The Queen's Stinger", "Betsy's Heart"])["active_dash"] == 0.9
+    plain, wizard = ["Crystal Assassin Enchantment"], ["Wizard Enchantment", "Crystal Assassin Enchantment"]
+    assert abs(_aggregate(wizard)["active_dash"] - 1.3) < 1e-9
+    hit = [_fight(sb.BOSSES[24], "eternity", accs)["panel"]["hitRate"] for accs in (plain, wizard)]
+    assert hit[1] < hit[0], hit
+    print("[PASS] Test 22 — One dash counts, with its Wizard bonus")
+
+
+def test_23_mutant_curse() -> None:
+    """Mutant gives Curse of the Moon (5 HP/s) in every mode; Chalice of the Moon blocks it."""
+    dot = {(d, bool(a)): _fight(sb.BOSSES[34], d, a)["panel"]["bypassDot"] for d in sb.DIFFICULTY_KEYS for a in ([], ["Chalice of the Moon"])}
+    assert dot["classic", False] == dot["expert", False] == 5.0, dot
+    assert all(dot[d, False] - dot[d, True] >= 4.9 for d in ("eternity", "masochist")), dot
+    print("[PASS] Test 23 — Mutant's Curse of the Moon")
+
+
+def test_24_iframes_of_the_largest_hit() -> None:
+    """A largest hit of 2 leaves full i-frames even when the usual hit is 1 (half i-frames)."""
+    boss = sb.replace(sb.BOSSES[1], dmg_by_diff=(11, 11, 11, 11))
+    res = _fight(boss, "classic", ["Mutant Antibodies"])
+    assert (res["dmg_taken"], res["dmg_taken_max"]) == (1, 2) and res["iframe_sec"] == 0.33
+    assert res["is_immortal"], (res["net_sustain_hps"], "HP/s against 2 / 0.67")
+    print("[PASS] Test 24 — Contact damage uses the i-frames of that hit")
+
+
+def test_25_regen_penalty_survives_ivy_venom() -> None:
+    """A debuff that stops healing (Ivy Venom) does not remove the health an accessory costs."""
+    net = [_fight(sb.BOSSES[17], "eternity", accs)["net_sustain_hps"] for accs in ([], ["Fused Lens"])]
+    assert abs(net[0] - net[1] - 3.5) < 0.011, net
+    print("[PASS] Test 25 — Regen penalties survive a debuff that stops healing")
+
+
+def test_26_champion_of_life_halves_dots() -> None:
+    """Hive Staff deals its damage as a debuff, which Champion of Life halves."""
+    life = sb.BOSSES[28]
+    plain = _fight(life, "eternity", [])["effective_dps"]
+    gain = [_fight(b, "eternity", [], support="`Hive Staff`")["effective_dps"] - plain for b in (life, sb.replace(life, flags=()))]
+    assert gain[1] > 1 and abs(gain[0] / gain[1] - 0.5) < 0.02, gain
+    print("[PASS] Test 26 — Champion of Life halves debuff damage")
+
+
+def test_27_moon_lord_turns() -> None:
+    """KOD MoonLord.cs:103-107: holding a summon weapon halves summon damage in every turn but Summon's, also in the fifth ("All")."""
+    moon = sb.BOSSES[23]
+    dps = [_fight(b, "eternity", [], "`Kaleidoscope`", "`Stardust Dragon Staff`")["effective_dps"] for b in (moon, sb.replace(moon, flags=()))]
+    assert abs(dps[0] / dps[1] - (1.75 + 3 * 0.5 + 1.75 * 0.5) / 5) < 1e-3, dps
+    print("[PASS] Test 27 — Moon Lord turns: 0.825x for a whip and its minions")
+
+
+def test_28_score_parts() -> None:
+    """Score = kill speed (45) + survival (45) + immunity (10); each part moves only with its own inputs and has no jump."""
+    boss = sb.BOSSES[27]
+    base = _fight(boss, "eternity", [])
+    assert abs(sum(base["parts"].values()) - base["raw_score"]) < 1e-9
+    # Twice the damage (half the boss HP at the same target time) helps speed and leaves survival alone
+    fast = sb.evaluate_v3(sb.CandidateBuild("t", "Multiclass", "`Terra Blade`", "", "", class_key="mixed"), boss, "eternity", "Warding", equipped_accessories=[], proj_scale=2.0)
+    assert fast["parts"]["speed"] > base["parts"]["speed"] and fast["parts"]["survival"] == base["parts"]["survival"]
+    # Speed is 22.5 of 45 exactly at the target time, and that time follows the difficulty's HP
+    for diff in sb.DIFFICULTY_KEYS:
+        res = _fight(boss, diff, [])
+        ratio = res["panel"]["targetSec"] / (boss.get_stats(diff)["hp"] / res["effective_dps"])
+        assert abs(res["parts"]["speed"] - 45 * ratio / (ratio + 1)) < 1e-6, diff
+    # No cliffs: one more damage from the boss never costs more than a few points, a 1 HP heal is not a revive
+    survival = [_fight(sb.replace(boss, dmg_by_diff=(d,) * 4), "classic", [])["parts"]["survival"] for d in range(20, 400)]
+    drops = [a - b for a, b in zip(survival, survival[1:])]
+    # -0.01: a hit for 2 with full i-frames is slightly less per second than a hit for 1 with half
+    assert min(drops) > -0.01 and max(drops) < 2, (min(drops), max(drops))
+    print("[PASS] Test 28 — Score parts: independent, scaled to the difficulty, no cliffs")
+
+
+def test_29_gear_search() -> None:
+    """No single swap, with any reforge, beats the chosen set by the unrounded score, also when it starts elsewhere."""
+    for index, diff, cls in ((3, "classic", "melee"), (12, "expert", "magic"), (24, "eternity", "ranged"), (35, "masochist", "summoner")):
+        boss = sb.BOSSES[index - 1]
+        c = next(x for x in sb.build_five_class_candidates(boss, diff) if x.class_key == cls)
+        top, armor, accs, _ = sb.gear_options(c, index, diff)[0]
+        again = sb._climb(c, boss, diff, armor, accs, None)
+        best = sb._gear_value((top, armor, accs, None))  # a mix must win by MIX_MARGIN
+        assert sb._gear_value(again) <= best + 1e-9, (boss.name, diff, cls, again, top)
+        seed = sb._climb(c, boss, diff, *sb._seed_gear(c, index, diff), None)
+        assert sb._gear_value(seed) <= best + 1e-9, (boss.name, diff, cls, seed, top)
+    print("[PASS] Test 29 — Gear search: no single swap with any reforge beats the chosen set")
+
+
+def test_30_weapons_per_difficulty() -> None:
+    """Each difficulty picks its own weapons: Eternity drops only where they exist, and some tables really differ."""
+    differ = 0
+    for boss in sb.BOSSES:
+        by = {d: {c.class_key: c.weapons for c in sb.build_five_class_candidates(boss, d)} for d in sb.DIFFICULTY_KEYS}
+        assert all(len(v) == 5 for v in by.values())
+        differ += len({tuple(v.items()) for v in by.values()}) > 1
+        for d in ("classic", "expert"):
+            assert not set(sb.weapon_pool(boss.index, False, d)) & sb.ETERNITY_ONLY_ITEMS
+    assert differ > 0
+    print(f"[PASS] Test 30 — Weapons per difficulty: they differ on {differ}/35 bosses")
+
+
+def test_31_what_still_heals_under_debuffs() -> None:
+    """Campfire, Heart Lantern and Honey (2.5 HP/s) always heal; items and the Regeneration Potion (2 HP/s) stop under bleeding and
+    damage-over-time debuffs; Honey takes 2 HP/s off the latter."""
+    def net(boss: sb.BossProfile, accs: list) -> float:
+        return _fight(boss, "eternity", accs)["net_sustain_hps"]
+
+    # (boss, HP/s lost compared with the same boss without its debuffs)
+    for index, lost in ((21, 2.0), (18, 0.0), (23, 0.0)):  # Oceanic Maul, Ivy Venom, Curse of the Moon
+        boss = sb.BOSSES[index - 1]
+        calm = sb.replace(boss, breakers=())
+        assert abs(net(calm, []) - net(boss, []) - lost) < 0.011, (boss.name, net(calm, []), net(boss, []))
+        assert net(boss, ["Band of Regeneration"]) == net(boss, []), boss.name
+        assert net(calm, ["Band of Regeneration"]) > net(calm, []), boss.name
+    # Immunity brings the items back
+    immune = ["Mutant Antibodies"]
+    assert net(sb.BOSSES[20], [*immune, "Band of Regeneration"]) - net(sb.BOSSES[20], immune) > 0.98
+    print("[PASS] Test 31 — Campfire, lantern and honey heal through debuffs, items do not")
+
+
+def test_32_chalice_on_moon_lord() -> None:
+    """KOD MoonLord.cs IsProjectileValid: with Chalice of the Moon every class deals 1.75x in every turn; the summon halving stays."""
+    moon = sb.BOSSES[23]
+    plain = sb.replace(moon, flags=())
+    ratio = lambda diff, accs, weapon, minion="": (_fight(moon, diff, accs, f"`{weapon}`", minion)["effective_dps"] - sum(float(sb.ACCESSORY_DB[a]["effect_dps"]) for a in accs)) / (  # type: ignore[arg-type]
+        _fight(plain, diff, accs, f"`{weapon}`", minion)["effective_dps"] - sum(float(sb.ACCESSORY_DB[a]["effect_dps"]) for a in accs))  # type: ignore[arg-type]
+    chalice = ["Chalice of the Moon"]
+    for weapon in ("Terra Blade", "Phantasm", "Nebula Blaze"):
+        assert abs(ratio("eternity", [], weapon) - (2 * 1.75 + 3) / 5) < 1e-3, weapon
+        assert abs(ratio("eternity", chalice, weapon) - 1.75) < 1e-3, weapon
+        assert abs(ratio("expert", chalice, weapon) - 1.0) < 1e-3, weapon
+    whip = ratio("eternity", chalice, "Kaleidoscope", "`Stardust Dragon Staff`")
+    assert abs(whip - (1.75 + 4 * 1.75 * 0.5) / 5) < 1e-3, whip
+    # It drops from Moon Lord, so the guide never tells you to wear it there on the first kill
+    assert sb.ITEM_MIN_BOSS["Chalice of the Moon"] > moon.index
+    print("[PASS] Test 32 — Chalice of the Moon: 1.75x for every class on Moon Lord")
+
+
+def test_33_boot_upgrades_keep_terraspark_protection() -> None:
+    """KOD ZephyrBoots.cs, AeolusBoots.cs, SupersonicSoul.cs: everything made from Terraspark Boots keeps its lava and fire protection."""
+    stat = lambda name, key: float(sb.ACCESSORY_DB[name].get(key, 0.0))  # type: ignore[arg-type]
+    made_from = [n for n, parts in sb.MEGA_SOUL_CHILDREN.items() if "Terraspark Boots" in parts and n in sb.ACCESSORY_DB]
+    assert {"Zephyrus Boots", "Aeolus Boots", "Supersonic Soul"} <= set(made_from), made_from
+    for name in made_from:
+        for key in ("debuff_imm", "mobility"):
+            assert stat(name, key) >= stat("Terraspark Boots", key), (name, key)
+    baron = sb.BOSSES[12]
+    worn = ["Gelic Wings", "Supreme Deathbringer Fairy", "Star Veil"]
+    old, new = (_fight(baron, "eternity", [boots, *worn])["raw_score"] for boots in ("Terraspark Boots", "Zephyrus Boots"))
+    assert new >= old, (old, new)
+    print("[PASS] Test 33 — Terraspark Boots upgrades keep its protection")
+
+
+def test_34_search_swaps_blocked_pairs() -> None:
+    """Pure Heart is made from Gelic Wings, so it only fits when the wings change in the same step; one swap at a time gets stuck."""
+    plantera = sb.BOSSES[17]
+    build = sb.CandidateBuild("test", "Melee", "`Twinrangs`", "`Squire Armor`", "", "`Expixive Staff`, `Queen Spider Staff`", class_key="melee")
+    stuck = ["Gelic Wings", "Aeolus Boots", "Supreme Deathbringer Fairy", "Star Veil", "Biotonic", "Reinforced Plating"]
+    start = max(float(sb.evaluate_v3(build, plantera, "eternity", rf, equipped_accessories=stuck, override_armor="Squire Armor")["raw_score"]) for rf in sb._reforge_pool(build, "eternity"))  # type: ignore[arg-type]
+    score, _, accs, _ = sb._climb(build, plantera, "eternity", "Squire Armor", stuck, None)
+    assert "Pure Heart" in accs and "Gelic Wings" not in accs and score > start + 1.0, (start, score, accs)
+    print("[PASS] Test 34 — Gear search swaps blocked pairs")
+
+
+def test_35_flight_time() -> None:
+    """Pure Heart and Chalice lengthen wing time only, boots add less with wings, and only Masochist from Golem on counts it."""
+    assert sb.flight_bonus(["Aeolus Boots"]) == sb.flight_bonus(["Spooky Wings"]) == 0.0
+    assert sb.flight_bonus(["Pure Heart", "Aeolus Boots"]) < 0.0 < sb.flight_bonus(["Pure Heart", "Spooky Wings"])
+    assert sb.flight_bonus(["Spooky Wings", "Aeolus Boots"]) < 0.0
+    assert sb.flight_bonus(["Flight Mastery Soul", "Chalice of the Moon"]) < sb.flight_bonus(["Spooky Wings", "Chalice of the Moon"])
+    assert [sb.counts_flight(*x) for x in ((18, "masochist"), (19, "masochist"), (35, "masochist"), (19, "eternity"))] == [False, True, True, False]
+    worn = ["Spooky Wings", "Star Veil", "Pure Heart"]
+    for diff, found in (("masochist", True), ("eternity", False)):
+        assert ("Aeolus Boots" in sb.swap_options("Star Veil", "accessory", worn, 19, diff, wide=True)) == found
+    assert "Zephyrus Boots" not in sb.swap_options("Star Veil", "accessory", [*worn, "Aeolus Boots"], 19, "masochist", wide=True)
+    # A slot that took boots can go back to a dash, or the search gets stuck on a worse set
+    assert "Master Ninja Gear" in sb.swap_options("Aeolus Boots", "accessory", ["Spooky Wings", "Aeolus Boots"], 19, "masochist", wide=True)
+    print("[PASS] Test 35 — Flight time joins wings, boots and Pure Heart")
 
 
 TESTS = {int(name.split("_")[1]): fn for name, fn in list(globals().items()) if name.startswith("test_")}
@@ -413,7 +701,8 @@ def share_gear(cands: dict, gear: dict) -> None:
 
 def main() -> int:
     wanted = [int(a) for a in sys.argv[1:]] or list(TESTS)
-    sb.warm_gear()
+    if set(wanted) & {*range(1, 15), 21, 29, 30}:  # the others bring their own gear
+        sb.warm_gear()
     if len(wanted) == 1:
         run(wanted[0])
     else:

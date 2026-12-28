@@ -19,7 +19,7 @@ TIERS = {
     4: "Kolaylıklar: bilmezsen boşa uğraşırsın",
 }
 SCOPE = {"E": "Eternity + Masochist", "M": "Masochist", "H": "Her zorluk"}
-GH = "https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/"
+GH = "https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/"
 DLL = "kurulu Souls 2.0.0.8"
 MM = "kurulu Mutant Mod 3.4.0.3"
 
@@ -72,7 +72,7 @@ ROWS = [
      "Ayarlar → Kontroller'de `Active Skill 1/2/3` ve `Active Skill Menu` tuşlarını ata.", DLL),
     (2, "Warding erken oyunda zayıf", "E", False,
      "`Warding` +4, `Armored` +3, `Hard` +1 savunma verir. `Violent` yalnızca melee hızıdır.",
-     "`Warding` Hardmode öncesi +2. `Armored` +%3, `Hard` +%1.5 DR verir. `Violent` her sınıfa +%2 saldırı hızı verir.",
+     "`Warding` Hardmode öncesi +2, Hardmode'da Moon Lord ölene kadar +3, sonra +4. `Armored` +%3, `Hard` +%1.5 DR verir. `Violent` her sınıfa +%2 saldırı hızı verir.",
      "Reforge'u alışkanlıkla değil, build kartındaki öneriye göre seç.", "Content/Items/EModeGlobalItem.cs"),
     (2, "Bildiğin en iyi silah nerf yemiş olabilir", "E", False,
      "`Zenith`, `Daedalus Stormbow`, `Stardust Dragon` kendi döneminin kralıdır.",

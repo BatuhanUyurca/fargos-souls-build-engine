@@ -2,13 +2,13 @@
 
 > Bu dosyayı `python data/export_docs.py` üretir, elle düzenleme. Değerler puanlama motorundaki tabloların kendisidir.
 >
-> - Fargo eşyaları: mod kaynak kodu, `2.0` dalı ([FargosSoulsMod](https://github.com/Fargo-Team/FargosSoulsMod/tree/2.0)).
+> - Fargo eşyaları: mod kaynak kodu, `2.0` dalı ([FargosSoulsMod](https://github.com/Fargo-Team/FargosSoulsMod/tree/7d8653d009d03c83a36133ddb79130ef495935e7)).
 > - Vanilla silahların hasarı, hızı ve manası yerel `tModLoader.dll`'den okundu. Vanilla zırh set bonusları ve aksesuarlar, oyunun `Player` kodu ekransız çalıştırılarak okundu; `ACCESSORY_DB`'de `WIKI` notu olanlar hariç.
 > - Binekler: hız ve hitbox oyunun kendi kodundan (`Terraria.Mount.Initialize`), düşme oranı `ItemDropDatabase`'den okundu.
 > - Vanilla silahların çoğunda kullanım başına isabet, oyunun kendi kodu ekransız çalıştırılarak **ÖLÇÜLDÜ** (60, 200 ve 400 piksel). Fargo silahlarında, topuzlarda ve birkaç silahta isabet **TAHMİN**'dir; hangisi olduğu `score_builds.py` satırındaki notta yazar.
 > - Efekt DPS'i ve mobilite puanı **TAHMİN**'dir.
 
-## Silahlar (291)
+## Silahlar (300)
 
 | Eşya | İlk kullanılabildiği boss | Motorun kullandığı değer |
 | :--- | :--- | :--- |
@@ -193,6 +193,15 @@
 | `Magical Harp` | #17 Lifelight | Magic: 42 hasar, useTime 12, kullanım başına ~1.1 isabet, 5 mana |
 | `Spider Staff` | #12 Queen Slime | Summon: 26 hasar, useTime 30.0, kullanım başına ~1.0 isabet, minyon |
 | `Queen Spider Staff` | #12 Queen Slime | Summon: 26 hasar, useTime 23.08, kullanım başına ~1.0 isabet, nöbetçi |
+| `Ballista Rod` | #7 Queen Bee | Summon: 30 hasar, useTime 187.5, kullanım başına ~1.0 isabet, nöbetçi |
+| `Ballista Cane` | #15 Skeletron Prime | Summon: 74 hasar, useTime 187.5, kullanım başına ~1.0 isabet, nöbetçi |
+| `Ballista Staff` | #20 Betsy | Summon: 156 hasar, useTime 187.5, kullanım başına ~1.0 isabet, nöbetçi |
+| `Flameburst Rod` | #7 Queen Bee | Summon: 17 hasar, useTime 113, kullanım başına ~1.0 isabet, nöbetçi |
+| `Flameburst Cane` | #15 Skeletron Prime | Summon: 42 hasar, useTime 113, kullanım başına ~1.0 isabet, nöbetçi |
+| `Flameburst Staff` | #20 Betsy | Summon: 88 hasar, useTime 95, kullanım başına ~1.0 isabet, nöbetçi |
+| `Explosive Trap Rod` | #7 Queen Bee | Summon: 24 hasar, useTime 88.2, kullanım başına ~0.35 isabet, nöbetçi |
+| `Explosive Trap Cane` | #15 Skeletron Prime | Summon: 59 hasar, useTime 88.2, kullanım başına ~0.35 isabet, nöbetçi |
+| `Explosive Trap Staff` | #20 Betsy | Summon: 126 hasar, useTime 88.2, kullanım başına ~0.35 isabet, nöbetçi |
 | `Pirate Staff` | #12 Queen Slime | Summon: 40 hasar, useTime 46.15, kullanım başına ~1.0 isabet, minyon |
 | `Optic Staff` | #17 Lifelight | Summon: 24 hasar, useTime 36.36, kullanım başına ~1.0 isabet, minyon |
 | `The Eye of Cthulhu` | #19 Golem | Melee: 115 hasar, useTime 10, kullanım başına ~0.96 isabet |
@@ -320,25 +329,25 @@
 | `Necro Armor` | #9 Deerclops | +19 Defense, +%15 hasar, +%10 kritik, hasar/kritik/hız yalnız Ranged |
 | `Obsidian Armor` | #6 Brain of Cthulhu | +15 Defense, +%31 hasar, +%15 saldırı hızı, +1 minyon slotu, hasar/kritik/hız yalnız Summon |
 | `Molten Armor` | #7 Queen Bee | +25 Defense, +%17 hasar, +%7 kritik, +%7 saldırı hızı, hasar/kritik/hız yalnız Melee |
-| `Nekomi Armor` | #11 Wall of Flesh | +17 Defense, +%4 DR, +%7 hasar, +%7 kritik, +2 minyon slotu, hareket +0.5, ~15 ek DPS (tahmin) |
+| `Nekomi Armor` | #11 Wall of Flesh | +17 Defense, +%4 DR, +%7 hasar, +%7 kritik, +2 minyon slotu, hareket +0.5, ~22 ek DPS (tahmin) |
 | `Adept Armor` | #6 Brain of Cthulhu | +15 Defense, +%29 hasar, +%15 kritik, hasar/kritik/hız yalnız Summon |
 | `Explorer Armor` | #1 Trojan Squirrel | +7 Defense, +0.6 can/sn, hareket +0.3 |
 | `Bramblemage Armor` | #4 Cursed Coffin | +15 Defense, +%14 hasar, ~18 ek DPS (tahmin), hasar/kritik/hız yalnız Magic |
 | `Squirreltech Armor` | #1 Trojan Squirrel | +8 Defense, hareket +0.7 |
 | `Spider Armor` | #12 Queen Slime | +20 Defense, +%28 hasar, +3 minyon slotu, hasar/kritik/hız yalnız Summon |
 | `Forbidden Armor` | #12 Queen Slime | +26 Defense, +%25 hasar, +2 minyon slotu, hasar/kritik/hız yalnız Magic ve Summon |
-| `Cobalt Armor` | #12 Queen Slime | `Cobalt Helmet` ile, +32 Defense, +%18 hasar, +%5 kritik, +%15 saldırı hızı; `Cobalt Mask` ile, +23 Defense, +%13 hasar, +%15 kritik; `Cobalt Hat` ile, +21 Defense, +%13 hasar, +%14 kritik |
-| `Palladium Armor` | #12 Queen Slime | `Palladium Mask` ile, +32 Defense, +%17 hasar, +%3 kritik, +%12 saldırı hızı, +2 can/sn; `Palladium Helmet` ile, +23 Defense, +%14 hasar, +%12 kritik, +2 can/sn; `Palladium Headgear` ile, +21 Defense, +%14 hasar, +%12 kritik, +2 can/sn |
-| `Mythril Armor` | #12 Queen Slime | `Mythril Helmet` ile, +37 Defense, +%17 hasar, +%28 kritik; `Mythril Hat` ile, +27 Defense, +%19 hasar, +%17 kritik; `Mythril Hood` ile, +24 Defense, +%22 hasar, +%10 kritik |
-| `Orichalcum Armor` | #12 Queen Slime | `Orichalcum Mask` ile, +42 Defense, +%19 hasar, +%6 kritik, +%11 saldırı hızı, ~35 ek DPS (tahmin); `Orichalcum Helmet` ile, +30 Defense, +%8 hasar, +%21 kritik, ~35 ek DPS (tahmin); `Orichalcum Headgear` ile, +27 Defense, +%8 hasar, +%24 kritik, ~35 ek DPS (tahmin) |
-| `Adamantite Armor` | #12 Queen Slime | `Adamantite Helmet` ile, +50 Defense, +%22 hasar, +%14 kritik, +%20 saldırı hızı; `Adamantite Mask` ile, +36 Defense, +%22 hasar, +%17 kritik; `Adamantite Headgear` ile, +32 Defense, +%20 hasar, +%19 kritik |
-| `Titanium Armor` | #12 Queen Slime | `Titanium Mask` ile, +49 Defense, +%16 hasar, +%15 kritik, +%9 saldırı hızı; `Titanium Helmet` ile, +34 Defense, +%23 hasar, +%13 kritik; `Titanium Headgear` ile, +30 Defense, +%23 hasar, +%13 kritik |
-| `Frost Armor` | #12 Queen Slime | +43 Defense, +%26 hasar, +%11 kritik, Melee: +%10 saldırı hızı, hasar/kritik/hız yalnız Melee ve Ranged |
-| `Crystal Assassin Armor` | #13 Banished Baron | +36 Defense, +%15 hasar, +%15 kritik, hareket +0.4, Melee: +%10 saldırı hızı |
-| `Hallowed Armor` | #15 Skeletron Prime | `Hallowed Mask` ile, +50 Defense, +%17 hasar, +%17 kritik, +%10 saldırı hızı, ~%12 dodge, hareket +0.4; `Hallowed Helmet` ile, +35 Defense, +%22 hasar, +%15 kritik, ~%12 dodge, hareket +0.4; `Hallowed Headgear` ile, +31 Defense, +%19 hasar, +%19 kritik, ~%12 dodge, hareket +0.4; `Hallowed Hood` ile, +27 Defense, +%17 hasar, +3 minyon slotu, ~%12 dodge, hareket +0.4 |
-| `Chlorophyte Armor` | #17 Lifelight | `Chlorophyte Mask` ile, +51 Defense, +%5 DR, +%21 hasar, +%21 kritik, ~70 ek DPS (tahmin); `Chlorophyte Helmet` ile, +44 Defense, +%21 hasar, +%15 kritik, ~70 ek DPS (tahmin); `Chlorophyte Headgear` ile, +38 Defense, +%21 hasar, +%15 kritik, ~70 ek DPS (tahmin) |
+| `Cobalt Armor` | #12 Queen Slime | `Cobalt Helmet` ile, +32 Defense, +%3 hasar, +%5 kritik, Melee: +%15 hasar +%15 saldırı hızı (hız kırbaçta da); `Cobalt Mask` ile, +23 Defense, +%3 hasar, +%5 kritik, Ranged: +%10 hasar +%10 kritik; `Cobalt Hat` ile, +21 Defense, +%3 hasar, +%5 kritik, Magic: +%10 hasar +%9 kritik |
+| `Palladium Armor` | #12 Queen Slime | `Palladium Mask` ile, +32 Defense, +%5 hasar, +%3 kritik, +2 can/sn, Melee: +%12 hasar +%12 saldırı hızı (hız kırbaçta da); `Palladium Helmet` ile, +23 Defense, +%5 hasar, +%3 kritik, +2 can/sn, Ranged: +%9 hasar +%9 kritik; `Palladium Headgear` ile, +21 Defense, +%5 hasar, +%3 kritik, +2 can/sn, Magic: +%9 hasar +%9 kritik |
+| `Mythril Armor` | #12 Queen Slime | `Mythril Helmet` ile, +37 Defense, +%7 hasar, +%10 kritik, Melee: +%10 hasar +%18 kritik; `Mythril Hat` ile, +27 Defense, +%7 hasar, +%10 kritik, Ranged: +%12 hasar +%7 kritik; `Mythril Hood` ile, +24 Defense, +%7 hasar, +%10 kritik, Magic: +%15 hasar |
+| `Orichalcum Armor` | #12 Queen Slime | `Orichalcum Mask` ile, +42 Defense, +%8 hasar, +%6 kritik, ~35 ek DPS (tahmin), Melee: +%11 hasar +%11 saldırı hızı (hız kırbaçta da); `Orichalcum Helmet` ile, +30 Defense, +%8 hasar, +%6 kritik, ~35 ek DPS (tahmin), Ranged: +%15 kritik; `Orichalcum Headgear` ile, +27 Defense, +%8 hasar, +%6 kritik, ~35 ek DPS (tahmin), Magic: +%18 kritik |
+| `Adamantite Armor` | #12 Queen Slime | `Adamantite Helmet` ile, +50 Defense, +%8 hasar, +%7 kritik, Melee: +%14 hasar +%7 kritik +%20 saldırı hızı (hız kırbaçta da); `Adamantite Mask` ile, +36 Defense, +%8 hasar, +%7 kritik, Ranged: +%14 hasar +%10 kritik; `Adamantite Headgear` ile, +32 Defense, +%8 hasar, +%7 kritik, Magic: +%12 hasar +%12 kritik |
+| `Titanium Armor` | #12 Queen Slime | `Titanium Mask` ile, +49 Defense, +%7 hasar, +%6 kritik, Melee: +%9 hasar +%9 kritik +%9 saldırı hızı (hız kırbaçta da); `Titanium Helmet` ile, +34 Defense, +%7 hasar, +%6 kritik, Ranged: +%16 hasar +%7 kritik; `Titanium Headgear` ile, +30 Defense, +%7 hasar, +%6 kritik, Magic: +%16 hasar +%7 kritik |
+| `Frost Armor` | #12 Queen Slime | +43 Defense, +%26 hasar, +%11 kritik, Melee: +%10 saldırı hızı (hız kırbaçta da), hasar/kritik/hız yalnız Melee ve Ranged |
+| `Crystal Assassin Armor` | #13 Banished Baron | +36 Defense, +%15 hasar, +%15 kritik, hareket +0.4, Melee: +%10 saldırı hızı (hız kırbaçta da) |
+| `Hallowed Armor` | #15 Skeletron Prime | `Hallowed Mask` ile, +50 Defense, +%7 hasar, +%7 kritik, ~%12 dodge, hareket +0.4, Melee: +%10 hasar +%10 kritik +%10 saldırı hızı (hız kırbaçta da); `Hallowed Helmet` ile, +35 Defense, +%7 hasar, +%7 kritik, ~%12 dodge, hareket +0.4, Ranged: +%15 hasar +%8 kritik; `Hallowed Headgear` ile, +31 Defense, +%7 hasar, +%7 kritik, ~%12 dodge, hareket +0.4, Magic: +%12 hasar +%12 kritik; `Hallowed Hood` ile, +27 Defense, +%7 hasar, +%7 kritik, +3 minyon slotu, ~%12 dodge, hareket +0.4, Summon: +%10 hasar |
+| `Chlorophyte Armor` | #17 Lifelight | `Chlorophyte Mask` ile, +51 Defense, +%5 DR, +%5 hasar, +%15 kritik, ~70 ek DPS (tahmin), Melee: +%16 hasar +%6 kritik; `Chlorophyte Helmet` ile, +44 Defense, +%5 hasar, +%15 kritik, ~70 ek DPS (tahmin), Ranged: +%16 hasar; `Chlorophyte Headgear` ile, +38 Defense, +%5 hasar, +%15 kritik, ~70 ek DPS (tahmin), Magic: +%16 hasar |
 | `Squire Armor` | #15 Skeletron Prime | +58 Defense, +2 can/sn, +1 nöbetçi slotu, Melee: +%15 hasar +%15 kritik, Summon: +%30 hasar |
-| `Monk Armor` | #15 Skeletron Prime | +46 Defense, +1 nöbetçi slotu, Melee: +%20 hasar +%15 kritik +%20 saldırı hızı, Summon: +%30 hasar |
+| `Monk Armor` | #15 Skeletron Prime | +46 Defense, +1 nöbetçi slotu, Melee: +%20 hasar +%15 kritik +%20 saldırı hızı (hız kırbaçta da), Summon: +%30 hasar |
 | `Huntress Armor` | #15 Skeletron Prime | +36 Defense, +1 nöbetçi slotu, Ranged: +%20 hasar +%10 kritik, Summon: +%30 hasar |
 | `Apprentice Armor` | #15 Skeletron Prime | +32 Defense, +1 nöbetçi slotu, Magic: +%20 hasar +%20 kritik, Summon: +%30 hasar |
 | `Turtle Armor` | #17 Lifelight | +65 Defense, +%15 DR, +%14 hasar, +%12 kritik, hasar/kritik/hız yalnız Melee |
@@ -349,7 +358,7 @@
 | `Beetle Armor` | #20 Betsy | +73 Defense, +%25 DR, +%11 hasar, +%5 kritik, +%6 saldırı hızı, hasar/kritik/hız yalnız Melee |
 | `Beetle Scale Armor` | #20 Betsy | +61 Defense, +%34 hasar, +%8 kritik, +%32 saldırı hızı, hasar/kritik/hız yalnız Melee |
 | `Valhalla Knight Armor` | #20 Betsy | +68 Defense, +4 can/sn, +2 nöbetçi slotu, Melee: +%10 hasar +%20 kritik, Summon: +%60 hasar |
-| `Shinobi Infiltrator Armor` | #20 Betsy | +54 Defense, +2 nöbetçi slotu, Melee: +%20 hasar +%25 kritik +%20 saldırı hızı, Summon: +%60 hasar |
+| `Shinobi Infiltrator Armor` | #20 Betsy | +54 Defense, +2 nöbetçi slotu, Melee: +%20 hasar +%25 kritik +%20 saldırı hızı (hız kırbaçta da), Summon: +%60 hasar |
 | `Red Riding Armor` | #20 Betsy | +48 Defense, +2 nöbetçi slotu, Ranged: +%25 hasar +%20 kritik, Summon: +%60 hasar |
 | `Dark Artist Armor` | #20 Betsy | +42 Defense, +2 nöbetçi slotu, Magic: +%25 hasar +%25 kritik, Summon: +%60 hasar |
 | `Gaia Armor` | #24 Moon Lord | +50 Defense, +%4 DR, +%30 hasar, +%18 kritik, +2 minyon slotu, hareket +0.6 |
@@ -451,7 +460,7 @@
 | `Arch Wizard's Soul` | #25 Champion of Timber | +%22 hasar, +%10 kritik, hasar/kritik/hız yalnız Magic |
 | `Conjurist's Soul` | #25 Champion of Timber | +%22 hasar, +3 minyon slotu, hasar/kritik/hız yalnız Summon |
 | `Colossus Soul` | #25 Champion of Timber | +10 Defense, +50 maks. can, +%20 DR, +2 can/sn, +%33 iksir iyileştirmesi, debuff bağışıklığı |
-| `Supersonic Soul` | #25 Champion of Timber | ~%16.7 dodge, uzun i-frame, dash, hareket +4.5 |
+| `Supersonic Soul` | #25 Champion of Timber | ~%16.7 dodge, uzun i-frame, dash, hareket +4.5, debuff bağışıklığı |
 | `Flight Mastery Soul` | #25 Champion of Timber | hareket +5.2 |
 | `Soul of the Universe` | #35 Mutant | +%50 hasar, +%25 kritik, +%25 saldırı hızı, +3 minyon slotu |
 | `Soul of Dimensions` | #35 Mutant | +12 Defense, +100 maks. can, +%20 DR, +2 can/sn, +%33 iksir iyileştirmesi, ~%16.7 dodge, uzun i-frame, dash, hareket +5.8, debuff bağışıklığı, ~20 ek DPS (tahmin) |
@@ -474,8 +483,8 @@
 | `Terraspark Boots` | #8 Skeletron | hareket +2.8, debuff bağışıklığı |
 | `Terraspark/Zephyrus Boots` | başlangıç | hareket +3, debuff bağışıklığı |
 | `Amphibian Boots` | #4 Cursed Coffin | hareket +2.5 |
-| `Zephyrus Boots` | #11 Wall of Flesh | hareket +3.2 |
-| `Aeolus Boots` | #17 Lifelight | hareket +3.8 |
+| `Zephyrus Boots` | #11 Wall of Flesh | hareket +3.2, debuff bağışıklığı |
+| `Aeolus Boots` | #17 Lifelight | hareket +3.8, debuff bağışıklığı |
 | `Magiluminescence` | #1 Trojan Squirrel | hareket +1.2 |
 | `Cloud in a Bottle` | #1 Trojan Squirrel | hareket +1.3 |
 | `Blizzard in a Bottle` | #1 Trojan Squirrel | hareket +1.4 |
@@ -552,9 +561,9 @@
 | `Summoner Emblem` | #12 Queen Slime | +%15 hasar, hasar/kritik/hız yalnız Summon |
 | `Avenger Emblem` | #17 Lifelight | +%12 hasar |
 | `Destroyer Emblem` | #20 Betsy | +%10 hasar, +%8 kritik |
-| `Fire Gauntlet` | #17 Lifelight | +%12 hasar, +%12 saldırı hızı, Summon: +%12 saldırı hızı, hasar/kritik/hız yalnız Melee |
-| `Feral Claws` | #1 Trojan Squirrel | Melee: +%12 saldırı hızı, Summon: +%12 saldırı hızı |
-| `Berserker's Glove` | #12 Queen Slime | +8 Defense, Melee: +%12 saldırı hızı, Summon: +%12 saldırı hızı |
+| `Fire Gauntlet` | #17 Lifelight | +%12 hasar, +%12 saldırı hızı, hasar/kritik/hız yalnız Melee |
+| `Feral Claws` | #1 Trojan Squirrel | Melee: +%12 saldırı hızı (hız kırbaçta da) |
+| `Berserker's Glove` | #12 Queen Slime | +8 Defense, Melee: +%12 saldırı hızı (hız kırbaçta da) |
 | `Flesh Knuckles` | #12 Queen Slime | +8 Defense |
 | `Putrid Scent` | #12 Queen Slime | +%5 hasar, +%5 kritik |
 | `Magic Quiver` | #12 Queen Slime | +%10 ok hasarı |
@@ -565,7 +574,7 @@
 | `Hercules Beetle` | #19 Golem | +%15 hasar, hasar/kritik/hız yalnız Summon |
 | `Apprentice's Scarf` | #7 Queen Bee | +%10 hasar, +1 nöbetçi slotu, hasar/kritik/hız yalnız Summon |
 | `Recon Scope` | #20 Betsy | +%10 hasar, +%10 kritik, hasar/kritik/hız yalnız Ranged |
-| `Celestial Shell` | #20 Betsy | +6 Defense, +%10 hasar, +%2 kritik, +%10 saldırı hızı, +1.5 can/sn |
+| `Celestial Shell` | #20 Betsy | +6 Defense, +%10 hasar, +%2 kritik, +1.5 can/sn, Melee: +%10 saldırı hızı (hız kırbaçta da) |
 | `Papyrus Scarab` | #19 Golem | +%15 hasar, +1 minyon slotu, hasar/kritik/hız yalnız Summon |
 | `Verdant Doomsayer Mask` | #24 Moon Lord | +1.5 can/sn, debuff bağışıklığı, ~125 ek DPS (tahmin) |
 | `Mark of the Master` | #25 Champion of Timber | +%5 DR, +%8 hasar, +%8 kritik, Precision Mode, dash, hareket +1.6, debuff bağışıklığı, ~340 ek DPS (tahmin) |

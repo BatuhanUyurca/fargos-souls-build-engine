@@ -2,7 +2,7 @@
 
 > **Kapsam:** Saf **Terraria 1.4.4+ / Fargo's Souls Mod 2.0 (*Returnal*)** (Calamity veya başka içerik modu YOK).  
 > **Kaynak:** `fargosmods.wiki.gg` (2.0 *Returnal* Eternity & Masochist Mode mekanikleri ve boss drop doğrulaması).  
-> **Amaç:** `@scorer` için her boss öncesi build puanlama motorunda (`score_builds.py`) kullanılacak doğrulanmış 0–10 ağırlık profilleri ve taktiksel karşılaştırma verisi.
+> **Amaç:** `@scorer` için her boss öncesi build 0–10 boss profilleri ve taktiksel karşılaştırma verisi. **v7'den beri bu değerler puan ağırlığı değildir**; motor yalnız `Mobility` değerini isabet süresi tahmininde kullanır.
 
 ---
 
@@ -198,7 +198,7 @@
 - **Güçlülükler / Tehditler:**
   - **Mesafe Kısıtlaması (Tongue):** Çok uzaklaşırsan diliyle seni geri çeker; yavaş köprü koşusunu affetmez.
   - **Değişen Göz Zayıflığı & Deathray:** Gözler dönüşümlü olarak hasar alır ve değişirken ölüm ışını (`Deathray`) ateşler.
-  - Faz geçişlerinde `Cursed Flames` ve `Ichor` yaylımları + yenilenen `The Hungry` ordusu.
+  - Faz geçişlerinde `Cursed Flames` ve `Ichor` yaylımları + yenilenen `The Hungry` ordusu (Eternity taban hasarı 60).
 - **Zayıflıklar / Karşı Oyun:**
   - Uzun ve pürüzsüz `Instabridge` + yüksek koşu hızı (`Terraspark`/`Lightning Boots`) + delici/yüksek burst silahlar (`Star Cannon`, `Hellwing Bow`, `Night's Edge`, `Beenades`).
   - `The Hungry`'yi delip doğrudan aktif göze/ağıza yüksek burst vurmak savaşı enrage hızına ulaşmadan bitirir.
@@ -359,7 +359,7 @@
 ### 24. `Moon Lord`
 - **Aşama / Çağrı / Biyom:** HM 11 (Hardmode Final) | 4 `Celestial Pillar` / `Celestial Sigil` | Herhangi bir biyom (uzun gökyüzü arenası).
 - **Güçlülükler / Tehditler:**
-  - **Sınıf çağrısı:** Moon Lord sırayla bir sınıf çağırır (Melee → Ranged → Magic → Summon → hepsi, her tur en çok 30 sn). Çağrılan sınıf **1.75x** hasar verir, diğerleri 1x; bağışıklık yalnız `For the Worthy` dünyasında var. Elinde summon silahı varken Summon turu dışında minyon hasarı yarıya iner. ([MoonLord.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Bosses/VanillaEternity/MoonLord.cs))
+  - **Sınıf çağrısı:** Moon Lord sırayla bir sınıf çağırır (Melee → Ranged → Magic → Summon → hepsi, her tur en çok 30 sn). Çağrılan sınıf **1.75x** hasar verir, diğerleri 1x; bağışıklık yalnız `For the Worthy` dünyasında var. Elinde summon silahı varken Summon turu dışında minyon hasarı yarıya iner. ([MoonLord.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/VanillaEternity/MoonLord.cs))
   - `Curse of the Moon` debuff'ı, `Phantasmal Deathray`, 3 `True Eye of Cthulhu` çapraz ateşi ve uzun yıpratma savaşı.
 - **Zayıflıklar / Karşı Oyun:**
   - **Sınıf rotasyonu:** dört sınıftan birer silah taşı ve çağrılana geç. Tek sınıf da bitirir, ama daha yavaş.
@@ -439,7 +439,7 @@
 ### 30. `Champion of Shadow` (Güncel/2.0 Adı: `Champion of Death`)
 - **Aşama / Çağrı / Biyom:** Post-ML 6 | `Sigil of Champions` | `Corruption` veya `Crimson`, **Gece**.
 - **Güçlülükler / Tehditler:**
-  - Gölge küreleri fırlatır; bunlar düşman mermisidir, boss'u **korumaz** ve boss her an hasar alır. ([ShadowChampion.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Bosses/Champions/Shadow/ShadowChampion.cs))
+  - Gölge küreleri fırlatır; bunlar düşman mermisidir, boss'u **korumaz** ve boss her an hasar alır. ([ShadowChampion.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/Champions/Shadow/ShadowChampion.cs))
   - Hasar almayan gölge klonları sırayla ekran boyu yüksek hızlı dash yapar; ekranı dolduran tırpan ve karanlık büyü desenleri.
 - **Zayıflıklar / Karşı Oyun:**
   - Küreleri temizlemeye uğraşma, hasarı doğrudan boss'a ver.
@@ -451,7 +451,7 @@
 ### 31. `Champion of Spirit`
 - **Aşama / Çağrı / Biyom:** Post-ML 7 | `Sigil of Champions` | `Underground Desert` (**doğal arka plan duvarı önünde** olmalı, yoksa despawn/bug riski).
 - **Güçlülükler / Tehditler:**
-  - 10 sn süren, hasar almadığı bir faz vardır. Mermi yansıtması kodda **yoktur**. ([SpiritChampion.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Bosses/Champions/Spirit/SpiritChampion.cs))
+  - 10 sn süren, hasar almadığı bir faz vardır. Mermi yansıtması kodda **yoktur**. ([SpiritChampion.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/Champions/Spirit/SpiritChampion.cs))
   - **Yakalama & İyileşme (Grab):** Oyuncuyu yakalayıp kendini iyileştirir (hareket tuşlarını hızlıca basarak kurtulunur).
   - Yeraltı çölünde ruh alevleri ve çoklu el saldırıları.
 - **Zayıflıklar / Karşı Oyun:**

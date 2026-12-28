@@ -58,7 +58,7 @@ BOSS_PLAY: Dict[int, Tuple[int, int, List[str]]] = {
     17: (1, 2, ["**Yer:** uzak durma, ışınları uzaktakini cezalandırır. [G]",
                 "**Kaçış:** art arda nişanlı dash'lerde Spazmatism gibi çapraz kaç; mızrak atışında güvenli boşluklar var. [G]"]),
     18: (2, 0, ["**Yer:** etrafında daire çiz. Dikenli sarmaşık çıkınca açılıp uzaktan kıvrıl. [G]",
-                "**Dikkat:** yaprak halkası mermini tutar; delici ya da güdümlü silah işini kolaylaştırır. [G]"]),
+                "**Dikkat:** yaprak halkası mermini tutar; delici ya da güdümlü silah işini kolaylaştırır. Eternity'de yaprağın taban canı 1150, savunması 30; Masochist'te kesmeye çalışma (9999 can ve savunma). [G][K]"]),
     19: (1, 0, ["**Yer:** kafa ayrılınca ona 350 pikselden yakın durursan normal atışları durur (Masochist hariç). [K]",
                 "**Kaçış:** saldırılarının bir kısmı zıplayıp inişine bağlı; inişi bekle. [G]",
                 "**Dikkat:** isabetleri savunmanı siler, bağışıklık veren eşya tak. Yakınında platformda duramazsın, kanca çalışmaz. [G][K]"]),
@@ -275,6 +275,6 @@ def easiest(rows: Sequence[Tuple[str, float, float]]) -> Optional[str]:
 
 
 def table(boss: sb.BossProfile, diff_key: str, rankings: Sequence[Dict[str, object]]) -> Tuple[Dict[str, Dict[str, object]], Optional[str]]:
-    cands = {c.name: c for c in sb.build_five_class_candidates(boss)}
+    cands = {c.name: c for c in sb.build_five_class_candidates(boss, diff_key)}
     rated = {str(r["build"]): rate(cands[str(r["build"])], str(r["armor"]), boss, diff_key, float(r["hits_to_die"])) for r in rankings}  # type: ignore[arg-type]
     return rated, easiest([(str(r["build"]), float(r["score"]), float(rated[str(r["build"])]["score"])) for r in rankings])  # type: ignore[arg-type]

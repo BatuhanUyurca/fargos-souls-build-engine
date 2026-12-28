@@ -8,12 +8,17 @@ Usage:
   python data/test_site.py
 """
 
+import json
 import os
+import re
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-INDEX = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site", "index.html").as_uri()
+import score_builds as sb
+
+INDEX_DIR = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site")
+INDEX = (INDEX_DIR / "index.html").as_uri()
 
 CHECK = """() => {
   const bad = [];
@@ -40,7 +45,28 @@ CHECK = """() => {
 }"""
 
 
+def check_swap_panel() -> None:
+    """The item swap panel runs a copy of the engine: it must be current, and an unchanged build must keep its score."""
+    data = INDEX_DIR / "data"
+    text = lambda name: re.sub(r"^//.*\n|;\s*$|window\.\w+ = ", "", (data / name).read_text(encoding="utf-8"), count=3)
+    source = Path(sb.__file__).read_text(encoding="utf-8")
+    assert json.loads(text("engine.js")) == source, "engine.js is old: run python data/export_site_data.py --engine-only"
+    bad = []
+    for boss in json.loads(text("guide-data.js"))["bosses"]:
+        for b in boss["builds"]:
+            for diff, g in b["byDiff"].items():
+                mount = g["mount"]["name"] if g["mount"] and g["mount"]["used"] else None
+                got = json.loads(sb.swap_panel(json.dumps({
+                    "boss": boss["order"], "diff": diff, "classKey": b["classKey"], "weapons": g["weapons"], "support": g["supportWeapons"],
+                    "armor": g["armor"], "accessories": g["accessories"], "mount": mount})))["result"]
+                if round(got["raw_score"], 1) != b["scores"][diff]["total"]:
+                    bad.append((boss["name"], diff, g["name"], got["raw_score"], b["scores"][diff]["total"]))
+    assert not bad, (len(bad), bad[:8])
+    print("[PASS] Item swap panel: engine.js is current, 700/700 unchanged builds keep the site's score")
+
+
 def main() -> int:
+    check_swap_panel()
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page()

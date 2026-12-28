@@ -16,49 +16,49 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Saldırıları ezbere bilirsin.
 - **Burada:** Vanilla boss'ların yeni saldırıları ve fazları var; bazılarında eski taktik seni öldürür (ör. Twins'in canı ortak).
 - **Yap:** Dövüşten önce Boss Rehberi'ndeki `Taktik` kısmını oku.
-- Kaynak: [VanillaEternity](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Bosses/VanillaEternity)
+- Kaynak: [VanillaEternity](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/VanillaEternity)
 
 **2. Savunman dövüşte eriyebilir** · Eternity + Masochist
 
 - **Vanilla:** Savunma sabittir.
 - **Burada:** `Defenseless` varken her isabet, hasarın üçte biri kadar savunma siler (en çok 2/3'ü). Başta Banished Baron, Skeletron Prime, Golem ve bazı Champion'larda var.
 - **Yap:** Bu boss'larda savunmaya değil kaçmaya, DR'ye ve cana güven.
-- Kaynak: [HitEffectsPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/HitEffectsPlayer.cs)
+- Kaynak: [HitEffectsPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/HitEffectsPlayer.cs)
 
 **3. Platform ve kanca bazı boss'larda çalışmaz** · Eternity + Masochist
 
 - **Vanilla:** Platform arenası her yerde işe yarar.
 - **Burada:** `Low Ground` varken platformda ve sıvı üstünde duramazsın, kanca ve uçan binek kullanamazsın. Deerclops, Golem ve Tyrantlion'da var.
 - **Yap:** Bu üçü için düz, dolu bloktan zemin hazırla.
-- Kaynak: [Deerclops.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Bosses/VanillaEternity/Deerclops.cs)
+- Kaynak: [Deerclops.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/VanillaEternity/Deerclops.cs)
 
 **4. Nurse boss başına bir kez iyileştirir** · Eternity + Masochist
 
 - **Vanilla:** Parası olan dövüşte istediği kadar iyileşir.
 - **Burada:** Boss yaşarken ilk iyileştirmeden sonra `Rush Job` gelir, boss ölene kadar bir daha iyileştirmez.
 - **Yap:** Tek hakkını son faza sakla.
-- Kaynak: [EModePlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/EModePlayer.cs)
+- Kaynak: [EModePlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/EModePlayer.cs)
 
 **5. Rod of Discord ağır ceza verir** · Eternity + Masochist
 
 - **Vanilla:** `Chaos State`'te tekrar ışınlanırsan can kaybedersin.
 - **Burada:** `Chaos State` sürdüğü sürece hasarın ve savunman 0.6 katına iner, DR'n 40 puan düşer. `Rod of Harmony` Mutant ölmeden yapılamaz.
 - **Yap:** Yalnızca kurtulmak için kullan, hasar turunda kullanma.
-- Kaynak: [EModePlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/EModePlayer.cs)
+- Kaynak: [EModePlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/EModePlayer.cs)
 
 **6. Hasar alınca can yenilenmesi sıfırdan başlar** · Eternity + Masochist · 🔇 kolay kaçar
 
 - **Vanilla:** Eşya ve iksirden gelen yenilenme darbeden etkilenmez.
 - **Burada:** Her darbede pozitif can yenilenmesi sıfırlanır ve 5 saniyede tam güce çıkar.
 - **Yap:** Sık vuran boss'ta yenilenme eşyası yerine savunma, DR veya can tak.
-- Kaynak: [EModePlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/EModePlayer.cs)
+- Kaynak: [EModePlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/EModePlayer.cs)
 
 **7. Debuff'tan kurtulmak senin elinde** · Eternity + Masochist · 🔇 kolay kaçar
 
 - **Vanilla:** Debuff süresi sabittir, zehir ve ateş öldürebilir.
 - **Burada:** 1 saniye saldırmaz ve darbe almazsan çoğu debuff iki kat hızlı geçer. Zamanla can götüren debuff'lar 10 canın altında öldürmez.
 - **Yap:** Ağır debuff yediğinde kısa süre ateşi kes ve yalnızca kaç.
-- Kaynak: [FargoGlobalBuff.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Buffs/FargoGlobalBuff.cs)
+- Kaynak: [FargoGlobalBuff.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Buffs/FargoGlobalBuff.cs)
 
 **8. Masochist'te takım arkadaşı dönmez** · Masochist
 
@@ -74,14 +74,14 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** DR kaynakları düz toplanır.
 - **Burada:** %15 üstü azalan verime girer: %30 → %27.8, %60 → %47.8, %75 → %55.6.
 - **Yap:** Zaten çok DR'n varsa kalan slotu can, savunma veya hasara ver.
-- Kaynak: [HitEffectsPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/HitEffectsPlayer.cs)
+- Kaynak: [HitEffectsPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/HitEffectsPlayer.cs)
 
 **10. Eski zırhını satma** · Her zorluk
 
 - **Vanilla:** Yeni zırh gelince eskisi çöptür.
 - **Burada:** Zırh setleri `Enchanted Tree`'de `Enchantment`'a, onlar da ileride `Force` ve `Soul`'a dönüşür.
 - **Yap:** Her setten birini sakla. Ağaç `Deviantt`'ın başlangıç çantasından çıkar.
-- Kaynak: [DevianttStarterBag.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/Misc/DevianttStarterBag.cs)
+- Kaynak: [DevianttStarterBag.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Misc/DevianttStarterBag.cs)
 
 **11. Beceri tuşlarını kendin atamalısın** · Her zorluk · 🔇 kolay kaçar
 
@@ -93,16 +93,16 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 **12. Warding erken oyunda zayıf** · Eternity + Masochist
 
 - **Vanilla:** `Warding` +4, `Armored` +3, `Hard` +1 savunma verir. `Violent` yalnızca melee hızıdır.
-- **Burada:** `Warding` Hardmode öncesi +2. `Armored` +%3, `Hard` +%1.5 DR verir. `Violent` her sınıfa +%2 saldırı hızı verir.
+- **Burada:** `Warding` Hardmode öncesi +2, Hardmode'da Moon Lord ölene kadar +3, sonra +4. `Armored` +%3, `Hard` +%1.5 DR verir. `Violent` her sınıfa +%2 saldırı hızı verir.
 - **Yap:** Reforge'u alışkanlıkla değil, build kartındaki öneriye göre seç.
-- Kaynak: [EModeGlobalItem.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/EModeGlobalItem.cs)
+- Kaynak: [EModeGlobalItem.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/EModeGlobalItem.cs)
 
 **13. Bildiğin en iyi silah nerf yemiş olabilir** · Eternity + Masochist
 
 - **Vanilla:** `Zenith`, `Daedalus Stormbow`, `Stardust Dragon` kendi döneminin kralıdır.
 - **Burada:** Örnek hasar çarpanları: `Star Cannon` 0.6, `Stardust Dragon` 0.67, `Razorpine` 0.7, `Last Prism` 0.75. `Daedalus Stormbow` 0.7 hızla atar, `Zenith` daha seyrek vurur. Buff alanlar da var: `Stynger` 1.5, `Paladin's Hammer` 1.3.
 - **Yap:** Eşyanın açıklamasına bak: yeşil satır buff, kırmızı satır nerf.
-- Kaynak: [EModeItemBalance.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/EModeItemBalance.cs)
+- Kaynak: [EModeItemBalance.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/EModeItemBalance.cs)
 
 **14. Dodge'lar daha seyrek** · Eternity + Masochist
 
@@ -123,7 +123,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** `Ironskin` +8 savunma, `Rage` ve `Wrath` %10, `Warmth` %30 verir.
 - **Burada:** `Ironskin` Hardmode'a kadar +4. `Rage` ve `Wrath`, Eater of Worlds veya Brain of Cthulhu ölene kadar %5. `Warmth` %15.
 - **Yap:** Yine iç, ama hesabını eski değerlere göre yapma.
-- Kaynak: [EModeItemBalance.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/EModeItemBalance.cs)
+- Kaynak: [EModeItemBalance.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/EModeItemBalance.cs)
 
 ### Dünyada seni öldürür
 
@@ -132,21 +132,21 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Fırtına yalnızca görüntüdür.
 - **Burada:** Yüzeyde, arkanda duvar yokken en az 17 saniyede bir düşebilir (taban 60, Hardmode'da 120 hasar). Boss varken düşmez; Masochist'te 10 saniyede bir ve boss'ta da düşer.
 - **Yap:** Fırtınada boss çağırma. Elinde `Umbrella` ya da başında `Umbrella Hat` tut veya duvarlı yere gir.
-- Kaynak: [EnvironmentalEffects.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/EnvironmentalEffects.cs)
+- Kaynak: [EnvironmentalEffects.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/EnvironmentalEffects.cs)
 
 **18. Zindana erken girme** · Eternity + Masochist · 🔇 kolay kaçar
 
 - **Vanilla:** Skeletron'dan önce girişte gezebilirsin, `Dungeon Guardian` derinde gelir.
 - **Burada:** Skeletron ölmeden zindan biyomuna girdiğin an `Dungeon Guardian` gelir.
 - **Yap:** Skeletron'u kesmeden yaklaşma.
-- Kaynak: [EnvironmentalEffects.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/EnvironmentalEffects.cs)
+- Kaynak: [EnvironmentalEffects.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/EnvironmentalEffects.cs)
 
 **19. Uzayda nefesin biter** · Eternity + Masochist
 
 - **Vanilla:** Uzayda yalnızca yerçekimi düşüktür.
 - **Burada:** Nefesin yaklaşık 70 saniyede biter, sonra boğulursun.
 - **Yap:** `Fish Bowl`, dalış başlığı veya tam `Meteor Armor` giy.
-- Kaynak: [EnvironmentalEffects.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/EnvironmentalEffects.cs)
+- Kaynak: [EnvironmentalEffects.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/EnvironmentalEffects.cs)
 
 **20. Küre kırınca Goblin Army anında gelebilir** · Eternity + Masochist · 🔇 kolay kaçar
 
@@ -167,7 +167,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** `Mimic`, `Wyvern` ve benzerleri Hardmode'da gelir.
 - **Burada:** Hardmode öncesi de çıkabilirler. Hardmode ganimetleri kilitlidir, yerine başka eşya düşürürler.
 - **Yap:** Güçsüzsen kaç. Erken Hardmode silahı umma.
-- Kaynak: [EModeNPCLoot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/Globals/EModeNPCLoot.cs)
+- Kaynak: [EModeNPCLoot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/Globals/EModeNPCLoot.cs)
 
 **23. Tapınak tuzağı sunaksız sökülmez** · Eternity + Masochist
 
@@ -181,7 +181,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Biyom tek başına zarar vermez.
 - **Burada:** Yeraltı karında buz sarkıtları düşer. Yeraltı Hallow'da ışık arttıkça DR'n 25 puana kadar düşer. Kötü biyomun suyu ara ara `Ichor` veya `Cursed Inferno` verir.
 - **Yap:** `Pure Heart` çoğunu kapatır. Hallow'da arkana kendi duvarını koymak yeter.
-- Kaynak: [EnvironmentalEffects.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/EnvironmentalEffects.cs)
+- Kaynak: [EnvironmentalEffects.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/EnvironmentalEffects.cs)
 
 ### Kolaylıklar: bilmezsen boşa uğraşırsın
 
@@ -197,7 +197,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Her denemede yeni çağırma eşyası gerekir.
 - **Burada:** O boss'u ilk kez yenene kadar çağırma eşyası harcanmaz.
 - **Yap:** Bir tane yap ve istediğin kadar dene.
-- Kaynak: [EModeGlobalItem.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/EModeGlobalItem.cs)
+- Kaynak: [EModeGlobalItem.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/EModeGlobalItem.cs)
 
 **27. Boss'u istediğin zaman çağır** · Her zorluk · 🔇 kolay kaçar
 
@@ -211,7 +211,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Expert'te yemek yemezsen can yenilenmen yarıya iner.
 - **Burada:** Hep +%25 hareket hızı, +%25 blok koyma hızı, +50 mana, daha hızlı mana yenilenmesi var, aç kalma cezası yok. Tam canla doğarsın, düşmanlar %30 fazla para düşürür.
 - **Yap:** Yemek hâlâ stat verir ama zorunlu değil; büyü silahlarını erkenden dene.
-- Kaynak: [EModePlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/EModePlayer.cs)
+- Kaynak: [EModePlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/EModePlayer.cs)
 
 **29. Mermi bitmez** · Her zorluk · 🔇 kolay kaçar
 
@@ -238,12 +238,12 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **13 Tam Boss Rework'ü:** Başta **Deviantt**, **Mutant**, **Abominationn**, **Trojan Squirrel**, **Cursed Coffin**, **Mech Bosslar**, **Lifelight** ve **Betsy** olmak üzere toplam 13 Eternity boss'u baştan aşağı yenilendi.
 - **Event Rework'leri:** **Goblin Army**, **Old One's Army**, **Pirate Invasion** ve **Lunar Events** baştan kurgulandı.
 - **Yeni İçerik:** **The Squirrel Workshop** mini-zindanı, 25 yeni silah, 4 yeni zırh seti, 4 yeni miniboss, 11 yeni düşman ve **Soul of Eternity UI**.
-- **2.0 DR Azalan Verim Eğrisi (%75 Sert Tavan Kaldırıldı!):** Eternity ve Masochist modlarda artık `%75` sert DR tavanı yoktur; `%15` DR üzerinde yumuşak azalan verim uygulanır ([HitEffectsPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/HitEffectsPlayer.cs#L239-L252)):
+- **2.0 DR Azalan Verim Eğrisi (%75 Sert Tavan Kaldırıldı!):** Eternity ve Masochist modlarda artık `%75` sert DR tavanı yoktur; `%15` DR üzerinde yumuşak azalan verim uygulanır ([HitEffectsPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/HitEffectsPlayer.cs#L239-L252)):
   - $\text{DR}_{\text{raw}} \le 0.15 \implies \text{DR}_{\text{eff}} = \text{DR}_{\text{raw}}$
   - $\text{DR}_{\text{raw}} > 0.15 \implies \text{DR}_{\text{eff}} = 1 - 0.85^{(\text{DR}_{\text{raw}} / 0.15)}$
   - *Referans Değerler:* `%15 → %15.0` · `%25 → %23.7` · `%30 → %27.8` · `%45 → %38.6` · `%60 → %47.8` · `%75 → %55.6` · `%100 → %66.2`.
   - Classic ve Expert (Eternity kapalı) modlarda vanilla toplamsal DR geçerlidir.
-- **`Enchanted Tree` Üretim İstasyonu:** Tüm Pre-Hardmode ve Hardmode **Enchantment**'lar (eskiden Demon/Crimson Altar veya Crystal Ball'da yapılanlar dahil) artık **`Enchanted Tree`** istasyonunda üretilir. `Enchanted Tree`, oyunun en başında `DevianttStarterBag` içinden doğrudan verilir ([DevianttStarterBag.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/Misc/DevianttStarterBag.cs#L36)).
+- **`Enchanted Tree` Üretim İstasyonu:** Tüm Pre-Hardmode ve Hardmode **Enchantment**'lar (eskiden Demon/Crimson Altar veya Crystal Ball'da yapılanlar dahil) artık **`Enchanted Tree`** istasyonunda üretilir. `Enchanted Tree`, oyunun en başında `DevianttStarterBag` içinden doğrudan verilir ([DevianttStarterBag.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Misc/DevianttStarterBag.cs#L36)).
 
 ---
 
@@ -261,18 +261,18 @@ Fargo's Souls 2.0'da 4 zorluk modu birbirinden kesin kurallarla ayrılır:
 | **2.0 DR Eğrisi & Reforge Rework** | Vanilla | Vanilla | **Aktif** | **Aktif** |
 | **Boss AI & Ölçekleme** | Vanilla AI | Vanilla Expert AI | **Tam 2.0 Eternity AI** | **Masochist AI:** Master HP + `0.9x` düşman hasar ölçeği *(küresel +%10 düşman DR **YOKTUR**!)* |
 
-> **`Mutant's Pact` Kuralı (Çok Önemli!):** `Mutant's Pact`, **Lunatic Cultist** Eternity düşüşüdür ([Wiki: Mutant's Pact](https://fargosmods.wiki.gg/wiki/Mutant%27s_Pact), [EModeNPCLoot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/Globals/EModeNPCLoot.cs#L219-L224)). Kullanıldığında Eternity/Masochist modda **+1 ekstra aksesuar slotu** açar, ancak bu slot **yalnızca Fargo Enchantment, Force veya Soul** kabul eder ([EModeAccessorySlot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Common/EModeAccessorySlot.cs#L20-L38)). Pre-Cultist Hardmode'da (Queen Slime'dan Empress of Light'a kadar) Eternity'de **en fazla 6**, Masochist'te **en fazla 7** aksesuar takılabilir!
+> **`Mutant's Pact` Kuralı (Çok Önemli!):** `Mutant's Pact`, **Lunatic Cultist** Eternity düşüşüdür ([Wiki: Mutant's Pact](https://fargosmods.wiki.gg/wiki/Mutant%27s_Pact), [EModeNPCLoot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/Globals/EModeNPCLoot.cs#L219-L224)). Kullanıldığında Eternity/Masochist modda **+1 ekstra aksesuar slotu** açar, ancak bu slot **yalnızca Fargo Enchantment, Force veya Soul** kabul eder ([EModeAccessorySlot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Common/EModeAccessorySlot.cs#L20-L38)). Pre-Cultist Hardmode'da (Queen Slime'dan Empress of Light'a kadar) Eternity'de **en fazla 6**, Masochist'te **en fazla 7** aksesuar takılabilir!
 
 ---
 
 ## 3. 2.0 Reforge Rework'ü ve Endgame Presence Debuff'ları
 
 ### 3.1. Aksesuar Reforge Değerleri (Eternity / Masochist 2.0)
-Kaynak: [EModeGlobalItem.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/EModeGlobalItem.cs#L89-L114)
+Kaynak: [EModeGlobalItem.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/EModeGlobalItem.cs#L89-L114)
 
 | Reforge | Classic / Expert (Vanilla) | Eternity / Masochist (2.0) | Ne Zaman En İyidir? |
 | :--- | :--- | :--- | :--- |
-| **`Warding`** | `+4 Defense` | **Pre-HM: `+2 Def`** · **HM+: `+4 Def`** | Pre-HM ve Erken/Orta HM'de vuruş başına sabit hasarı kırmak için (özellikle Masochist `1.00x`). |
+| **`Warding`** | `+4 Defense` | **Pre-HM: `+2 Def`** · **HM: `+3 Def`** · **Post-ML: `+4 Def`** | Pre-HM ve Erken/Orta HM'de vuruş başına sabit hasarı kırmak için (özellikle Masochist `1.00x`). |
 | **`Armored`** | `+3 Defense` | **`+3% DR`** *(Defense vermez!)* | Yüksek ham hasarlı bosslarda (Wall of Flesh, Duke Fishron, EoL, Moon Lord, Champions, Mutant) **en güçlü tank reforge'u!** |
 | **`Hard`** | `+1 Defense` | **`+1.5% DR`** | `Armored` bütçe alternatifi. |
 | **`Violent`** | `+4% Melee Speed` | **`+2%` Evrensel Attack Speed** *(tüm sınıflar)* | Hızdan orantılı beslenen silahlar / hibritler. |
@@ -281,9 +281,9 @@ Kaynak: [EModeGlobalItem.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2
 
 ### 3.2. Endgame Presence Debuff'ları (2.0 Gerçeği)
 Eski 1.x rehberlerindeki *"Abominable/Mutant Presence defansı ve DR'yi keser"* bilgisi **2.0'da YANLIŞTIR**:
-- **`Abominable Presence`** ([AbomPresenceBuff.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Buffs/Boss/AbomPresenceBuff.cs#L22-L27)): Yalnızca **Lifesteal'ı kapatır** (`moonLeech = true`). Defense veya DR düşürmez, Dodge'u kapatmaz.
-- **`Mutant Presence`** ([MutantPresenceBuff.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Buffs/Boss/MutantPresenceBuff.cs#L21-L27)): **Defense ve DR yarıya İNMEZ!** Kesin etkileri: Dodge kapalı (`noDodge`), Lifesteal kapalı (`moonLeech`), Graze yarıçapı **`×0.5`**, iyileştirme **`×0.8` (-%20 heal)** ve ilgili Soul toggle'ları kapalı. Bu yüzden Mutant'ta **`Armored` (+3% DR)** reforge'u hâlâ devasa EHP kazandırır!
-- **`Mutant Fang` (Vuruş Debuff'ı)** ([UpdatesPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/UpdatesPlayer.cs#L828-L834)): Mutant'tan darbe yediğinde geçici olarak **`-10 Defense`**, **`-30% DR`**, `-10% Attack Speed` ve hareket hızı `×0.9` uygular.
+- **`Abominable Presence`** ([AbomPresenceBuff.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Buffs/Boss/AbomPresenceBuff.cs#L22-L27)): Yalnızca **Lifesteal'ı kapatır** (`moonLeech = true`). Defense veya DR düşürmez, Dodge'u kapatmaz.
+- **`Mutant Presence`** ([MutantPresenceBuff.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Buffs/Boss/MutantPresenceBuff.cs#L21-L27)): **Defense ve DR yarıya İNMEZ!** Kesin etkileri: Dodge kapalı (`noDodge`), Lifesteal kapalı (`moonLeech`), Graze yarıçapı **`×0.5`**, iyileştirme **`×0.8` (-%20 heal)** ve ilgili Soul toggle'ları kapalı. Bu yüzden Mutant'ta **`Armored` (+3% DR)** reforge'u hâlâ devasa EHP kazandırır!
+- **`Mutant Fang` (Vuruş Debuff'ı)** ([UpdatesPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/UpdatesPlayer.cs#L828-L834)): Mutant'tan darbe yediğinde geçici olarak **`-10 Defense`**, **`-30% DR`**, `-10% Attack Speed` ve hareket hızı `×0.9` uygular.
 
 ---
 
@@ -318,7 +318,7 @@ Fargo's Souls'ta güçlenme, 4 ayrı aksesuar ağacının birleşmesiyle olur:
 
 ## 5. Doğrulanmış 2.0 Enchantment Etkileri ve `Wizard Enchantment` Hilesi
 
-**`Wizard Enchantment`** artık `Enchanted Tree`'de üretilir ama **`Crystal Ball` tarif malzemesi** olduğundan hâlâ **Hardmode (Pre-Mech)** kapılıdır (tarif: `Wizard Hat` + üç kademeden birer mücevher cübbesi + `Magic Robe` + `Crystal Ball`; [WizardEnchant.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/Accessories/Enchantments/WizardEnchant.cs#L163-L185)). Hemen altındaki tekil Enchantment'ı **Force seviyesine** çıkarır.
+**`Wizard Enchantment`** artık `Enchanted Tree`'de üretilir ama **`Crystal Ball` tarif malzemesi** olduğundan hâlâ **Hardmode (Pre-Mech)** kapılıdır (tarif: `Wizard Hat` + üç kademeden birer mücevher cübbesi + `Magic Robe` + `Crystal Ball`; [WizardEnchant.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Accessories/Enchantments/WizardEnchant.cs#L163-L185)). Hemen altındaki tekil Enchantment'ı **Force seviyesine** çıkarır.
 
 2.0 (*Returnal*) ile kritik Enchantment'ların gerçek etkileri (eski 1.x mitlerinden arındırılmış):
 
@@ -350,15 +350,15 @@ Bir kez kullanılır ve kalıcıdır. `Deer Sinew`, `Concentrated Rainbow Matter
 
 | Eşya | Zorluk | Nereden | Ne yapar | Karar |
 | :--- | :--- | :--- | :--- | :--- |
-| `Deer Sinew` | Eternity + Masochist | Deerclops çantası | Slot harcamadan dash verir. Bedeli: hasarın 0.95 katına iner, 10'dan fazla hasar yiyince 2.5 saniye `Slow` alırsın. | **Bas.** Başka bir dash takılıyken ya da binekteyken hem dash'i hem cezası kapalıdır, yani zararı yoktur. Dash'siz kaldığında kazandırır: Deviantt'ta (Eternity) dash'siz build yaklaşık +9 puan alır (TAHMİN). Dash aksesuarını bunun için çıkarma, o neredeyse hep daha iyi. Tek istisna Plantera: bazı build'lerde `Supreme Deathbringer Fairy` yerine hasar veya savunma eşyası takıp buna güvenmek 1-2 puan fazla verir (TAHMİN). Cezasını istemezsen toggle menüsünden kapat. Kaynak: [DeerSinew.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/Consumables/DeerSinew.cs) |
-| `Concentrated Rainbow Matter` | Eternity + Masochist | Rainbow Slime (%50) | Canın yarının altına inince, yakında düşman varsa can iksirini kendi içer. | **Bas.** İksiri kendin zamanlamak istersen toggle menüsünden kapat ya da mod ayarından %50 eşiğini düşür. Kaynak: [FargoSoulsPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/FargoSoulsPlayer.cs) |
-| `Ordinary Carrot` | Eternity + Masochist | Frost Legion kardan adamları (%4) | Sağ tıkla uzağı görmeni sağlar. Kapalı gelir. | Denk gelirse bas, bunun için kasma. Kullanmak için toggle menüsünden aç. Kaynak: [OrdinaryCarrot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/Consumables/OrdinaryCarrot.cs) |
+| `Deer Sinew` | Eternity + Masochist | Deerclops çantası | Slot harcamadan dash verir. Bedeli: hasarın 0.95 katına iner, 10'dan fazla hasar yiyince 2.5 saniye `Slow` alırsın. | **Bas.** Başka bir dash takılıyken ya da binekteyken hem dash'i hem cezası kapalıdır, yani zararı yoktur. Dash'siz kaldığında kazandırır: Deviantt'ta (Eternity) dash'siz build yaklaşık +6 puan alır (TAHMİN). Dash aksesuarını bunun için çıkarma, o neredeyse hep daha iyi. Tek istisna Plantera: bazı build'lerde `Supreme Deathbringer Fairy` yerine hasar veya savunma eşyası takıp buna güvenmek 1-2 puan fazla verir (TAHMİN). Cezasını istemezsen toggle menüsünden kapat. Kaynak: [DeerSinew.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Consumables/DeerSinew.cs) |
+| `Concentrated Rainbow Matter` | Eternity + Masochist | Rainbow Slime (%50) | Canın yarının altına inince, yakında düşman varsa can iksirini kendi içer. | **Bas.** İksiri kendin zamanlamak istersen toggle menüsünden kapat ya da mod ayarından %50 eşiğini düşür. Kaynak: [FargoSoulsPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/FargoSoulsPlayer.cs) |
+| `Ordinary Carrot` | Eternity + Masochist | Frost Legion kardan adamları (%4) | Sağ tıkla uzağı görmeni sağlar. Kapalı gelir. | Denk gelirse bas, bunun için kasma. Kullanmak için toggle menüsünden aç. Kaynak: [OrdinaryCarrot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Consumables/OrdinaryCarrot.cs) |
 
 ### Hemen kullan
 
 | Eşya | Zorluk | Nereden | Ne yapar | Karar |
 | :--- | :--- | :--- | :--- | :--- |
-| `Mutant's Pact` | Eternity + Masochist | Lunatic Cultist çantası | +1 aksesuar slotu. İçine yalnızca Enchantment, Force veya Soul girer. | Düştüğü an bas. Listedeki en büyük güç artışı budur. Kaynak: [EModeAccessorySlot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Common/EModeAccessorySlot.cs) |
+| `Mutant's Pact` | Eternity + Masochist | Lunatic Cultist çantası | +1 aksesuar slotu. İçine yalnızca Enchantment, Force veya Soul girer. | Düştüğü an bas. Listedeki en büyük güç artışı budur. Kaynak: [EModeAccessorySlot.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Common/EModeAccessorySlot.cs) |
 | `Demon Heart` | Expert ve üstü | Wall of Flesh çantası | +1 aksesuar slotu. | Düştüğü an bas. Kaynak: tModLoader.dll |
 | `Life Crystal` | Her zorluk | Yeraltı | +20 maksimum can, 400 cana kadar (15 tane). | İlk 15'i hemen bas. Sonrasında 3 tane sakla, `Palladium Enchantment` ister. Kaynak: tModLoader.dll |
 | `Life Fruit` | Her zorluk | Hardmode Jungle | +5 maksimum can, 500 cana kadar (20 tane). | 20 tane bas, bir tane de `Aegis Fruit` için ayır. Kaynak: tModLoader.dll |
@@ -367,7 +367,7 @@ Bir kez kullanılır ve kalıcıdır. `Deer Sinew`, `Concentrated Rainbow Matter
 | `Vital Crystal` | Her zorluk | `Life Crystal`'ı Shimmer'a at | Doğal can yenilenmen daha çabuk hızlanır. | Bir fazla `Life Crystal`'ın olunca yap. Kaynak: tModLoader.dll |
 | `Arcane Crystal` | Her zorluk | `Mana Crystal`'ı Shimmer'a at | Mana daha erken ve daha hızlı dolar. | Magic oynuyorsan yap. Kaynak: tModLoader.dll |
 | `Galaxy Pearl` | Her zorluk | `Pink Pearl`'ü Shimmer'a at | +0.03 şans. | Etkisi küçük, inci çıkarsa bas. Kaynak: tModLoader.dll |
-| `Rabies Vaccine` | Eternity + Masochist | `Cave Bat` ve `Giant Bat` (%5) | `Feral Bite`'a kalıcı bağışıklık. | Düşünce bas. Bir kez kullanınca artık düşmez. Kaynak: [UpdatesPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Core/ModPlayers/UpdatesPlayer.cs) |
+| `Rabies Vaccine` | Eternity + Masochist | `Cave Bat` ve `Giant Bat` (%5) | `Feral Bite`'a kalıcı bağışıklık. | Düşünce bas. Bir kez kullanınca artık düşmez. Kaynak: [UpdatesPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/UpdatesPlayer.cs) |
 | `Mutant's Discount Card` | Eternity + Masochist | Wall of Flesh çantası | `Mutant` NPC'nin fiyatları %20 düşer. | Alışverişten önce bas. Kaynak: kurulu Mutant Mod 3.4.0.3 |
 | `Mutant's Credit Card` | Eternity + Masochist | Duke Fishron çantası | `Mutant` NPC'nin fiyatları %30 daha düşer, öbür kartla birlikte %50. | Alışverişten önce bas. Kaynak: kurulu Mutant Mod 3.4.0.3 |
 | `Torch God's Favor` | Her zorluk | Yeraltında 100'den çok meşale yakınca başlayan olay | Koyduğun meşale biyomun meşalesine döner, şansın düşmez. | Bas. Kaynak: tModLoader.dll |
@@ -404,7 +404,7 @@ Her boss için en iyi binek ve binmenin puana etkisi build'in **Binek** satırı
 
 ## 6. Doğrulanmış 2.0 Eternity Silah Nerf'leri & Nerf Kaldırmaları
 
-Kaynak: [Wiki: Weapons](https://fargosmods.wiki.gg/wiki/Eternity_Mode/General_Changes/Weapons) · [EModeItemBalance.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/EModeItemBalance.cs)
+Kaynak: [Wiki: Weapons](https://fargosmods.wiki.gg/wiki/Eternity_Mode/General_Changes/Weapons) · [EModeItemBalance.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/EModeItemBalance.cs)
 
 - **Ağır Nerfliler (Eternity/Masochist):**
   - **`Zenith`:** Pre-Abominationn **`-%70` vuruş hızı** (hit CD `15 → 50`), Post-Abominationn **`-%50`** (CD `30`), Post-Mutant nerf kalkar (CD `15`). Ölçümde gerçek kayıp daha küçük çıktı: sonraki kılıçlar yine vurduğu için DPS Abominationn'dan önce ~%30, sonra ~%23 düşer. Champion'ların çoğunda `Terrarian` öne geçer.

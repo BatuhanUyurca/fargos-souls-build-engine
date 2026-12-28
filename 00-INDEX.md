@@ -24,8 +24,8 @@
 4. **[04-Post-Moon-Lord-Buildler.md](./04-Post-Moon-Lord-Buildler.md)**
    - `Luminite Omniforge` açılışı → **8 Champion** (Pre-Abom Eternity'de `Zenith` cezalıdır, çoğunda `Terrarian` öne geçer) → **Eridanus** → **Abominationn** → **Mutant** (2.0 `Mutant Presence` & `Mutant Fang`) → **Soul of Eternity**
 5. **[05-Puanlama-Sistemi-ve-En-Yuksek-Puanli-Buildler.md](./05-Puanlama-Sistemi-ve-En-Yuksek-Puanli-Buildler.md)**
-   - **v6 gerçek-stat motoru** (gerçek silah/zırh/aksesuar statlarından dinamik DPS & EHP, 2.0 DR azalan verim, 5 reforge otomasyonu) ([score_builds.py](./data/score_builds.py))
-   - **35 boss × 5 sınıf × 4 zorluk = 700 değerlendirme** için ağırlık profilleri, sayısal puan karşılaştırması ve **#1 En Yüksek Puanlı OP Build** reçeteleri
+   - **v7 gerçek-stat motoru** (gerçek silah/zırh/aksesuar statlarından dinamik DPS & EHP, 2.0 DR azalan verim, 5 reforge otomasyonu) ([score_builds.py](./data/score_builds.py))
+   - **35 boss × 5 sınıf × 4 zorluk = 700 değerlendirme** için sayısal puan karşılaştırması ve **#1 En Yüksek Puanlı OP Build** reçeteleri
    - Her boss için **Kolaylık** notu, **En rahat** build, kısa taktikler ve **Kestikten sonra** yapılacaklar
 
 ---

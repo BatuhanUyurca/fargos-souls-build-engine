@@ -21,7 +21,7 @@
 | `_backup_pre_v3/` … `_backup_pre_v6/` | Salt okunur yedekler, üzerine yazma. |
 
 Üretilen dosyalar elle düzenlenmez; `data/` altındaki kaynağı değiştirip yeniden üret:
-- `export_site_data.py` → `site/data/guide-data.js`, `site/data/sprites.js`
+- `export_site_data.py` → `site/data/guide-data.js`, `site/data/sprites.js`, `site/data/engine.js` (motorun kopyası; "Eşya Değiştir" paneli onu tarayıcıda Pyodide ile çalıştırır, ilk açılışta internet ister)
 - `export_docs.py` → `data/item-catalog.md` ve MOTOR blokları
 
 Site `file://` ile açılır. Veri `fetch()`/XHR ile değil, `<script src>` üzerinden `window.GUIDE_DATA` ve `window.SPRITES` olarak yüklenir.
@@ -30,9 +30,9 @@ Site `file://` ile açılır. Veri `fetch()`/XHR ile değil, `<script src>` üze
 
 ```powershell
 python data/score_builds.py             # özet tablo; ham çıktı için --json
-python data/export_site_data.py         # site verisi
+python data/export_site_data.py         # site verisi; yalnız eşya değiştirme panelinin motoru: --engine-only (saniyeler)
 python data/export_docs.py              # rehber blokları ve item-catalog.md
-python data/test_score_builds.py        # 14 test; yalnız bazıları: ... 3 14
+python data/test_score_builds.py        # 35 test; yalnız bazıları: ... 3 14
 python data/test_site.py                # Playwright ile site testi
 ```
 
@@ -46,8 +46,11 @@ python data/test_site.py                # Playwright ile site testi
 
 ### 4.2. Motor
 - DPS ve EHP, kuşanılan eşyaların gerçek statlarından hesaplanır; sabit puan yazılmaz. Slot boşalınca veya eşya değişince DPS, EHP ve puan buna göre değişir.
-- Ana silahı, minyonu ve nöbetçiyi `_pick_weapons` seçer. Bir silahı öne çıkarmak için elle atama yapma, `WEAPON_DB` satırını kaynağıyla düzelt. Yeni silahın menzilini `WEAPON_REACH`'e ekle.
+- Puan = öldürme hızı (45) + dayanma olasılığı (45) + debuff bağışıklığı (10). Aynı formül `site/app.js` `computeCustomBuildScore` içinde de vardır, ikisini birlikte değiştir. Arama yuvarlanmamış `raw_score` ile yapılır.
+- Ana silahı, minyonu ve nöbetçiyi her zorluk için ayrı ayrı `_pick_weapons` seçer. Bir silahı öne çıkarmak için elle atama yapma, `WEAPON_DB` satırını kaynağıyla düzelt. Yeni silahın menzilini `WEAPON_REACH`'e ekle.
 - Yeni eşyanın `ITEM_MIN_BOSS` değerini tarifine veya düşüşüne göre gir.
+- Arama karışık zırhı da dener: `armor_mixes` başka bir karışımın her değerde geçtiği karışımları eler. Karışım tam setten en az `MIX_MARGIN` (0.5) puan iyi değilse tam set önerilir. Yeni set eklerken `ARMOR_SETS` ve `ARMOR_PIECES`'i de doldur.
+- Uçuş süresi (`flight_bonus`) ve her slotta bot araması yalnız Masochist'te Golem ve sonrasında açıktır (`counts_flight`).
 - Sınıf başına başlığı olan setler `by_cls` ile girilir; değerler gövde ve bacağı içerir.
 - `BOSSES` satırında HP, bossu öldürmek için verilmesi gereken toplam hasardır. Debuff bağışıklığı `DEBUFF_IMMUNE` tablosundadır.
 
@@ -65,4 +68,4 @@ python data/test_site.py                # Playwright ile site testi
 - Masochist'te Masochist AI ve hasarı aktiftir; küresel +%10 düşman DR yoktur.
 
 ### 4.4. Testler
-Motor veya site değişikliği, 14 test ve site testi geçince biter. `test_site.py` şunları denetlemez, site değiştiyse ayrıca bak: `console.error` çıktısı, arama, loadout'ta tek tek eşya değiştirme.
+Motor veya site değişikliği, 35 test ve site testi geçince biter. `test_site.py` şunları denetlemez, site değiştiyse ayrıca bak: `console.error` çıktısı, arama, loadout'ta tek tek eşya değiştirme.

@@ -216,8 +216,8 @@
               <span class="field-val" id="calc-dr-val">20%</span>
             </div>
             <div class="range-num-row">
-              <input type="range" id="calc-dr-range" min="0" max="100" step="1" value="20" />
-              <input type="number" id="calc-dr" min="0" max="150" value="20" class="calc-num" />
+              <input type="range" id="calc-dr-range" min="-50" max="100" step="1" value="20" />
+              <input type="number" id="calc-dr" min="-50" max="150" value="20" class="calc-num" />
             </div>
           </div>
 
@@ -244,10 +244,11 @@
 
           <div class="calc-row-2">
             <div class="calc-field">
-              <label>Aşama (Warding: Pre-HM +2 / HM +4)</label>
+              <label>Aşama (Warding: Pre-HM +2 / HM +3 / Post-ML +4)</label>
               <div class="segmented-control" id="calc-stage-group">
                 <button type="button" class="seg-btn" data-calc-stage="prehm">Pre-HM (+2)</button>
-                <button type="button" class="seg-btn active" data-calc-stage="hm">HM+ (+4)</button>
+                <button type="button" class="seg-btn active" data-calc-stage="hm">HM (+3)</button>
+                <button type="button" class="seg-btn" data-calc-stage="postml">Post-ML (+4)</button>
               </div>
             </div>
 
@@ -331,12 +332,13 @@
   </main>
 
   <footer class="site-footer">
-    <span>Fargo's Souls Mod 2.0 (Returnal) İnteraktif Rehberi • v6 Puanlama Motoru • 35 Boss × 5 Sınıf × 4 Zorluk = 700 Değerlendirme</span>
+    <span>Fargo's Souls Mod 2.0 (Returnal) İnteraktif Rehberi • v7 Puanlama Motoru • 35 Boss × 5 Sınıf × 4 Zorluk = 700 Değerlendirme</span>
   </footer>
 
   <!-- Zero-Server file:// Compatible Data Scripts -->
   <script src="data/sprites.js"></script>
   <script src="data/guide-data.js"></script>
+  <script src="data/engine.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

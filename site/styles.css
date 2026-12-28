@@ -2024,8 +2024,34 @@ body.compact-mode .boss-layout {
   border: 1px solid rgba(244, 63, 94, 0.4);
 }
 
+.swap-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.swap-row {
+  display: grid;
+  grid-template-columns: 28px 84px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.swap-pick { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.swap-pick > input { flex: 3 1 170px; }
+.swap-pick > select { flex: 2 1 130px; width: auto; min-width: 0; }
+.swap-pick > .swap-old { flex-basis: 100%; }
+.swap-row.changed { background: rgba(168, 85, 247, 0.14); }
+.swap-old, .swap-msg { color: var(--text-secondary); font-size: 12px; }
+.swap-msg.neg { color: #fda4af; }
+.swap-table { margin-bottom: 12px; }
+
 @media (max-width: 960px) {
-  .custom-scorer-grid, .custom-sliders-grid {
+  .custom-scorer-grid, .custom-sliders-grid, .swap-grid {
     grid-template-columns: 1fr;
   }
 }

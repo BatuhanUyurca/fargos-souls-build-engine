@@ -86,7 +86,7 @@ ROWS = [
 def sinew_gain(boss_index: int, diff_key: str) -> float:
     """Points Deer Sinew adds to the #1 build on foot once its own dash items are taken off."""
     boss = sb.BOSSES[boss_index - 1]
-    build = max(sb.build_five_class_candidates(boss), key=lambda c: float(sb.score_build(c, boss, diff_key)["score"]))  # type: ignore[arg-type]
+    build = max(sb.build_five_class_candidates(boss, diff_key), key=lambda c: float(sb.score_build(c, boss, diff_key)["score"]))  # type: ignore[arg-type]
     _, armor, accs, _ = sb.gear_options(build, boss_index, diff_key)[0]
     no_dash = [a for a in accs if not sb.ACCESSORY_DB[a].get("active_dash")]
 

@@ -4,7 +4,7 @@
 
 ## 1. Kaynaklar
 
-- **KOD:** [FargosSoulsMod `2.0` dalı](https://github.com/Fargo-Team/FargosSoulsMod/tree/2.0). Fargo eşyaları ve bossları, Eternity boss çarpanları, debuff'lar, tarifler.
+- **KOD:** [FargosSoulsMod `2.0` dalı](https://github.com/Fargo-Team/FargosSoulsMod/tree/7d8653d009d03c83a36133ddb79130ef495935e7). Fargo eşyaları ve bossları, Eternity boss çarpanları, debuff'lar, tarifler.
 - **OYUN:** Bu bilgisayardaki `tModLoader.dll` (1.4.4.9). Vanilla silah hasarı/hızı/kritiği, zırh savunması ve boss canı `SetDefaults` ile okundu.
 - **TAHMİN:** Atış başına isabet, delme/güdüm katkısı, minyon ve elde tutulan silahların vuruş aralığı, `effect_dps`, temsili boss darbesi.
 
@@ -220,7 +220,7 @@ Kaynak: kurulu Souls 2.0.0.8 DLL'i ve `2.0` dalı.
 
 ## 14. v4.8: `Biotonic` kapısı
 
-- `Biotonic` 3 Mech sonrası (#17) sayılıyordu, yanlıştı. Tarifi `Anvil`'de yapılır; malzemelerin hepsi Hardmode öncesi düşer, tek kapı Deviantt'ın `Deviating Energy`'sidir (KOD: [BionomicCluster.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/2.0/Content/Items/Accessories/Eternity/BionomicCluster.cs), `EModeNPCLoot.cs`, `WorldUpdatingSystem.cs`). Yeni kapı: #11 Wall of Flesh.
+- `Biotonic` 3 Mech sonrası (#17) sayılıyordu, yanlıştı. Tarifi `Anvil`'de yapılır; malzemelerin hepsi Hardmode öncesi düşer, tek kapı Deviantt'ın `Deviating Energy`'sidir (KOD: [BionomicCluster.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Accessories/Eternity/BionomicCluster.cs), `EModeNPCLoot.cs`, `WorldUpdatingSystem.cs`). Yeni kapı: #11 Wall of Flesh.
 - 18 build yükseldi, en çok Wall of Flesh'te (+3.7'ye kadar). Düşen yok, #1'ler aynı.
 - Öteki birleşik Eternity aksesuarlarının tarifleri de okundu, kapıları doğru.
 
@@ -241,7 +241,7 @@ Kaynak: kurulu Souls 2.0.0.8 DLL'i ve `2.0` dalı.
 
 **Veri**
 
-- 272 silah (111 vanilla ve 58 kadar Fargo silahı yeni), 48 yeni aksesuar, 4 yeni zırh. Kaynak: yerel `tModLoader.dll` ve [FargosSoulsMod `2.0`](https://github.com/Fargo-Team/FargosSoulsMod/tree/2.0).
+- 272 silah (111 vanilla ve 58 kadar Fargo silahı yeni), 48 yeni aksesuar, 4 yeni zırh. Kaynak: yerel `tModLoader.dll` ve [FargosSoulsMod `2.0`](https://github.com/Fargo-Team/FargosSoulsMod/tree/7d8653d009d03c83a36133ddb79130ef495935e7).
 - Vanilla silahların isabeti oyun kodu ekransız çalıştırılarak ölçüldü: sabit ve hareketli hedef, 60/200/400 piksel, her ölçüm ayrı süreçte.
 - Düzeltilen aksesuarlar: `Lithospheric Lantern`, `Force of Terra`, `Soul of Terraria`, `Force of Earth`, `Pure Heart`, `Mythril Enchantment`, `Orichalcum Enchantment`.
 - Yalnız Eternity'de düşen eşyalar ve bunlardan yapılanlar Classic/Expert'ten çıkarıldı. `Accursed Ankh` ve `Box of Gizmos` Eternity'ye özel değilmiş.
@@ -291,3 +291,144 @@ Kaynak: kurulu Souls 2.0.0.8 DLL'i ve `2.0` dalı.
 - Hangi eşyaların Expert'te Mutant Mod dükkânından alınabildiği DOĞRULANMADI.
 - Silah Eternity'ye göre seçilir. Öbür zorluklarda başka bir silah daha iyi olabilir.
 - Modellenmeyenler: `Cross Necklace` nerfi, `Vampire Knives` can çalması, `Nebula` ve `Vortex` güçlendirme süreleri, eşyanın düşme zahmeti.
+
+## 18. v7: motor hataları
+
+Her düzeltmenin `test_score_builds.py` içinde kendi testi var (15-27).
+
+| Hata | Yeni davranış | Kaynak |
+| :--- | :--- | :--- |
+| `Ivy Venom` can yenilemeyi durdurmuyordu | Bağışıklık yoksa pozitif can yenileme durur. `Curse of the Moon` ve `Mutant Fang` aynı kodu kullandığı için onlar da | KOD: [UpdatesPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/UpdatesPlayer.cs) `DamageOverTime` |
+| Rotasyonda minyon ordusu iki kez sayılıyordu | Ordu, elde tutulan her silahın yanında tam bir kez sayılır | - |
+| Başlığın sınıf bonusu bütün sınıflara işliyordu | `all_cls` (gövde ve bacak) herkese, kalanı yalnız başlığın sınıfına | OYUN: 8 set başlıksız ve her başlıkla ölçüldü |
+| `Celestial Shell` hızı Ranged ve Magic'e işliyordu | Yalnız yakın dövüş ve kırbaç. Bütün yakın dövüş hızı kırbaçlara da işler | OYUN: `Player.UpdateEquips`, `SummonMeleeSpeedDamageClass` |
+| Negatif DR sıfırlanıyordu | Olduğu gibi işler, sitede de | KOD: [HitEffectsPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/HitEffectsPlayer.cs) `ApplyDR` |
+| `Reinforced Plating` `Defenseless`'i engellemiyordu | Engeller | KOD: [ReinforcedPlating.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Accessories/Eternity/ReinforcedPlating.cs) |
+| Golem'de Classic/Expert buildleri `Golden Shower` almıyordu | Alır; bağışık olduğu Eternity/Masochist'te taşınmaz | KOD: `Golem.cs` |
+| İki 0.9'luk dash 1.8 sayılıyor, `Wizard` + `Crystal Assassin` bonusu siliniyordu | En iyi dash sayılır, bonus kalır. İsabet çarpanı 1.0'da 0.90'dan 1.4'te 0.82'ye doğrusal iner (**TAHMİN**) | KOD: [CrystalAssassinEnchant.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Accessories/Enchantments/CrystalAssassinEnchant.cs) |
+| Mutant `Curse of the Moon` vermiyordu | Bütün zorluklarda verir, kodda Eternity koşulu yok | KOD: [MutantBoss.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/MutantBoss/MutantBoss.cs) `OnHitPlayer` |
+| En büyük darbe 2, normal darbe 1 iken kısa i-frame kullanılıyordu | Her darbe kendi i-frame süresini kullanır | - |
+| Can yenilemeyi durduran debuff'lar, eşyanın can götürme cezasını da siliyordu | Yalnız pozitif yenileme durur | - |
+| Champion of Life `dot_resist` bayrağı boştaydı | `Hive Staff`'ın debuff hasarı yarılanır. `Daybreak` ve `Stardust Cell Staff` işaretleri kalktı: ölçülen değerlerinde DoT yok | KOD: [LifeChampion.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/Champions/Life/LifeChampion.cs) `UpdateLifeRegen` |
+
+Moon Lord'un beşinci turu koddakiyle zaten aynıydı ([MoonLord.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/VanillaEternity/MoonLord.cs) satır 103-107): elde summon silahı varken summon hasarı bu turda da yarılanır.
+
+**Kalanlar**
+
+- `Chalice of the Moon` ve `Oceanic Maul` eksikleri 20. bölümde kapandı.
+- Champion of Life'ın `effect_dps` içindeki DoT'ları yarılanıp yarılanmadığı **DOĞRULANMADI**.
+
+## 19. v7: puan formülü, donanım araması, zorluğa göre silah
+
+**Puan:** `45 × h/(h+1) + 45 × P + 10 × bağışıklık`
+
+- `h` = hedef süre / öldürme süresi. Hedef süre `target_ttk × (zorluğun HP'si / Eternity HP'si)`.
+- `P` = hedef süre boyunca hayatta kalma olasılığı: `logistic(1.7 × ln(dayanılan hasar / gelen hasar) / √(0.7² + 1/ölene kadar vuruş))`. DPS'i içermez.
+- Süre sınırı varsa toplam `logistic(1.7 × ln(sınır / öldürme süresi) / 0.25)` ile çarpılır. Sınırı aşan build en fazla 35 alır.
+- **TAHMİN:** 45/45/10 dağılımı, `SKILL_SPREAD = 0.7` ve `target_ttk` değerleri.
+
+| Eski sorun | Yeni durum |
+| :--- | :--- |
+| Kazanma olasılığı 700 build'in 601'inde 0.97 üstüydü | 148 build; ortanca 0.93 |
+| En büyük darbe 2'ye inince puan 90'a atlıyordu | Atlama yok. "Ölümsüz" yalnız bir etiket |
+| Hasar birkaç eksende tekrar sayılıyordu | Yalnız `h` içinde |
+| 1 can geri veren etki dirilme sayılıyordu | Verdiği can kadar sayılır |
+| Hedef süre bütün zorluklarda aynıydı | Boss canıyla orantılı |
+
+7 eksen ve boss profili bilgi olarak kaldı. Profildeki `Mobility`, isabet süresi tahmininde hâlâ kullanılıyor. Sitede eşya puanları artık yalnız eşya çıkarılınca kaybedilen puana göre dağıtılıyor.
+
+**Donanım araması:** Üç başlangıç (hazır set, yalnız hız araması, yalnız dayanma araması), yuvarlanmamış puan, her değişimde bütün reforge'lar. 14 örneğin 4'ünde tek başlangıçtan iyi sonuç verdi (en çok +0.9). Örnek başına 4 rastgele başlangıç hiçbirinde daha iyisini bulmadı. 700 build'in araması 11 süreçle 62 saniyeden 224 saniyeye çıktı; bu süreye zorluk başına silah seçimi dahil.
+
+**Silah:** Her zorluk kendi silahını, minyonunu ve nöbetçisini seçer; 24 bossta en az bir sınıf zorluğa göre değişir. Eternity'ye özel silahlar yalnız Eternity/Masochist'te yarışır.
+
+**Kalanlar**
+
+- Yalnız birlikte işe yarayan iki eşya değişikliği kaçabilir (22. bölümde büyük ölçüde kapandı).
+- Kendine özgü donanım isteyen bir silah, başlangıç donanımında ilk dörde giremezse kaçabilir. Sitedeki alternatiflerde seçilenden iyi 2 eşya kaldı, fark en çok 0.3 puan.
+- 140 tablonun 131'inde birincilik, isabet tahmininin ±%25 hata payı içinde (`≈`).
+- `Deer Sinew` testi Mutant'ı kapsamaz: orada dash iki Soul'dan gelir, onlar çıkınca build zaten yaşamaz.
+
+## 20. v7: debuff altında can yenileme ve `Chalice of the Moon`
+
+Oyun can yenilemeyi şu sırayla hesaplar: eşya ve iksir, sonra debuff'lar, en son kamp ateşi, kalp feneri ve bal (OYUN: `Player.UpdateLifeRegen`). Debuff yalnız kendinden önce eklenenleri siler.
+
+| Durum | Kamp ateşi + fener + bal | Balın debuff telafisi | `Regeneration Potion` ve eşya |
+| :--- | :-: | :-: | :-: |
+| Debuff yok | 2.5 HP/s | - | 2 HP/s + eşya |
+| `Oceanic Maul` kanaması | 2.5 HP/s | - | durur |
+| `Ivy Venom`, `Curse of the Moon` | 2.5 HP/s | +2 HP/s | durur |
+| `Mutant Fang` | 2.5 HP/s | debuff süresi kadar | debuff süresi kadar durur |
+
+- Kanama: [OceanicMaulBuff.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Buffs/Eternity/OceanicMaulBuff.cs) `bleed` verir, `bleed` `lifeRegenTime`'ı 0'da tutar. Eternity'de eşya ve iksir yenilemesi `lifeRegenTime / 5 sn` ile çarpılır (KOD: `EModePlayer.cs`, `UpdateBadLifeRegen`), yani 0 olur.
+- Öbürleri: [UpdatesPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/UpdatesPlayer.cs) `DamageOverTime`.
+
+**`Chalice of the Moon` Moon Lord'da:** **Takılıyken** (envanterde değil) her sınıf her turda 1.75x vurur; `Mark of the Master` ve `Soul of the Master` da sayılır. Elde summon silahı varken summon hasarının yarılanması sürer. KOD: [MoonLord.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/VanillaEternity/MoonLord.cs) `IsProjectileValid`, [ChaliceofTheMoon.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Accessories/Eternity/ChaliceofTheMoon.cs) `UpdateAccessory`. Eşya Moon Lord'dan düştüğü için ilk kesişin önerilerine girmez.
+
+**Kalanlar**
+
+- `Chalice of the Moon` çarpanı `effect_dps`'e uygulanmıyor: içindeki mermi ve debuff payı ayrı bilinmiyor.
+- Eternity/Masochist'te `lifeRegenTime` her sıfırlandığında eşya yenilemesi 5 saniyeye kadar kısılır. Motor bunu yalnız kanamada sayıyor; isabet sonrası etkisi hesaplanmıyor.
+- `Palladium` yenilemesi (`lifeRegenCount`) ve doğrudan iyileştiren Enchantment'lar debuff'tan etkilenmez; motor hepsini "eşya yenilemesi" sayıp durduruyor.
+
+## 21. v7: `Terraspark Boots` zinciri
+
+`Terraspark Boots`'un lav ve ateş koruması motorda +0.15 bağışıklık sayılıyordu, ondan yapılan eşyalarda ise yazılmamıştı. Yükseltilmiş bot bu yüzden 1.5 puan geride başlıyordu. Üçüne de aynı değer eklendi:
+
+- `Zephyrus Boots`: KOD [ZephyrBoots.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Accessories/Eternity/ZephyrBoots.cs) `UpdateAccessory`
+- `Aeolus Boots`: KOD [AeolusBoots.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Accessories/Eternity/AeolusBoots.cs) `UpdateAccessory`
+- `Supersonic Soul`: KOD [SupersonicSoul.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Items/Accessories/Souls/SupersonicSoul.cs)
+
+`Zephyrus Boots`'un malzemesi `Deviating Energy`, Deviantt'tan her zorlukta düşer ([DeviBoss.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Content/Bosses/DeviBoss/DeviBoss.cs) `ModifyNPCLoot`).
+
+**Kalanlar:** +0.15'in kendisi `TAHMİN`. Bağışıklık puanı bossun gerçekten verdiği debuff'lara bakmaz; örneğin Banished Baron ateş debuff'ı vermez.
+
+## 22. v7: aramada ikili değişim
+
+Bot düzeltmesinden sonra Plantera'nın 10 build'i 0.8-1.8 puan düştü: arama `Gelic Wings`'te takılıyordu. `Pure Heart`, `Gelic Wings`'ten yapıldığı için ikisi birlikte takılamaz; kanat değişmeden `Pure Heart` aday bile sayılmıyordu.
+
+Arama artık tek değişim bulamayınca iki eşyayı birlikte dener (`_climb`, `swap_pair`):
+
+- takılı bir eşyanın engellediği eşya + o eşyanın yerine en iyi 5 adaydan biri
+- iki slotun en iyi 5'er adayı (`PAIR_WIDTH = 5`)
+
+14 örnekte 6 build 1.3-2.4 puan kazandı; bütün adayları deneyen sürüm hiçbirinde daha iyisini bulmadı. Bu örneklerde arama 1.9 kat uzadı.
+
+**Kalanlar:** Üç eşyanın birlikte değişmesini isteyen ya da ilk 5'e giremeyen bir çift hâlâ kaçabilir. İkili değişimde zırh ve binek denenmez.
+
+## 23. Souls 2.0.0.15 değerleri
+
+Kaynak: [FargosSoulsMod `dev`](https://github.com/Fargo-Team/FargosSoulsMod/tree/dev), 2.0.0.15. Modun `2.0` dalı kaldırıldığı için eski linkler değerlerin okunduğu 2.0.0.8 commit'ine sabitlendi.
+
+- **`Warding`** Eternity ve Masochist'te Hardmode öncesi +2, Hardmode'da Moon Lord ölene kadar **+3** (eskiden +4), sonra +4 (KOD [EModeGlobalItem.cs#L98-L108](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/EModeGlobalItem.cs#L98-L108), [9720cebe](https://github.com/Fargo-Team/FargosSoulsMod/commit/9720cebe)). Motor, sitedeki hesaplayıcı ve 01 güncellendi.
+- **Boss taban hasarı:** King Slime 35 → **37**, Cursed Coffin 33 → **35** (bütün zorluklar), Eater of Worlds 29 → **33**, Brain of Cthulhu 37 → **40**, Queen Bee 40 → **42**. Wall of Flesh HP çarpanı 1.9 → **2** (KOD `Content/Bosses/VanillaEternity/**`, `Content/Bosses/CursedCoffin/CursedCoffin.cs`).
+- **Mızraklar** (`Chlorophyte Partisan`, `North Pole`, `The Rotted Fork`, `Obsidian Swordfish`): Eternity'de savuruş başına tek vuruş, ama 1.5x hasar (KOD [SpearRework.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Core/Reworks/SpearRework.cs)). Çarpan, vanilla ölçümünden tek mızrak vuruşu ayrılarak hesaplandı (`TAHMİN`).
+- **`Nekomi Armor`** graze başına 60 → 90 şarj: `effect_dps` 15 → 22 (`TAHMİN`).
+- **`War Horn`** (Mutant Mod 3.4.0.6): 5x → 6x, etkinlikte 3x → 3.25x.
+- **Plantera** kristal yaprakları: taban can 800 → **1150**, savunma 20 → **30** (KOD [CrystalLeaf.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Bosses/VanillaEternity/Plantera/CrystalLeaf.cs)). `Hungry` taban hasarı 30 → 60.
+
+Değişti ama motor değerini etkilemedi:
+
+- `Silver Enchantment`: blok penceresi 16 → 12 kare; 2x hasarı veren kusursuz parry penceresi 9 karede kaldı.
+- `Crimson Enchantment`: can çalma bedeli 6.5 → 8 (Wizard ile 5.5 → 6.5). Yeni tavan saniyede ~3.75 can (Wizard ile ~4.6); motorun tahmini zaten altında (0.8 ve 2.4).
+- `Necromantic Brew`: aynı düşmana vuruş aralığı 10 → 50 kare; kolların kendi yumruk döngüsü zaten ~50 kare.
+
+## 24. Eşya değiştirme paneli ve Old One's Army nöbetçileri
+
+- Sitedeki "Eşya Değiştir" paneli motoru tarayıcıda çalıştırır (`swap_panel`, `site/data/engine.js`).
+- `Ballista`, `Flameburst` ve `Explosive Trap` nöbetçilerinin Rod, Cane ve Staff kademeleri eklendi. Hasar oyun dosyasından; vuruş aralığı **ÖLÇÜM** (Ballista 0.32, Flameburst 0.53-0.63, Explosive Trap 0.68 vuruş/sn). Explosive Trap'in bossa değme süresi (%35) `TAHMİN`.
+- Kapılar: Rod, Eater of Worlds / Brain of Cthulhu sonrası; Cane, ilk mekanik boss sonrası; Staff, Golem sonrası ([Tavernkeep](https://terraria.wiki.gg/wiki/Tavernkeep)).
+
+- Panelde zırh Başlık / Gövde / Bacak diye ayrı seçilir (`ARMOR_PIECES`, `ARMOR_SETS`). Üç parça bir seti tamamlarsa setin kendi satırı, tamamlamazsa parçaların toplamı kullanılır. Vanilla parçalar OYUN, Fargo parçaları KOD (`Content/Items/Armor/**`).
+- Panelde her aksesuarın reforge'u ayrı seçilir (`Warding`, `Armored`, `Menacing`, `Lucky`, `Violent`). "Otomatik" kalan slotlara motor en iyisini koyar.
+- Önerilen build araması karışık zırhı da dener (`armor_mixes`, `MIX_MARGIN` 0.5) ve bütün bosslarda bu yöntem kullanılır.
+
+**Kalanlar:** Karışık zırhta yürüme hızı sayılmaz; `Spectre Hood` ve motorda olmayan setlerin parçaları listede yok. `Lightning Aura` ekransız ölçümde vurmuyor, eklenmedi (**DOĞRULANMADI**). Old One's Army zırhlarının nöbetçilere verdiği özel güçler (örneğin Squire ile Ballista) hesaba katılmaz.
+
+## 25. Uçuş süresi ve bot araması (yalnız Masochist, Golem ve sonrası)
+
+Kapsam: boss 19-35, yalnız Masochist (`counts_flight`). Diğer build'ler eski hesapta.
+
+- `Pure Heart` (+%30) ve `Chalice of the Moon` (+%100) yalnız **kanat** süresini uzatır; kanatsızken bu etkileri sayılmaz (KOD [PureHeart.cs#L59](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Eternity/PureHeart.cs#L59), [ChaliceofTheMoon.cs#L65](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Eternity/ChaliceofTheMoon.cs#L65)).
+- Roketli botlar tek başına 70 kare iter; kanatla birlikte kanat süresine 42 kare ekler (OYUN `Player.Update`). `Flight Mastery Soul` ve `Soaring Insignia` uçuşu sınırsız yaptığı için süre bonusları onlarla sayılmaz.
+- Önerilen build araması kanat ve tek dash dışındaki her slota bot koymayı da dener. Kanat slotunda kanat kalır.
+- Sürenin hareket puanına oranı **TAHMİN**: kanadın kendi puanı süresiyle orantılı büyür. Hareket 10'da kesilir ve geç build'lerin çoğu bu sınıra dayanır.

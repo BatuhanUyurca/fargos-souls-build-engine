@@ -93,6 +93,8 @@
     collapsedStages: {},
     compactMode: loadBool(STORAGE_COMPACT),
     customScorerOpen: false,
+    swapOpen: false,
+    swap: null, // item swap panel: { key, gear, original, base, now, error }, see refreshSwap()
     customBuild: null, // filled by copyBuildToCustomScorer() before the first render
     defeated: loadSet(STORAGE_DEFEATED),
     craftedSouls: loadSet(STORAGE_CRAFTED),
@@ -189,7 +191,7 @@
     if (sc.hardFail || sc.regime === 'hard_fail') {
       return '<span class="v2-badge v2-badge-fail" title="' + escHtml(sc.hardFailReason || 'Katman 1 Hard Gate İhlali') + '">⛔ HARD FAIL</span>';
     }
-    return '<span class="v2-badge v2-badge-physics">⚡ v2 Fizik</span>';
+    return '<span class="v2-badge v2-badge-physics">⚡ Normal</span>';
   }
 
   function escHtml(str) {
@@ -319,6 +321,12 @@
   // DATA HELPERS
   // =========================================================================
 
+  // Weapons, armor and accessories differ per difficulty: put the chosen one's on every build
+  function setDifficulty(diff) {
+    state.difficulty = diff;
+    DATA.bosses.forEach((boss) => boss.builds.forEach((b) => Object.assign(b, b.byDiff[diff])));
+  }
+
   function getSortedBuildsForBoss(boss, diff) {
     return boss.builds
       .map((b, origIdx) => ({ build: b, origIdx, scoreObj: b.scores[diff] || b.scores.eternity }))
@@ -366,7 +374,7 @@
   }
 
   function applyDrCurve20(rawDrFrac, isEternityOrMaso) {
-    const dr = Math.max(0, Number(rawDrFrac) || 0);
+    const dr = Number(rawDrFrac) || 0; // negative DR means more damage
     if (!isEternityOrMaso) {
       return Math.min(0.95, dr);
     }
@@ -387,8 +395,7 @@
 
   function computeDamage(rawDmg, baseDef, drPct, kDiff, debuff, isEternityOrMaso) {
     const effDef = Math.max(0, baseDef);
-    const rawDrFrac = Math.max(0, drPct / 100);
-    const effDR = applyDrCurve20(rawDrFrac, isEternityOrMaso !== false);
+    const effDR = applyDrCurve20(drPct / 100, isEternityOrMaso !== false);
 
     const defMitigation = Math.ceil(effDef * kDiff);
     const afterDef = rawDmg - defMitigation;
@@ -396,64 +403,32 @@
     return { effDef, effDR, defMitigation, finalDmg };
   }
 
-  // Same formula as evaluate_v3() in data/score_builds.py. TTK, incoming damage and sustain are
-  // scaled from the copied build, so an unedited copy scores exactly what the engine gave it.
+  // Same score as evaluate_v3() in data/score_builds.py: kill speed (45) + survival (45) + debuff immunity (10)
   function computeCustomBuildScore(boss, diff) {
     const cb = state.customBuild;
     const sc = cb.base;
     const p = sc.panel;
     const dMeta = DATA.meta.difficulties[diff] || DATA.meta.difficulties.eternity;
-    const isEt = !!dMeta.eternityDrops;
-    const raw = boss.rawDamageByDiff[diff];
-    const dmg = computeDamage(raw, cb.defense, cb.dr, dMeta.defMult, 'none', isEt).finalDmg;
-    const dmgMax = computeDamage(raw * 1.15, cb.defense, cb.dr, dMeta.defMult, 'none', isEt).finalDmg;
+    const dmg = computeDamage(boss.rawDamageByDiff[diff], cb.defense, cb.dr, dMeta.defMult, 'none', !!dMeta.eternityDrops).finalDmg;
+    const logistic = (z) => 1 / (1 + Math.exp(-1.7 * z));
+    const hitRateAt = (mobility) => Math.max(0.09, 0.48 - 0.033 * mobility);
 
-    // Inverse of the engine's 10 * r / (r + 0.55) axis curve
-    const axisRatio = (axis) => (0.55 * axis) / (10 - Math.min(9.95, axis));
-    const scale = (now, was) => (now === was ? 1 : axisRatio(now) / axisRatio(was));
-    const hitRateAt = (axis) => Math.max(0.09, 0.48 - 0.033 * (axis / 0.92));
-
-    const ttk = sc.ttkSec / scale(Math.max(0.2, cb.burst), sc.axes.burst);
-    const hitRate = (p.hitRate * hitRateAt(cb.mobility)) / hitRateAt(sc.axes.mobility);
-    const iframe = dmg === 1 ? sc.panel.iframeOne : sc.panel.iframe;
-    const incoming = (dmg / iframe) * hitRate * (1 - p.dodge) + p.bypassDot;
-    const hps = sc.netSustainHps * scale(Math.max(1, cb.sustain), sc.axes.sustain);
-    const drain = incoming - hps;
-    const ttd = drain <= 0.1 ? 999 : Math.min(999, (cb.hp + p.reviveEhp) / drain);
+    const hitRate = (p.hitRate * hitRateAt(cb.mobility)) / hitRateAt(p.mobility);
+    const incoming = (dmg / (dmg === 1 ? p.iframeOne : p.iframe)) * hitRate * (1 - p.dodge) + p.bypassDot;
     const htd = (cb.hp + p.overhealHp) / dmg / Math.max(0.55, 1 - p.dodge);
+    const drain = incoming - cb.regen;
+    const ttd = drain <= 0.1 ? 999 : (cb.hp + p.reviveEhp) / drain;
 
+    const ttk = boss.hpByDiff[diff] / Math.max(1, cb.dps);
+    const speed = p.targetSec / ttk;
+    const margin = (cb.hp + p.reviveEhp + Math.max(0, cb.regen) * p.targetSec) / (Math.max(0.1, incoming) * p.targetSec);
+    const pWin = logistic(Math.log(margin) / Math.sqrt(p.skillSpread ** 2 + 1 / Math.max(0.5, htd)));
     const limit = sc.timeLimitSec;
-    const hardFail = (limit !== null && ttk >= limit) || (p.needsTtd20 && ttd < 20);
-    const immortal =
-      dmgMax <= 2 && hps >= dmgMax / iframe + p.bypassDot && p.canFacetank && !hardFail && (limit === null || ttk <= 0.7 * limit);
+    const inTime = limit === null ? 1 : logistic(Math.log(limit / ttk) / p.projUncertainty);
 
-    const defDrAxis = immortal ? 10 : Math.min(10, Math.max(0.5, (10 * htd) / (htd + p.htdBench * 0.55)));
-    const axes = Object.assign({}, cb, { def_dr: defDrAxis });
-    const w = Object.assign({}, boss.weights);
-    if (diff === 'masochist') {
-      w.mobility = Math.min(10, w.mobility + 1);
-      w.sustain = Math.min(10, w.sustain + 1);
-    }
-    let weighted = 0;
-    let totalWeight = 0;
-    Object.keys(w).forEach((k) => {
-      weighted += axes[k] * w[k];
-      totalWeight += w[k];
-    });
-    const tactical = (10 * weighted) / totalWeight;
-
-    const margin = Math.min(6, ttd / Math.max(1, ttk));
-    const pWin = 1 / (1 + Math.exp(-1.6 * (margin - 0.85)));
-    const sTtk = Math.min(10, Math.max(0.2, cb.burst)) / 10;
-    const sSkill = Math.min(1, 0.42 * Math.min(1, htd / 6.5) + 0.035 * cb.mobility + 0.23 * (p.reviveEhp > 0 ? 1 : 0.45));
-    let physics = 100 * (0.44 * pWin + 0.36 * sTtk + 0.2 * sSkill);
-    if (limit !== null && ttk > 0.85 * limit) physics *= 0.82;
-
-    let total = 0.58 * physics + 0.42 * tactical;
-    if (immortal) total = Math.min(99.5, 90 + (9.5 * p.targetTtk) / (p.targetTtk + Math.max(1, ttk)));
-    else if (hardFail) total = Math.min(35, 0.45 * tactical);
-
-    return { total, dmgTaken: dmg, hitsToDie: htd, defDrAxis };
+    let total = inTime * ((45 * speed) / (speed + 1) + 45 * pWin + cb.immunity / 10);
+    if ((limit !== null && ttk >= limit) || (p.needsTtd20 && ttd < 20)) total = Math.min(35, total);
+    return { total, dmgTaken: dmg, hitsToDie: htd, ttk, pWin };
   }
 
   function mountVerdict(m) {
@@ -477,12 +452,16 @@
     const b = boss.builds[buildIdx];
     if (!b) return;
     const sc = b.scores[state.difficulty] || b.scores.eternity;
-    state.customBuild = Object.assign({}, sc.axes, {
+    state.customBuild = {
       base: sc,
+      dps: sc.effectiveDps,
+      mobility: sc.panel.mobility,
+      regen: sc.netSustainHps,
+      immunity: sc.panel.debuffImm * 100,
       hp: sc.panel.hp,
-      defense: sc.effectiveDef,
-      dr: Math.round(sc.panel.rawDr * 1000) / 10
-    });
+      defense: sc.panel.def,
+      dr: sc.panel.rawDr * 100
+    };
   }
 
   // =========================================================================
@@ -554,10 +533,10 @@
             if (b.summon && b.summon.toLowerCase().includes(q)) return true;
             if (b.eternityDrop && b.eternityDrop.name.toLowerCase().includes(q)) return true;
             return b.builds.some((bld) => {
-              const accs = (bld.accessoriesByDiff && bld.accessoriesByDiff[state.difficulty]) || bld.accessories || [];
+              const accs = bld.accessories;
               const supps = bld.supportWeapons || [];
-              const armor = bld.armorByDiff[state.difficulty];
-              const mount = bld.mountByDiff[state.difficulty];
+              const armor = bld.armor;
+              const mount = bld.mount;
               return (
                 bld.name.toLowerCase().includes(q) ||
                 armor.toLowerCase().includes(q) ||
@@ -674,9 +653,9 @@
       return found ? '<span class="item-points-badge">+' + found.points.toFixed(1) + '</span>' : '';
     };
 
-    const compactArmors = [bld.armorByDiff[diff]];
+    const compactArmors = bld.armor.split(' + ');
     const compactSupports = Array.isArray(bld.supportWeapons) ? bld.supportWeapons : [];
-    const compactAccs = (bld.accessoriesByDiff && bld.accessoriesByDiff[diff]) || bld.accessories || [];
+    const compactAccs = bld.accessories;
     const compactWeaponEntries = breakdownList.filter((x) => x.slot === 'weapon');
     const compactWeaponList =
       compactWeaponEntries.length > 0
@@ -757,7 +736,7 @@
     });
     html += '</div></div>';
 
-    const compactMount = bld.mountByDiff[diff];
+    const compactMount = bld.mount;
     if (compactMount) {
       html += '<div class="loadout-section"><h4 class="loadout-sec-title"><span>Binek</span></h4><div class="item-slots"><div class="item-slot">' +
         renderSprite(compactMount.name, 'mount', 28) +
@@ -796,7 +775,7 @@
     html += '<div class="custom-scorer-header">';
     html += '<div>';
     html += '<h3 class="card-title" style="margin:0;">🧪 Kendi Build\'ini Kıyasla (Özel Skorlayıcı)</h3>';
-    html += '<span style="font-size:12px;color:var(--text-secondary);">Kendi defans, DR ve eksen puanlarını girip <strong>' + escHtml(boss.name) + '</strong> (En yüksek puan: ' + winnerEntry.scoreObj.total.toFixed(1) + '/100) ile canlı kıyasla.</span>';
+    html += '<span style="font-size:12px;color:var(--text-secondary);">Bir build\'i kopyala, değerlerini değiştir ve <strong>' + escHtml(boss.name) + '</strong> (En yüksek puan: ' + winnerEntry.scoreObj.total.toFixed(1) + '/100) ile canlı kıyasla.</span>';
     html += '</div>';
     html +=
       '<button type="button" class="btn" id="toggle-custom-scorer-btn" data-toggle-custom-scorer="1">' +
@@ -831,20 +810,17 @@
       const sliders = [
         { key: 'hp', label: 'Max HP', min: 200, max: 800, step: 20, val: cb.hp, suffix: ' HP' },
         { key: 'defense', label: 'Savunma (Defense)', min: 0, max: 250, step: 2, val: cb.defense, suffix: '' },
-        { key: 'dr', label: 'Hasar Azaltma (DR)', min: 0, max: 100, step: 1, val: cb.dr, suffix: '%' },
-        { key: 'burst', label: 'Burst DPS', min: 0, max: 10, step: 0.5, val: cb.burst, suffix: '/10' },
-        { key: 'pierce', label: 'Piercing / AoE', min: 0, max: 10, step: 0.5, val: cb.pierce, suffix: '/10' },
-        { key: 'homing', label: 'Homing / Uptime', min: 0, max: 10, step: 0.5, val: cb.homing, suffix: '/10' },
-        { key: 'mobility', label: 'Mobility / Dash', min: 0, max: 10, step: 0.5, val: cb.mobility, suffix: '/10' },
-        { key: 'sustain', label: 'Sustain / Revive', min: 0, max: 10, step: 0.5, val: cb.sustain, suffix: '/10' },
-        { key: 'debuff', label: 'Debuff Immunity', min: 0, max: 10, step: 0.5, val: cb.debuff, suffix: '/10' }
-
+        { key: 'dr', label: 'Hasar Azaltma (DR)', min: -50, max: 100, step: 1, val: cb.dr, suffix: '%' },
+        { key: 'dps', label: 'Etkili DPS', min: 0, max: Math.ceil((cb.base.effectiveDps * 3) / 100) * 100, step: 1, val: cb.dps, suffix: '' },
+        { key: 'mobility', label: 'Mobilite (kanat, bot, dash)', min: 0, max: 15, step: 0.1, val: cb.mobility, suffix: '' },
+        { key: 'regen', label: 'Net can yenileme', min: -20, max: 100, step: 0.5, val: cb.regen, suffix: ' HP/s' },
+        { key: 'immunity', label: 'Debuff bağışıklığı', min: 0, max: 100, step: 5, val: cb.immunity, suffix: '%' }
       ];
 
       sliders.forEach((s) => {
         html +=
           '<div class="calc-field" style="margin-bottom:4px;">' +
-          '<div class="field-head"><label>' + escHtml(s.label) + '</label><span class="field-val" id="cb-val-' + s.key + '">' + s.val + s.suffix + '</span></div>' +
+          '<div class="field-head"><label>' + escHtml(s.label) + '</label><span class="field-val" id="cb-val-' + s.key + '">' + Math.round(s.val * 10) / 10 + s.suffix + '</span></div>' +
           '<input type="range" class="custom-slider" data-cb-key="' + s.key + '" data-cb-suffix="' + s.suffix + '" min="' + s.min + '" max="' + s.max + '" step="' + s.step + '" value="' + s.val + '" style="width:100%;accent-color:var(--amethyst);" />' +
           '</div>';
       });
@@ -875,7 +851,8 @@
       '<div class="candidate-mini-stats">' +
       '<span class="mini-stat">Alınan: ' + customRes.dmgTaken + ' dmg</span>' +
       '<span class="mini-stat">HTD: ' + customRes.hitsToDie.toFixed(1) + ' vuruş</span>' +
-      '<span class="mini-stat">Def/DR Skoru: ' + customRes.defDrAxis.toFixed(1) + '/10</span>' +
+      '<span class="mini-stat">TTK: ' + customRes.ttk.toFixed(0) + 's</span>' +
+      '<span class="mini-stat">Dayanma: %' + Math.round(customRes.pWin * 100) + '</span>' +
       '</div></div>' +
       '<div class="custom-score-card">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
@@ -887,6 +864,204 @@
       '<span class="mini-stat">Alınan: ' + winnerEntry.scoreObj.dmgTaken + ' dmg</span>' +
       '<span class="mini-stat">HTD: ' + winnerEntry.scoreObj.hitsToDie.toFixed(1) + ' vuruş</span>' +
       '</div></div>'
+    );
+  }
+
+  // =========================================================================
+  // ITEM SWAP PANEL: runs data/score_builds.py itself in the browser (Pyodide), so there is no second copy of the formula
+  // =========================================================================
+
+  const PYODIDE = 'https://cdn.jsdelivr.net/npm/pyodide@314.0.8/';
+  const PYODIDE_HASH = 'sha256-1OHg8GwpFi6t8MPzI8dGiEJCslfR+qlHYEQqSskp6aE=';
+  const EMPTY_SLOT = '— Boş —';
+  let enginePromise = null;
+
+  function loadEngine() {
+    if (!enginePromise) {
+      enginePromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = PYODIDE + 'pyodide.js';
+        s.integrity = PYODIDE_HASH;
+        s.crossOrigin = 'anonymous';
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Pyodide indirilemedi'));
+        document.head.appendChild(s);
+      })
+        .then(() => window.loadPyodide({ indexURL: PYODIDE }))
+        .then((py) => {
+          py.FS.writeFile('score_builds.py', window.ENGINE_SOURCE);
+          return py.runPython('import score_builds\nscore_builds.swap_panel');
+        });
+      enginePromise.catch(() => { enginePromise = null; }); // so the next click tries again
+    }
+    return enginePromise;
+  }
+
+  function gearOf(build) {
+    return {
+      weapons: build.weapons.slice(),
+      support: build.supportWeapons.slice(),
+      armor: build.armor, // a set name or "A + B + C"; the engine's first answer replaces it with its three pieces
+      accessories: build.accessories.slice(),
+      reforges: build.accessories.map(() => ''), // '' = the engine picks
+      mount: [build.mount && build.mount.used ? build.mount.name : '']
+    };
+  }
+
+  // Score the gear on screen. The first call for a build also stores the untouched result to compare with.
+  function refreshSwap() {
+    const boss = getBossById(state.selectedBossId);
+    const build = boss.builds[state.selectedBuildIdx];
+    const diff = state.difficulty;
+    const key = [boss.id, diff, build.classKey].join('|');
+    if (!state.swap || state.swap.key !== key) state.swap = { key, gear: gearOf(build), original: null, base: null, now: null, error: '' };
+    const swap = state.swap;
+    renderSwapPanel();
+    return loadEngine().then(
+      (run) => {
+        if (state.swap !== swap) return; // another build was opened meanwhile
+        const g = swap.gear;
+        swap.now = JSON.parse(run(JSON.stringify({
+          boss: boss.order, diff, classKey: build.classKey, weapons: g.weapons, support: g.support,
+          armor: g.armor, accessories: g.accessories, reforges: g.reforges, mount: g.mount[0] || null
+        })));
+        if (!swap.base) {
+          swap.base = swap.now;
+          g.armor = swap.now.armor;
+          swap.original = JSON.parse(JSON.stringify(g));
+        }
+        swap.error = '';
+        renderSwapPanel();
+      }
+    ).catch((err) => {
+      console.error(err);
+      if (state.swap !== swap) return;
+      swap.error = 'Hesap motoru çalıştırılamadı. İlk açılışta internet gerekir (yaklaşık 6 MB iner).';
+      renderSwapPanel();
+    });
+  }
+
+  const SWAP_SLOTS = [
+    { key: 'weapons', label: 'Silah', cat: 'weapon' },
+    { key: 'support', label: 'Destek', cat: 'weapon', empty: EMPTY_SLOT },
+    { key: 'armor', labels: ['Başlık', 'Gövde', 'Bacak'], cat: 'armor' },
+    { key: 'accessories', label: 'Aksesuar', cat: 'accessory', empty: EMPTY_SLOT },
+    { key: 'mount', label: 'Binek', cat: 'mount', empty: '— Yaya —' }
+  ];
+
+  // [label, value, decimals, suffix, is higher better]
+  const SWAP_STATS = [
+    ['Puan', (r) => r.raw_score, 1, '', true],
+    ['DPS', (r) => r.effective_dps, 0, '', true],
+    ['Boss\'u öldürme süresi', (r) => r.ttk_sec, 0, ' sn', false],
+    ['Dayanma olasılığı', (r) => r.p_win * 100, 0, '%', true],
+    ['Maks. can', (r) => r.hp, 0, '', true],
+    ['Savunma', (r) => r.effective_def, 0, '', true],
+    ['Hasar azaltma (DR)', (r) => r.effective_dr * 100, 1, '%', true],
+    ['Vuruş başına aldığın hasar', (r) => r.dmg_taken, 0, '', false],
+    ['Kaç vuruşta ölürsün', (r) => r.hits_to_die, 1, '', true],
+    ['Can yenileme', (r) => r.net_sustain_hps, 1, ' can/sn', true],
+    ['Hareket', (r) => r.mobility, 1, '', true],
+    ['Debuff bağışıklığı', (r) => r.debuff_imm * 100, 0, '%', true]
+  ];
+
+  const REFORGE_BONUS = [
+    ['def', (v) => '+' + v + ' savunma'],
+    ['dr', (v) => '+%' + Math.round(v * 100) + ' DR'],
+    ['dmg', (v) => '+%' + Math.round(v * 100) + ' hasar'],
+    ['crit', (v) => '+%' + Math.round(v * 100) + ' kritik'],
+    ['atk_spd', (v, r) => '+%' + Math.round(v * 100) + (r.melee_only_spd ? ' melee hızı' : ' saldırı hızı')]
+  ];
+
+  function reforgeSelect(i, chosen, used, options) {
+    const label = (name) => name + ' (' + REFORGE_BONUS.filter(([k]) => options[name][k]).map(([k, text]) => text(options[name][k], options[name])).join(', ') + ')';
+    return (
+      '<select class="calc-select" id="swap-reforge-' + i + '" data-swap-reforge="' + i + '" aria-label="Aksesuar ' + (i + 1) + ' reforge">' +
+      '<option value="">Otomatik: ' + escHtml(chosen ? 'en iyisi' : used) + '</option>' +
+      Object.keys(options).map((n) => '<option value="' + n + '"' + (n === chosen ? ' selected' : '') + '>' + label(n) + '</option>').join('') +
+      '</select>'
+    );
+  }
+
+  // "Warding" or "5× Warding, 2× Lucky"
+  function reforgeSummary(list) {
+    const names = [...new Set(list)];
+    return names.length > 1 ? names.map((n) => list.filter((x) => x === n).length + '× ' + n).join(', ') : names[0] || 'Yok';
+  }
+
+  function renderSwapTable(before, after) {
+    const [base, now] = [before.result, after.result];
+    const [baseSet, nowSet] = [before, after].map((r) => r.set || 'Yok (karışık)');
+    let html = '<table class="data-table swap-table"><thead><tr><th>Değer</th><th>Önce</th><th>Sonra</th><th>Fark</th></tr></thead><tbody>';
+    SWAP_STATS.forEach(([label, get, dec, suffix, higher]) => {
+      const a = Number(get(base).toFixed(dec));
+      const b = Number(get(now).toFixed(dec));
+      const d = Number((b - a).toFixed(dec));
+      const cls = d === 0 ? '' : (d > 0) === higher ? ' pos' : ' neg';
+      html +=
+        '<tr><td>' + label + '</td><td>' + a.toFixed(dec) + suffix + '</td><td>' + b.toFixed(dec) + suffix + '</td>' +
+        '<td>' + (d === 0 ? '=' : '<span class="custom-delta-badge' + cls + '">' + (d > 0 ? '+' : '') + d.toFixed(dec) + suffix + '</span>') + '</td></tr>';
+    });
+    [['Reforge', reforgeSummary(before.reforges), reforgeSummary(after.reforges)], ['Set bonusu', baseSet, nowSet]].forEach(([label, a, b]) => {
+      html += '<tr><td>' + label + '</td><td>' + escHtml(a) + '</td><td>' + escHtml(b) + '</td><td>' + (a === b ? '=' : 'değişti') + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    if (now.hard_fail_reason) html += '<p class="swap-msg neg">⚠️ ' + escHtml(now.hard_fail_reason) + '</p>';
+    return html;
+  }
+
+  function renderSwapPanel() {
+    const box = document.getElementById('swap-panel-body');
+    if (!box) return;
+    const swap = state.swap;
+    if (swap.error) {
+      box.innerHTML = '<p class="swap-msg neg">' + escHtml(swap.error) + '</p><button type="button" class="btn" data-swap-retry="1">Tekrar dene</button>';
+      return;
+    }
+    if (!swap.now) {
+      box.innerHTML = '<p class="swap-msg" role="status">Hesap motoru yükleniyor… (ilk açılışta birkaç saniye)</p>';
+      return;
+    }
+    const focused = document.activeElement && document.activeElement.id;
+    let changes = swap.gear.reforges.filter((r, i) => r && swap.gear.accessories[i]).length;
+    let filled = 0;
+    let html = '<div class="swap-grid"><div>';
+    SWAP_SLOTS.forEach((slot) => {
+      swap.gear[slot.key].forEach((name, i) => {
+        const old = swap.original[slot.key][i];
+        const changed = name !== old;
+        if (changed) changes += 1;
+        const names = swap.now.options[slot.key][i];
+        const id = 'swap-' + slot.key + '-' + i;
+        const count = swap.gear[slot.key].length;
+        html +=
+          '<div class="swap-row' + (changed ? ' changed' : '') + '">' + renderSprite(name, slot.cat, 28) +
+          '<label for="' + id + '">' + (slot.labels ? slot.labels[i] : slot.label + (count > 1 ? ' ' + (i + 1) : '')) + '</label>' +
+          '<div class="swap-pick"><input class="calc-select" id="' + id + '" list="' + id + '-list" data-swap-slot="' + slot.key + '" data-swap-idx="' + i + '" ' +
+          'autocomplete="off" spellcheck="false" value="' + escHtml(name || slot.empty) + '" />' +
+          '<datalist id="' + id + '-list">' + [...(slot.empty ? [slot.empty] : []), ...names].map((n) => '<option value="' + escHtml(n) + '"></option>').join('') + '</datalist>' +
+          (slot.key === 'accessories' && name ? reforgeSelect(i, swap.gear.reforges[i], swap.now.reforges[filled++], swap.now.reforgeOptions) : '') +
+          (changed ? '<span class="swap-old">Önce: ' + escHtml(old || slot.empty) + '</span>' : '') + '</div></div>';
+      });
+    });
+    html += '</div><div>' + renderSwapTable(swap.base, swap.now);
+    html += changes
+      ? '<button type="button" class="btn" data-swap-reset="1">↺ Önerilen build\'e dön (' + changes + ' değişiklik)</button>'
+      : '<p class="swap-msg">Soldan bir eşya değiştir, fark burada görünür.</p>';
+    html += '</div></div>';
+    box.innerHTML = html;
+    const again = focused && document.getElementById(focused);
+    if (again) again.focus();
+  }
+
+  function renderSwapCard(build) {
+    return (
+      '<section class="glass-card custom-scorer-card" id="swap-panel"><div class="custom-scorer-header"><div>' +
+      '<h3 class="card-title" style="margin:0;">🔄 Eşya Değiştir, Farkı Gör</h3>' +
+      '<span style="font-size:12px;color:var(--text-secondary);">Seçili build: <strong>' + escHtml(build.name) + '</strong>. Kutuya tıklayıp eşya adının bir kısmını yaz. Yalnız bu bosstan önce alabildiklerin çıkar.</span></div>' +
+      '<button type="button" class="btn" data-swap-toggle="1" aria-expanded="' + state.swapOpen + '">' + (state.swapOpen ? '▲ Paneli Kapat' : '▼ Eşya Değiştir') + '</button></div>' +
+      (state.swapOpen ? '<div class="custom-scorer-body" id="swap-panel-body"></div>' : '') +
+      '</section>'
     );
   }
 
@@ -1000,7 +1175,8 @@
     // 3. 7-Axis Weight Bars
     const axisKeys7 = ['burst', 'pierce', 'homing', 'mobility', 'def_dr', 'sustain', 'debuff'];
     html += '<section class="glass-card">';
-    html += '<h3 class="card-title">📊 7-Eksen Boss Ağırlık Profili</h3>';
+    html += '<h3 class="card-title">📊 Boss Profili</h3>';
+    html += '<p style="margin-top:0;font-size:12px;color:var(--text-secondary);">Bossun neyi öne çıkardığını anlatır. Puan ağırlığı değildir; yalnız Mobility değeri, silahın ne kadar süre isabet ettiği tahminine girer.</p>';
     html += '<div class="weights-grid">';
     axisKeys7.forEach((k) => {
       const val = boss.weights[k] || 0;
@@ -1063,11 +1239,11 @@
     const armorItems = breakdown.filter((x) => x.slot === 'armor');
     const accItems = breakdown.filter((x) => x.slot === 'accessory');
     const mountItem = breakdown.find((x) => x.slot === 'mount');
-    const mount = selBuild.mountByDiff[diff];
+    const mount = selBuild.mount;
 
-    const activeAccList = (selBuild.accessoriesByDiff && selBuild.accessoriesByDiff[diff]) || selBuild.accessories || [];
+    const activeAccList = selBuild.accessories;
     const activeSupportList = Array.isArray(selBuild.supportWeapons) ? selBuild.supportWeapons : [];
-    const activeArmorPieces = [selBuild.armorByDiff[diff]];
+    const activeArmorPieces = selBuild.armor.split(' + ');
 
     const sumPts = (arr) => arr.reduce((acc, it) => acc + (Number(it.points) || 0), 0);
     const wSum = sumPts(weaponItems);
@@ -1197,6 +1373,8 @@
     html += '<span class="v2-metric-chip">Gelen DPS: <strong>' + inDpsVal + '</strong></span>';
     html += '<span class="v2-metric-chip">TTK: <strong>' + ttkVal + 's' + limitTxt + '</strong></span>';
     html += '<span class="v2-metric-chip">TTD/TTK: <strong>' + marginVal + '</strong></span>';
+    html += '<span class="v2-metric-chip" title="Zorluğa göre hedeflenen dövüş süresi boyunca hayatta kalma olasılığı (tahmin)">Dayanma: <strong>%' + Math.round(selScore.pWin * 100) + '</strong></span>';
+    html += '<span class="v2-metric-chip" title="Puanın üç parçası">Puan: <strong>Hız ' + selScore.parts.speed.toFixed(1) + '/45 + Dayanma ' + selScore.parts.survival.toFixed(1) + '/45 + Bağışıklık ' + selScore.parts.immunity.toFixed(1) + '/10</strong></span>';
     html += '<span class="v2-metric-chip">Oto-Reforge: <strong style="color:var(--gold);">' + escHtml(selScore.reforge || selBuild.reforge[diff]) + refDeltaTxt + '</strong></span>';
     html += '</div>';
     if (selScore.hardFail && selScore.hardFailReason) {
@@ -1298,7 +1476,7 @@
     // Zırh (Karma Zırh Mix veya Tam Set)
     html += '<div class="loadout-section full-span" id="loadout-armor-section">';
     html +=
-      '<h4 class="loadout-sec-title"><span style="display:inline-flex;align-items:center;gap:8px;">Zırh Seti</span><span style="color:#7dd3fc;">+' + aSum.toFixed(1) + ' puan</span></h4>';
+      '<h4 class="loadout-sec-title"><span style="display:inline-flex;align-items:center;gap:8px;">' + (selBuild.armor.split(' + ').length > 1 ? 'Zırh Parçaları' : 'Zırh Seti') + '</span><span style="color:#7dd3fc;">+' + aSum.toFixed(1) + ' puan</span></h4>';
     html += '<div class="item-cards-list">';
     if (armorItems.length > 0) {
       armorItems.forEach((item) => {
@@ -1315,7 +1493,7 @@
       });
     }
     html += '</div>';
-    html += '<div class="loadout-note-text" style="color:#bae6fd;">🛡️ ' + formatRichText(selBuild.armorNoteByDiff[diff]) + '</div>';
+    html += '<div class="loadout-note-text" style="color:#bae6fd;">🛡️ ' + formatRichText(selBuild.armorNote) + '</div>';
     html += '</div>';
 
     // Aksesuarlar & Enchantment'lar (Aktif zorluğa göre TAM slot sayısı!)
@@ -1397,7 +1575,7 @@
     // 7-Axis Score Breakdown
     const axisKeys = ['burst', 'pierce', 'homing', 'mobility', 'def_dr', 'sustain', 'debuff'];
     html += '<div class="axes-breakdown">';
-    html += '<h4 class="loadout-sec-title"><span>7 Eksen Build Skor Kırılımı (0–10)</span><span>Toplam: ' + selScore.total.toFixed(1) + '/100</span></h4>';
+    html += '<h4 class="loadout-sec-title"><span>7 Eksen (0–10, bilgi; puana girmez)</span></h4>';
     html += '<div class="weights-grid">';
     axisKeys.forEach((k) => {
       const val = (selScore.axes && selScore.axes[k]) || 0;
@@ -1411,6 +1589,8 @@
     html += '</div></div>';
 
     html += '</section>';
+
+    html += renderSwapCard(selBuild);
 
     // 6. Hızlı Hazırlık / İtem Kasma İpucu (farmTip)
     if (boss.farmTip) {
@@ -1442,6 +1622,7 @@
     html += '</div></section>';
 
     container.innerHTML = html;
+    if (state.swapOpen) refreshSwap();
   }
 
   // =========================================================================
@@ -1503,10 +1684,10 @@
 
         bld.weapons.forEach((w) => checkItem(w, 'weapon'));
         (bld.supportWeapons || []).forEach((s) => checkItem(s, 'weapon'));
-        checkItem(bld.armorByDiff[state.difficulty], 'armor');
-        const mountForSearch = bld.mountByDiff[state.difficulty];
+        bld.armor.split(' + ').forEach((a) => checkItem(a, 'armor'));
+        const mountForSearch = bld.mount;
         if (mountForSearch) checkItem(mountForSearch.name, 'mount');
-        const accsForSearch = (bld.accessoriesByDiff && bld.accessoriesByDiff[state.difficulty]) || bld.accessories || [];
+        const accsForSearch = bld.accessories;
         accsForSearch.forEach((a) => checkItem(a, 'accessory'));
       });
     });
@@ -1590,11 +1771,12 @@
 
     // 0. Engine card
     html += '<article class="glass-card mech-full" id="v2-engine-card" style="border-top:3px solid var(--sky);">';
-    html += '<h3 class="card-title">⚡ v6 Puanlama Motoru</h3>';
+    html += '<h3 class="card-title">⚡ v7 Puanlama Motoru</h3>';
     html += '<p style="margin-top:0;color:var(--text-secondary);">Tüm <strong>700 değerlendirme</strong> (35 Boss × 5 Sınıf × 4 Zorluk: <code>Classic</code>, <code>Expert</code>, <code>Eternity</code>, <code>Masochist</code>) doğrudan kuşanılan silah, zırh ve aksesuarların statlarından hesaplanır. <strong>Fargo eşya ve bossları</strong> modun 2.0 kaynak kodundan alındı. <strong>Tahmin olanlar:</strong> silahın kullanım başına isabet sayısı ve "ek DPS" değerleri. Bu yüzden isabet tahmini ±%25 oynayınca birincinin değiştiği yerde tek kazanan yerine <strong>≈ yakın seçenekler</strong> gösterilir. Vanilla silah/zırh/boss değerleri bu sürümde yeniden doğrulanmadı.</p>';
     html += '<div class="mech-list">';
+    html += '<div class="mech-item"><div class="mech-item-title">Puan = Öldürme Hızı (45) + Dayanma (45) + Debuff Bağışıklığı (10)</div><div>Hız, bossu hedef sürede öldürünce 22.5 puandır; hedef süre zorluğun boss canına göre uzar. Dayanma, hedef süre boyunca hayatta kalma olasılığıdır ve DPS\'ten bağımsızdır. Süre sınırı olan bosslarda sınıra yaklaşmak puanı düşürür; sınırı aşan build en fazla 35 alır. 45/45/10 dağılımı ve oyuncu beceri farkı <strong>tahmindir</strong>. Silahlar, zırh ve aksesuarlar her zorluk için ayrı seçilir.</div></div>';
     html += '<div class="mech-item"><div class="mech-item-title">1. Gerçek Stat Tabanlı Dinamik DPS &amp; EHP (WEAPON_DB / ARMOR_DB / ACCESSORY_DB)</div><div>Tüm silahlar taban hasar, <code>useTime</code>, cephane ve 2.0 nerf\'leriyle (<code>Zenith</code> hit CD, <code>Star Cannon</code> -%40, <code>Daedalus</code> -%30 hız, <code>Phantasm</code>/<code>Nebula</code> -%20, <code>Betsy\'s Curse</code> -25 Def; <code>Demon Scythe</code>/<code>Snowman Cannon</code> nerfsiz!) hesaplanır. Zırh/aksesuar çıkarıldığında puan deterministik düşer.</div></div>';
-    html += '<div class="mech-item"><div class="mech-item-title">2. Fargo 2.0 Azalan Verimli DR Eğrisi &amp; Yeni Reforge\'lar</div><div>Eski %75 sert tavan kaldırıldı: Eternity/Masochist\'te %15 üstü DR <code>1 - 0.85^(dr/0.15)</code> eğrisine girer (örn. %75 ham DR → %55.63 efektif DR). Pre-HM <code>Warding</code> <strong>+2 Def</strong> (HM+ +4 Def), <code>Armored</code> <strong>+%3 DR</strong>, <code>Violent</code> <strong>+%2 evrensel Attack Speed</strong> verir.</div></div>';
+    html += '<div class="mech-item"><div class="mech-item-title">2. Fargo 2.0 Azalan Verimli DR Eğrisi &amp; Yeni Reforge\'lar</div><div>Eski %75 sert tavan kaldırıldı: Eternity/Masochist\'te %15 üstü DR <code>1 - 0.85^(dr/0.15)</code> eğrisine girer (örn. %75 ham DR → %55.63 efektif DR). Pre-HM <code>Warding</code> <strong>+2 Def</strong> (HM +3, Post-ML +4 Def), <code>Armored</code> <strong>+%3 DR</strong>, <code>Violent</code> <strong>+%2 evrensel Attack Speed</strong> verir.</div></div>';
     html += '<div class="mech-item"><div class="mech-item-title">3. 2.0 Enchantment\'lar, Enchanted Tree &amp; Mutant\'s Pact</div><div>Tüm Enchantment\'lar Pre-HM <code>Enchanted Tree</code> istasyonunda üretilir (<code>Wizard</code> hâlâ <code>Crystal Ball</code> malzemesiyle HM kapılı). <code>Tin</code> (+%5→25%/35%), <code>Adamantite</code> (+%20/%33 hız, homing yarılanır), <code>Hallowed</code> (+%10/%15 heal + 100/150 overheal, dodge/HoT yok). <code>Mutant\'s Pact</code> <strong>Lunatic Cultist</strong> Eternity drop\'udur ve +1 Fargo-only slot (Eternity 7 / Masochist 8) açar.</div></div>';
     html += '<div class="mech-item"><div class="mech-item-title">4. 2.0 Mutant Presence &amp; Abominable Presence</div><div>2.0\'da <code>Abominable Presence</code> ve <code>Mutant Presence</code> artık Defense/DR düşürmez; <code>Mutant Presence</code> dodge/lifesteal kapatır, Graze\'i <code>0.5×</code> ve iyileşmeyi <code>0.8×</code> yapar. Masochist\'te küresel +%10 düşman DR yoktur.</div></div>';
     html += '<div class="mech-item"><div class="mech-item-title">5. Otomatik 5-Reforge Seçimi + Leave-One-Out Ablation</div><div>Her <code>(boss, sınıf, zorluk)</code> için <code>Warding / Armored / Menacing / Lucky / Violent</code> arasından en yüksek puanı veren otomatik seçilir ve eşya puanları gerçek marjinal <code>ΔSkor</code> ile (<code>sum === total</code>) dağıtılır.</div></div>';
@@ -1756,7 +1938,7 @@
     if (!resContainer) return;
 
     const c = state.calc;
-    const wardingPerSlot = c.stage === 'prehm' ? 2 : 4;
+    const wardingPerSlot = { prehm: 2, hm: 3, postml: 4 }[c.stage];
     const wardingBonusDef = c.slots * wardingPerSlot;
     const armoredBonusDrPct = c.slots * 3;
     const menacingBonusDmgPct = c.slots * 4;
@@ -1813,7 +1995,7 @@
         '<strong>Fargo 2.0 Mutant Presence:</strong> Eski 1.x\'in aksine 2.0\'da Def ve DR yarıya düşmez; bunun yerine Dodge/Lifesteal kapanır, Graze <code>0.5×</code> ve iyileşme <code>0.8×</code> olur. Yüksek ham hasarda <strong>Armored (+' + armoredBonusDrPct + '% ham DR → ' + (armoredRes.effDR * 100).toFixed(1) + '% ef. DR)</strong> veya <strong>Menacing/Lucky (+' + menacingBonusDmgPct + '% DPS)</strong> öne çıkar.';
     } else if (dmgSavedArmored > dmgSavedWarding) {
       verdict =
-        '<strong>Full Armored (+3% DR/slot) Warding\'i Geçiyor!</strong> Armored vuruş başına <strong>-' + dmgSavedArmored + ' hasar</strong> (efektif DR: <strong>%' + (armoredRes.effDR * 100).toFixed(1) + '</strong>) keserken Warding (' + (c.stage === 'prehm' ? '+2/slot' : '+4/slot') + ') <strong>-' + dmgSavedWarding + ' hasar</strong> kesiyor.';
+        '<strong>Full Armored (+3% DR/slot) Warding\'i Geçiyor!</strong> Armored vuruş başına <strong>-' + dmgSavedArmored + ' hasar</strong> (efektif DR: <strong>%' + (armoredRes.effDR * 100).toFixed(1) + '</strong>) keserken Warding (' + '+' + wardingPerSlot + '/slot' + ') <strong>-' + dmgSavedWarding + ' hasar</strong> kesiyor.';
     } else if (dmgSavedWarding >= 14 || extraHitsW >= 1.2) {
       verdict =
         '<strong>Full Warding (+' + wardingBonusDef + ' Def) Çok Güçlü!</strong> Vuruş başına <strong>-' + dmgSavedWarding + ' hasar</strong> kesiyor ve ' + c.hp + ' HP ile <strong>+' + extraHitsW.toFixed(1) + ' ekstra vuruş</strong> dayanıklılık kazandırıyor.';
@@ -2448,7 +2630,7 @@
       btn.addEventListener('click', () => {
         const nextDiff = btn.dataset.diff;
         if (!nextDiff || nextDiff === state.difficulty) return;
-        state.difficulty = nextDiff;
+        setDifficulty(nextDiff);
         const boss = getBossById(state.selectedBossId);
         state.selectedBuildIdx = getPrimaryBuildForBoss(boss, state.difficulty, state.selectedClass).origIdx;
         copyBuildToCustomScorer(boss, state.selectedBuildIdx);
@@ -2633,6 +2815,24 @@
           return;
         }
 
+        if (e.target.closest('[data-swap-toggle]')) {
+          state.swapOpen = !state.swapOpen;
+          renderBossDetail();
+          return;
+        }
+
+        if (e.target.closest('[data-swap-reset]')) {
+          state.swap = null;
+          refreshSwap();
+          return;
+        }
+
+        if (e.target.closest('[data-swap-retry]')) {
+          state.swap.error = '';
+          refreshSwap();
+          return;
+        }
+
         const toggleCustom = e.target.closest('[data-toggle-custom-scorer]');
         if (toggleCustom) {
           state.customScorerOpen = !state.customScorerOpen;
@@ -2646,6 +2846,42 @@
           copyBuildToCustomScorer(boss, Number(copyBtn.dataset.copyTemplate));
           renderBossDetail();
         }
+      });
+
+      detail.addEventListener('change', (e) => {
+        if (e.target.matches('[data-swap-reforge]')) {
+          state.swap.gear.reforges[Number(e.target.dataset.swapReforge)] = e.target.value;
+          refreshSwap();
+          return;
+        }
+        const pick = e.target.closest('[data-swap-slot]');
+        const q = pick && pick.value.trim().toLowerCase();
+        if (!q) return;
+        const names = [...pick.list.options].map((o) => o.value);
+        const hits = names.filter((n) => n.toLowerCase().includes(q));
+        const name = names.find((n) => n.toLowerCase() === q) || (hits.length === 1 && hits[0]);
+        if (!name) {
+          if (q === pick.defaultValue.toLowerCase()) return;
+          pick.setCustomValidity(hits.length ? hits.length + ' eşya uyuyor, listeden birini seç.' : 'Bu slota uyan böyle bir eşya yok.');
+          pick.reportValidity();
+          return;
+        }
+        const empty = SWAP_SLOTS.some((s) => s.empty === name);
+        state.swap.gear[pick.dataset.swapSlot][Number(pick.dataset.swapIdx)] = empty ? '' : name;
+        refreshSwap();
+      });
+
+      // The browser lists only what matches the text in the box, so a click empties it to show every item
+      detail.addEventListener('click', (e) => {
+        if (!e.target.matches('[data-swap-slot]') || e.target.value !== e.target.defaultValue) return;
+        e.target.placeholder = e.target.defaultValue;
+        e.target.value = '';
+      });
+      detail.addEventListener('input', (e) => {
+        if (e.target.matches('[data-swap-slot]')) e.target.setCustomValidity('');
+      });
+      detail.addEventListener('focusout', (e) => {
+        if (e.target.matches('[data-swap-slot]')) e.target.value = e.target.defaultValue;
       });
 
       // Live slider updates for Custom Build Scorer without full re-render
@@ -2878,6 +3114,7 @@
       emblem.innerHTML = renderSprite('Soul of Eternity', 'soul', 28);
     }
 
+    setDifficulty(state.difficulty);
     const firstBoss = DATA.bosses[0];
     state.selectedBuildIdx = getPrimaryBuildForBoss(firstBoss, state.difficulty, state.selectedClass).origIdx;
     copyBuildToCustomScorer(firstBoss, state.selectedBuildIdx);
