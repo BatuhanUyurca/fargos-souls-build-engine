@@ -305,16 +305,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
-  "Beetle Scale Armor": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_armor.png",
-    "source": "terraria",
-    "category": "armor"
-  },
-  "Beetle Scale Mail": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_Scale_Mail.png",
-    "source": "terraria",
-    "category": "armor"
-  },
   "Beetle Shell": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Beetle_Shell.png",
     "source": "terraria",
@@ -495,11 +485,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
-  "Cascade": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Cascade.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
   "Celebration Mk2": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Celebration_Mk2.png",
     "source": "terraria",
@@ -590,6 +575,11 @@ window.SPRITES = {
     "source": "fargo",
     "category": "boss"
   },
+  "Charm of Myths": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Charm_of_Myths.png",
+    "source": "terraria",
+    "category": "accessory"
+  },
   "Chlorophyte Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_armor.png",
     "source": "terraria",
@@ -605,6 +595,11 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Chlorophyte Mask": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_Mask.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Chlorophyte Partisan": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_Partisan.png",
     "source": "terraria",
@@ -617,11 +612,6 @@ window.SPRITES = {
   },
   "Chlorophyte Shotbow": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_Shotbow.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
-  "Christmas Tree Sword": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Christmas_Tree_Sword.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -823,7 +813,7 @@ window.SPRITES = {
   "Daybreak": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Daybreak.png",
     "source": "terraria",
-    "category": "accessory"
+    "category": "weapon"
   },
   "Deadly Sphere Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Deadly_Sphere_Staff.png",
@@ -833,11 +823,6 @@ window.SPRITES = {
   "Death Bloom": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Death_Bloom.png",
     "source": "fargo",
-    "category": "weapon"
-  },
-  "Death Sickle": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Death_Sickle.png",
-    "source": "terraria",
     "category": "weapon"
   },
   "Deathbringer Pickaxe": {
@@ -945,11 +930,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "boss"
   },
-  "Drippler Crippler": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Drippler_Crippler.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
   "Dubious Circuitry": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Dubious_Circuitry.png",
     "source": "fargo",
@@ -1014,6 +994,11 @@ window.SPRITES = {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Empress_of_Light.png",
     "source": "terraria",
     "category": "boss"
+  },
+  "Enchanted Lifeblade": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Enchanted_Lifeblade.png",
+    "source": "fargo",
+    "category": "weapon"
   },
   "Endurance Potion": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Endurance_Potion.png",
@@ -1219,6 +1204,11 @@ window.SPRITES = {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Flurry_Boots.png",
     "source": "terraria",
     "category": "accessory"
+  },
+  "Flying Dragon": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Flying_Dragon.png",
+    "source": "terraria",
+    "category": "weapon"
   },
   "Forbidden Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Forbidden_armor.png",
@@ -1755,6 +1745,11 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
+  "Leash of Cthulhu": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Leash_of_Cthulhu.png",
+    "source": "fargo",
+    "category": "weapon"
+  },
   "Leather Whip": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Leather_Whip.png",
     "source": "terraria",
@@ -2020,6 +2015,11 @@ window.SPRITES = {
     "source": "terraria",
     "category": "summon"
   },
+  "Mythril Armor": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Mythril_armor.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Mythril Greaves": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Mythril_Greaves.png",
     "source": "terraria",
@@ -2092,11 +2092,6 @@ window.SPRITES = {
   },
   "Night's Edge": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Night%27s_Edge.png",
-    "source": "terraria",
-    "category": "accessory"
-  },
-  "Nightglow": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Nightglow.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -3150,6 +3145,11 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
+  "The Horseman's Blade": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/The_Horseman%27s_Blade.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
   "The Landslide": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/The_Landslide.png",
     "source": "fargo",
@@ -3168,6 +3168,11 @@ window.SPRITES = {
   "The Regurgitator": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/The_Regurgitator.png",
     "source": "fargo",
+    "category": "weapon"
+  },
+  "The Rotted Fork": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/The_Rotted_Fork.png",
+    "source": "terraria",
     "category": "weapon"
   },
   "The Squirrel Workshop": {

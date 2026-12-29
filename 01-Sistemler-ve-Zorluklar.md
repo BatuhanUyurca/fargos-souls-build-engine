@@ -392,7 +392,7 @@ Bir kez kullanılır ve kalıcıdır. `Deer Sinew`, `Concentrated Rainbow Matter
 
 Binek aksesuar slotu harcamaz, ama bindiğin anda ekipmanının hareket kısmı kapanır. Kaynak: `tModLoader.dll` (`Player.Update`, `Mount.Initialize`) ve Fargo 2.0 kaynak kodu.
 
-- **Kanat, bot ve dash çalışmaz.** Hızın bineğin hızı olur. Bu yüzden bot ve dash slotuna hasar ya da savunma eşyası koyabilirsin. Kanadı çıkarma, binekten düşersen gerekir.
+- **Kanat, bot ve normal dash çalışmaz.** Hızın bineğin hızı olur. Bu yüzden bot ve dash slotuna hasar ya da savunma eşyası koyabilirsin. Yetenek tuşuyla yapılan dash binekte de çalışır: `The Queen's Stinger`, `Supreme Deathbringer Fairy`, `Betsy's Heart`, `Mark of the Master`, `Soul of the Master` ([kod](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Core/ModPlayers/AccessoryEffectsPlayer.cs#L120)). Kanadı çıkarma, binekten düşersen gerekir.
 - **Hitbox'ın büyür.** Çoğu binek seni 8-34 piksel uzatır, yani daha kolay vurulursun. `Witch's Broom` hiç büyütmez.
 - **`Valhalla Knight Enchantment`, `Force of Will` veya `Soul of Terraria`** binekte dash verir ve `dashSpeed` değerini 1.5 katına çıkarır.
 - **`Shrimpy Truffle`** normalde yalnız suda, yağmurda veya canın yarının altındayken tam hızlıdır ve +%15 hasar verir. `Mutant Antibodies`, `Mark of the Master` veya `Soul of the Master` takarsan bu hep açık kalır.

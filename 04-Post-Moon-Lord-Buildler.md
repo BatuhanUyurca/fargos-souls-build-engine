@@ -37,9 +37,9 @@ Moon Lord'u yendiğin an 1 numaralı önceliğin **`Luminite Omniforge`** craftl
 > **2.0 uyarısı:** Eternity/Masochist'te **`Zenith`** aynı hedefe daha seyrek vurur. Ölçümde DPS kaybı Abominationn'dan önce ~%30, sonra ~%23; aşağıdaki sayılar bunu içerir. Çoğu Champion'da `Terrarian` daha iyi. Classic/Expert'te ceza yoktur.
 
 <!-- MOTOR:build 25,26,27,28,29,30,31,32 -->
-Champion of Timber: **Eternity #1: Terrarian Melee** (Melee) · `91.4` puan · `Lucky/Menacing` · ~18179 DPS · ~22 sn
+Champion of Timber: **Eternity #1: Terrarian Melee** (Melee) · `90.1` puan · `Lucky/Menacing` · ~14909 DPS · ~27 sn
 
-≈ **Yakın seçenekler:** Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Ranged, Magic, Summoner. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `5.0/5` · uzaktan vurur
 - **Silah:** `Terrarian` · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
@@ -47,11 +47,11 @@ Champion of Timber: **Eternity #1: Terrarian Melee** (Melee) · `91.4` puan · `
 - **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
 - **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.3` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
 - Ranged (`89.7` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
-- Karma (`89.5` · kolaylık `4.5`): `Meowmere` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`88.6` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Summoner (`88.0` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`91.1` · `Lucky/Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Earth`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`89.6` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Solar Enchantment`, `Force of Will` · binek `Witch's Broom`
+- Karma (`87.6` · kolaylık `4.5`): `Meowmere` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- **Masochist #1:** Terrarian Melee (`89.4` · `Lucky/Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
+- **Expert #1:** Last Prism Mage (`88.1` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Shinobi Infiltrator's Helmet` + `Gaia Plate` + `Stardust Leggings`** · `Force of Life`, `Solar Enchantment`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Star Veil` · binek `Witch's Broom`
 - **Classic #1:** Last Prism Mage (`86.3` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Dark Artist's Hat` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Spirit`, `Star Veil`, `Conjurist's Soul` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
@@ -65,22 +65,22 @@ Champion of Timber: **Eternity #1: Terrarian Melee** (Melee) · `91.4` puan · `
 - **Yap:** eksik kalan varsa tekrar kes, sonra `Force of Timber`.
 - **Sıradaki:** `Sigil of Champions`'ı başka bir biyomda kullan. Önce `Force of Life`, `Force of Nature` ve `Force of Spirit`'i hedefle, motorun en çok seçtikleri bunlar.
 
-Champion of Terra: **Eternity #1: Terrarian Melee** (Melee) · `93.0` puan · `Lucky/Menacing` · ~16184 DPS · ~14 sn
+Champion of Terra: **Eternity #1: Terrarian Melee** (Melee) · `91.6` puan · `Menacing` · ~12558 DPS · ~18 sn
 
-≈ **Yakın seçenekler:** Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Ranged, Karma, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `5.0/5` · uzaktan vurur
 - **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
 - **Zırh:** `Solar Flare Armor`
 - **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`
 - **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Karma (`91.7` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Ranged (`90.9` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- Karma (`90.2` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`89.8` · kolaylık `4.5`): `Last Prism` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Summoner (`88.9` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`92.4` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Earth`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`91.6` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
-- **Classic #1:** Terrarian Melee (`87.1` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Berserker's Soul`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Will` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`91.1` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
+- **Expert #1:** Terrarian Melee (`90.4` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
+- **Classic #1:** Terrarian Melee (`85.5` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Berserker's Soul`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Will` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -93,20 +93,22 @@ Champion of Terra: **Eternity #1: Terrarian Melee** (Melee) · `93.0` puan · `L
 - **Yap:** `Force of Terra`.
 - **Sıradaki:** yer altından inmişken Underworld'de Champion of Earth'ü çağır.
 
-Champion of Earth: **Eternity #1: Terrarian Melee** (Melee) · `86.9` puan · `Lucky/Menacing` · ~17368 DPS · ~37 sn
+Champion of Earth: **Eternity #1: Terrarian Melee** (Melee) · `85.1` puan · `Lucky/Menacing` · ~14212 DPS · ~45 sn
+
+≈ **Yakın seçenekler:** Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `5.0/5` · uzaktan vurur
 - **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
 - **Zırh:** `Solar Flare Armor`
 - **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Karma (`84.4` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Ranged (`84.1` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Magic (`82.2` · kolaylık `4.5`): `Last Prism` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- Karma (`82.1` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Summoner (`80.7` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`86.1` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`84.8` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Solar Enchantment`, `Force of Will` · binek `Witch's Broom`
-- **Classic #1:** Terrarian Melee (`79.4` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Will`, `Ankh Shield`, `Berserker's Soul`, `Star Veil`, `Force of Earth` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`83.9` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Solar Enchantment`, `Force of Life`
+- **Expert #1:** Terrarian Melee (`82.9` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Solar Enchantment`, `Force of Will` · binek `Witch's Broom`
+- **Classic #1:** Last Prism Mage (`77.8` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -119,7 +121,9 @@ Champion of Earth: **Eternity #1: Terrarian Melee** (Melee) · `86.9` puan · `L
 - **Yap:** `Force of Earth`.
 - **Sıradaki:** yer altı kar biyomunda Champion of Nature.
 
-Champion of Nature: **Eternity #1: Terrarian Melee** (Melee) · `86.9` puan · `Lucky/Menacing` · ~16919 DPS · ~47 sn
+Champion of Nature: **Eternity #1: Terrarian Melee** (Melee) · `85.1` puan · `Lucky/Menacing` · ~13839 DPS · ~58 sn
+
+≈ **Yakın seçenekler:** Ranged, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · bu boss uzakta duranı zorlar
 - **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
@@ -127,12 +131,12 @@ Champion of Nature: **Eternity #1: Terrarian Melee** (Melee) · `86.9` puan · `
 - **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
 - **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.2` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
 - Ranged (`84.2` · kolaylık `4.0`): `Celebration Mk2` (`Rocket III`) + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
-- Karma (`84.2` · kolaylık `4.0`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`82.7` · kolaylık `4.5`): `Twilight Compendium` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Dark Artist's Hat` + `Gaia Plate` + `Dark Artist's Leggings`
+- Karma (`81.8` · kolaylık `4.0`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Summoner (`80.3` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`86.9` · `Lucky/Menacing`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`84.4` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Solar Enchantment`, `Force of Earth`, `Force of Will` · binek `Witch's Broom`
-- **Classic #1:** Terrarian Melee (`79.8` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Will`, `Ankh Shield`, `Berserker's Soul`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`84.7` · `Lucky/Menacing`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Solar Enchantment`, `Force of Life`
+- **Expert #1:** Last Prism Mage (`82.4` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Dark Artist's Hat` + `Gaia Plate` + `Dark Artist's Leggings`** · `Force of Life`, `Solar Enchantment`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Star Veil` · binek `Witch's Broom`
+- **Classic #1:** Last Prism Mage (`78.4` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Nature`, `Star Veil`, `Conjurist's Soul` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -145,22 +149,22 @@ Champion of Nature: **Eternity #1: Terrarian Melee** (Melee) · `86.9` puan · `
 - **Yap:** `Force of Nature`. Motorun en çok seçtiği üç Force'tan biri, hemen tak.
 - **Sıradaki:** gündüz Hallow yüzeyinde Champion of Life.
 
-Champion of Life: **Eternity #1: Terrarian Melee** (Melee) · `90.5` puan · `Lucky/Menacing` · ~17716 DPS · ~24 sn
+Champion of Life: **Eternity #1: Celebration Mk2 Ranger** (Ranged) · `88.9` puan · `Armored` · ~14766 DPS · ~28 sn
 
-≈ **Yakın seçenekler:** Ranged, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Magic, Summoner, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `5.0/5` · uzaktan vurur
-- **Silah:** `Terrarian` · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
-- **Zırh:** `Solar Flare Armor`
-- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.5` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`88.9` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`
-- Karma (`88.9` · kolaylık `4.5`): `Meowmere` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
+- **Silah:** `Celebration Mk2` (`Rocket III`) · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Zırh:** `Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`
+- **Aksesuarlar (7):** `Colossus Soul`, `Force of Life`, `Mark of the Master`, `Force of Earth`, `Supersonic Soul`, `Sparkling Adoration`, `Force of Nature`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.7` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`88.8` · kolaylık `5.0`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`88.3` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Dark Artist's Hat` + `Valhalla Knight's Breastplate` + `Stardust Leggings`
 - Summoner (`87.1` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`89.9` · `Armored`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Earth`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`88.9` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
-- **Classic #1:** Terrarian Melee (`83.8` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Berserker's Soul`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Will` · binek `Cosmic Car Key`
+- Karma (`87.1` · kolaylık `4.5`): `Meowmere` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- **Masochist #1:** Terrarian Melee (`88.3` · `Armored`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
+- **Expert #1:** Terrarian Melee (`87.5` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
+- **Classic #1:** Last Prism Mage (`82.2` · `Warding`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -173,20 +177,22 @@ Champion of Life: **Eternity #1: Terrarian Melee** (Melee) · `90.5` puan · `Lu
 - **Yap:** `Force of Life`. Kanat yerine geçer; takınca kanat slotunu başka eşyaya ver.
 - **Sıradaki:** gece evil biyomunda Champion of Death.
 
-Champion of Death: **Eternity #1: Terrarian Melee** (Melee) · `90.3` puan · `Lucky` · ~17830 DPS · ~24 sn
+Champion of Death: **Eternity #1: Terrarian Melee** (Melee) · `88.9` puan · `Lucky/Menacing` · ~14585 DPS · ~29 sn
+
+≈ **Yakın seçenekler:** Ranged, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `5.0/5` · uzaktan vurur
 - **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
 - **Zırh:** `Solar Flare Armor`
 - **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Karma (`88.3` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Ranged (`88.2` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Magic (`87.0` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- Karma (`86.4` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Summoner (`85.9` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`89.7` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`88.7` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
-- **Classic #1:** Terrarian Melee (`83.8` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Berserker's Soul`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Will` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`87.9` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
+- **Expert #1:** Terrarian Melee (`87.1` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
+- **Classic #1:** Last Prism Mage (`82.4` · `Warding/Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -199,9 +205,9 @@ Champion of Death: **Eternity #1: Terrarian Melee** (Melee) · `90.3` puan · `L
 - **Yap:** `Force of Death`.
 - **Sıradaki:** yer altı çölünde Champion of Spirit.
 
-Champion of Spirit: **Eternity #1: Terrarian Melee** (Melee) · `88.8` puan · `Lucky/Menacing` · ~18542 DPS · ~32 sn
+Champion of Spirit: **Eternity #1: Terrarian Melee** (Melee) · `87.2` puan · `Lucky/Menacing` · ~15234 DPS · ~39 sn
 
-≈ **Yakın seçenekler:** Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Ranged, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `5.0/5` · uzaktan vurur
 - **Silah:** `Terrarian` · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
@@ -209,12 +215,12 @@ Champion of Spirit: **Eternity #1: Terrarian Melee** (Melee) · `88.8` puan · `
 - **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.5` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
 - Ranged (`86.7` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
-- Karma (`86.4` · kolaylık `4.5`): `Meowmere` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`85.4` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Summoner (`84.7` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`88.1` · `Armored`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`86.9` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
-- **Classic #1:** Terrarian Melee (`81.8` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Will`, `Ankh Shield`, `Berserker's Soul`, `Star Veil`, `Force of Earth` · binek `Cosmic Car Key`
+- Karma (`84.4` · kolaylık `4.5`): `Meowmere` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- **Masochist #1:** Terrarian Melee (`86.2` · `Lucky/Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
+- **Expert #1:** Terrarian Melee (`85.1` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
+- **Classic #1:** Last Prism Mage (`80.8` · `Warding`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -227,22 +233,22 @@ Champion of Spirit: **Eternity #1: Terrarian Melee** (Melee) · `88.8` puan · `
 - **Yap:** `Force of Spirit`. Ölünce 200 canla diriltir; zor bosslarda çıkarma.
 - **Sıradaki:** okyanusta Champion of Will, sekizin en zoru.
 
-Champion of Will: **Eternity #1: Terrarian Melee** (Melee) · `90.7` puan · `Lucky/Menacing` · ~17190 DPS · ~24 sn
+Champion of Will: **Eternity #1: Terrarian Melee** (Melee) · `89.3` puan · `Lucky/Menacing` · ~14072 DPS · ~30 sn
 
-≈ **Yakın seçenekler:** Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `5.0/5` · uzaktan vurur
 - **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
 - **Zırh:** `Solar Flare Armor`
 - **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.5` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Karma (`88.8` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Ranged (`88.4` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Magic (`86.9` · kolaylık `4.5`): `Last Prism` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- Karma (`86.8` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Summoner (`85.7` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`90.1` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`88.9` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Solar Enchantment`, `Force of Will` · binek `Witch's Broom`
-- **Classic #1:** Terrarian Melee (`84.1` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Will`, `Ankh Shield`, `Berserker's Soul`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`88.4` · `Lucky/Menacing`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
+- **Expert #1:** Terrarian Melee (`87.3` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Solar Enchantment`, `Force of Will` · binek `Witch's Broom`
+- **Classic #1:** Last Prism Mage (`82.8` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -264,9 +270,9 @@ Champion of Will: **Eternity #1: Terrarian Melee** (Melee) · `90.7` puan · `Lu
 ### Boss Öncesi En OP Build
 
 <!-- MOTOR:build 33 -->
-**Eternity #1: Terrarian Melee** (Melee) · `83.8` puan · `Lucky/Menacing` · ~15671 DPS · ~64 sn
+**Eternity #1: Terrarian Melee** (Melee) · `81.7` puan · `Lucky/Menacing` · ~12831 DPS · ~78 sn
 
-≈ **Yakın seçenekler:** Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Ranged, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `5.0/5` · uzaktan vurur
 - **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
@@ -274,12 +280,12 @@ Champion of Will: **Eternity #1: Terrarian Melee** (Melee) · `90.7` puan · `Lu
 - **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
 - **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
 - Ranged (`81.1` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
-- Karma (`80.9` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`79.3` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- Karma (`78.3` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Summoner (`78.2` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`83.6` · `Lucky/Menacing`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`82.5` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Solar Enchantment`, `Force of Will` · binek `Witch's Broom`
-- **Classic #1:** Terrarian Melee (`77.5` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Will`, `Ankh Shield`, `Berserker's Soul`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`81.0` · `Lucky/Menacing`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
+- **Expert #1:** Last Prism Mage (`80.5` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Dark Artist's Hat` + `Gaia Plate` + `Dark Artist's Leggings`** · `Force of Life`, `Solar Enchantment`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Star Veil` · binek `Witch's Broom`
+- **Classic #1:** Last Prism Mage (`76.2` · `Warding`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Nature`, `Star Veil`, `Conjurist's Soul` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -311,23 +317,23 @@ Champion of Will: **Eternity #1: Terrarian Melee** (Melee) · `90.7` puan · `Lu
 ### Boss Öncesi En OP Build
 
 <!-- MOTOR:build 34 -->
-**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `77.9` puan · `Armored` · ~21602 DPS · ~102 sn
+**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `75.2` puan · `Armored` · ~16919 DPS · ~130 sn
 
-≈ **Yakın seçenekler:** Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `2.0/5` · orta menzil · biraz yaklaşman gerekir, 4 silah arasında geçiş, zırhın yeteneğini yönetmen gerekir
-- **En rahat:** Terrarian Melee (Melee) · kolaylık `4.0/5` · `75.7` puan
+- **En rahat:** Terrarian Melee (Melee) · kolaylık `4.0/5` · `73.7` puan
 - **Silah:** `Terrarian` + `Celebration Mk2` (`Rocket III`) + `Last Prism` + `Kaleidoscope` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
 - **Zırh:** `Eridanus Armor`
 - **Aksesuarlar (7):** `Force of Will`, `Mark of the Master`, `Star Veil`, `Colossus Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`
 - **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+0.8` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Melee (`75.7` · kolaylık `4.0`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Eridanus Armor`
+- Melee (`73.7` · kolaylık `4.0`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Eridanus Armor`
 - Ranged (`73.5` · kolaylık `3.5`): `Celebration Mk2` (`Rocket III`) + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Eridanus Armor`
 - Magic (`71.9` · kolaylık `3.5`): `Last Prism` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Eridanus Armor`
 - Summoner (`70.1` · kolaylık `3.5`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** 4 Sınıf Rotasyonu (`78.7` · `Armored`): `Terrarian` + `Celebration Mk2` (`Rocket III`) + `Last Prism` + `Kaleidoscope` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Eridanus Armor`** · `Supersonic Soul`, `Colossus Soul`, `Mark of the Master`, `Force of Earth`, `Berserker's Soul`, `Sparkling Adoration`, `Celestial Shell`, `Force of Life` · **En rahat:** Terrarian Melee
-- **Expert #1:** 4 Sınıf Rotasyonu (`76.7` · `Menacing`): `Terrarian` + `Celebration Mk2` (`Rocket III`) + `Last Prism` + `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Eridanus Armor`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Star Veil`, `Solar Enchantment`, `Force of Earth` · binek `Witch's Broom` · **En rahat:** Terrarian Melee
-- **Classic #1:** Terrarian Melee (`62.9` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Will`, `Force of Earth`, `Ankh Shield`, `Solar Enchantment`, `Star Veil` · binek `Cosmic Car Key`
+- **Masochist #1:** 4 Sınıf Rotasyonu (`75.5` · `Armored`): `Terrarian` + `Celebration Mk2` (`Rocket III`) + `Last Prism` + `Kaleidoscope` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Eridanus Armor`** · `Supersonic Soul`, `Colossus Soul`, `Mark of the Master`, `Force of Earth`, `Berserker's Soul`, `Sparkling Adoration`, `Celestial Shell`, `Force of Life` · **En rahat:** Terrarian Melee
+- **Expert #1:** 4 Sınıf Rotasyonu (`76.0` · `Menacing`): `Terrarian` + `Celebration Mk2` (`Rocket III`) + `Last Prism` + `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Eridanus Armor`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Star Veil`, `Solar Enchantment`, `Force of Earth` · binek `Witch's Broom` · **En rahat:** Terrarian Melee
+- **Classic #1:** Terrarian Melee (`61.3` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Will`, `Force of Earth`, `Ankh Shield`, `Solar Enchantment`, `Star Veil` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -362,23 +368,23 @@ Champion of Will: **Eternity #1: Terrarian Melee** (Melee) · `90.7` puan · `Lu
 ### Boss Öncesi Zirve Pre-Mutant OP Build
 
 <!-- MOTOR:build 35 -->
-**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `60.6` puan · `Armored` · ~39723 DPS · ~252 sn
+**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `60.4` puan · `Armored` · ~38908 DPS · ~257 sn
 
-≈ **Yakın seçenekler:** Magic, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `2.5/5` · orta menzil · biraz yaklaşman gerekir, 4 silah arasında geçiş, zırhın yeteneğini yönetmen gerekir
-- **En rahat:** Terrarian Melee (Melee) · kolaylık `4.5/5` · `58.7` puan
+- **En rahat:** Terrarian Melee (Melee) · kolaylık `4.5/5` · `56.0` puan
 - **Silah:** `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` · **destek:** `Omniscience Staff`, `Lunar Portal Staff`
 - **Zırh:** `Eridanus Armor`
 - **Aksesuarlar (7):** `Soul of Dimensions`, `Force of Life`, `Soul of the Master`, `Force of Earth`, `Force of Spirit`, `Celestial Shell`, `Soul of the Universe`
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-5.3` puan). Sütun saldırısı değerse binekten düşersin. `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
 - Magic (`59.5` · kolaylık `4.0`): `The Landslide` + `Omniscience Staff`, `Lunar Portal Staff` · `Eridanus Armor`
-- Melee (`58.7` · kolaylık `4.5`): `Terrarian` + `Omniscience Staff`, `Ballista Staff` · `Solar Flare Armor`
 - Summoner (`56.1` · kolaylık `4.0`): `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · `Styx Crown` + `Valhalla Knight's Breastplate` + `Stardust Leggings`
+- Melee (`56.0` · kolaylık `4.5`): `Terrarian` + `Omniscience Staff`, `Ballista Staff` · `Solar Flare Armor`
 - Ranged (`55.8` · kolaylık `3.5`): `Nuke Fishron` (`Rocket III`) + `Omniscience Staff`, `Lunar Portal Staff` · `Eridanus Armor`
-- **Masochist #1:** 4 Sınıf Rotasyonu (`52.9` · `Armored`): `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Eridanus Armor`** · `Soul of Dimensions`, `Force of Life`, `Soul of the Master`, `Force of Earth`, `Force of Spirit`, `Solar Enchantment`, `Celestial Shell`, `Soul of the Universe` · **En rahat:** Terrarian Melee
-- **Expert #1:** 4 Sınıf Rotasyonu (`58.9` · `Menacing`): `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Beetle Armor`** · `Solar Enchantment`, `Soul of Dimensions`, `Force of Life`, `Force of Earth`, `Force of Will`, `Soul of the Universe` · **En rahat:** Terrarian Melee
-- **Classic #1:** 4 Sınıf Rotasyonu (`30.4` · `Menacing`): `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Eridanus Armor`** · `Ankh Shield`, `Soul of the Universe`, `Force of Will`, `Force of Nature`, `Star Veil` · binek `Cosmic Car Key` · **En rahat:** The Landslide Mage
+- **Masochist #1:** 4 Sınıf Rotasyonu (`52.7` · `Armored`): `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Eridanus Armor`** · `Soul of Dimensions`, `Force of Life`, `Soul of the Master`, `Force of Earth`, `Force of Spirit`, `Solar Enchantment`, `Celestial Shell`, `Soul of the Universe` · **En rahat:** The Landslide Mage
+- **Expert #1:** 4 Sınıf Rotasyonu (`58.8` · `Menacing`): `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Beetle Armor`** · `Solar Enchantment`, `Soul of Dimensions`, `Force of Life`, `Force of Earth`, `Force of Will`, `Soul of the Universe` · **En rahat:** Terrarian Melee
+- **Classic #1:** 4 Sınıf Rotasyonu (`30.2` · `Menacing`): `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Eridanus Armor`** · `Ankh Shield`, `Soul of the Universe`, `Force of Will`, `Force of Nature`, `Star Veil` · binek `Cosmic Car Key` · **En rahat:** The Landslide Mage
 
 **Taktik (Eternity):**
 

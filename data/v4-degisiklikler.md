@@ -197,7 +197,7 @@ Kaynak: kurulu Souls 2.0.0.8 DLL'i ve `2.0` dalı.
 ## 11. v4.5: binekler
 
 - 15 binek eklendi (`MOUNT_DB`). Hız, hitbox ve düşme oranı yerel `tModLoader.dll`'den okundu (`Mount.Initialize`, `Mount.RunSpeed`, `ItemDropDatabase`).
-- Binekteyken oyun kanadı ve roket botu kapatır, koşu hızını bineğinkiyle değiştirir, dash'i engeller (`Player.Update`, `Player.DashMovement`, Fargo `DashManager.cs`). Motor bu yüzden ekipman mobilitesini saymaz, bot ve dash slotlarını başka eşyaya açar. Kanat yedek olarak kalır.
+- Binekteyken oyun kanadı ve roket botu kapatır, koşu hızını bineğinkiyle değiştirir, normal dash'i engeller (`Player.Update`, `Player.DashMovement`, Fargo `DashManager.cs`; yetenek tuşuyla yapılan dash için bölüm 27). Motor bu yüzden ekipman mobilitesini saymaz, bot ve dash slotlarını başka eşyaya açar. Kanat yedek olarak kalır.
 - `Valhalla Knight Enchantment` ve `Force of Will` bineğin `dashSpeed` değerini 1.5 katına çıkarır ve binekte dash verir. `Mutant Antibodies`, `Mark of the Master` ve `Soul of the Master` `Shrimpy Truffle`'ı hep tam hızda tutar (+%15 hasar).
 - Eternity/Masochist'te Deerclops ve Golem yakınında uçan binek kullanılamaz. Lunatic Cultist ve Mutant'ın sütunları binekten düşürür (puana etkisi yok, not olarak yazılır).
 - Binek ancak yayadan en az 0.5 puan iyiyse önerilir. Daha küçük fark "hata payı içinde" diye yazılır.
@@ -420,6 +420,7 @@ Değişti ama motor değerini etkilemedi:
 
 - Panelde zırh Başlık / Gövde / Bacak diye ayrı seçilir (`ARMOR_PIECES`, `ARMOR_SETS`). Üç parça bir seti tamamlarsa setin kendi satırı, tamamlamazsa parçaların toplamı kullanılır. Vanilla parçalar OYUN, Fargo parçaları KOD (`Content/Items/Armor/**`).
 - Panelde her aksesuarın reforge'u ayrı seçilir (`Warding`, `Armored`, `Menacing`, `Lucky`, `Violent`). "Otomatik" kalan slotlara motor en iyisini koyar.
+- Panelde bir şey değiştirince motor sıradaki en iyi 4 değişikliği önerir (`swap_advice`): silah, destek, zırh, aksesuar, binek ve reforge. Kilitli (🔒) slotlara dokunmaz, 0.2 puandan küçük kazancı göstermez. Yasaklanan (🚫) eşyayı önermez; takılıysa puan düşse de önce onu değiştirir. Çok nadir düşen silahları önermez.
 - Önerilen build araması karışık zırhı da dener (`armor_mixes`, `MIX_MARGIN` 0.5) ve bütün bosslarda bu yöntem kullanılır.
 
 **Kalanlar:** Karışık zırhta yürüme hızı sayılmaz; `Spectre Hood` ve motorda olmayan setlerin parçaları listede yok. `Lightning Aura` ekransız ölçümde vurmuyor, eklenmedi (**DOĞRULANMADI**). Old One's Army zırhlarının nöbetçilere verdiği özel güçler (örneğin Squire ile Ballista) hesaba katılmaz.
@@ -432,3 +433,45 @@ Kapsam: boss 19-35, yalnız Masochist (`counts_flight`). Diğer build'ler eski h
 - Roketli botlar tek başına 70 kare iter; kanatla birlikte kanat süresine 42 kare ekler (OYUN `Player.Update`). `Flight Mastery Soul` ve `Soaring Insignia` uçuşu sınırsız yaptığı için süre bonusları onlarla sayılmaz.
 - Önerilen build araması kanat ve tek dash dışındaki her slota bot koymayı da dener. Kanat slotunda kanat kalır.
 - Sürenin hareket puanına oranı **TAHMİN**: kanadın kendi puanı süresiyle orantılı büyür. Hareket 10'da kesilir ve geç build'lerin çoğu bu sınıra dayanır.
+
+## 26. `Shrimpy Truffle` + `Mutant Antibodies` ikilisi
+
+- `Mutant Antibodies` binekteyken "ıslak" sayar, böylece `Shrimpy Truffle` hep tam hızda uçar ve +%15 hasar verir (KOD [MutantAntibodies.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Eternity/MutantAntibodies.cs)). İkisi ancak birlikte kazandığı için tek tek deneyen arama bunu kaçırıyordu; `_with_mount` artık kanat yerine bu ikiliyle de başlar.
+- Yeniden hesaplanan: Empress of Light, Lunatic Cultist ve Moon Lord (Eternity, Masochist). Sonraki bosslarda build'ler `Mark of the Master` veya `Soul of the Master` taşıdığı için sonuç değişmez.
+- Kazanan yerler: Empress Eternity (bütün sınıflar, +1.1 ile +2.6), Empress Masochist (Summoner dışında, +0.6 ile +1.9), Cultist Eternity (bütün sınıflar, +1.7 ile +3.2), Cultist Masochist (yalnız Karma, +0.6). Moon Lord için bölüm 27'ye bak.
+- Bineğin hareket puanı **TAHMİN**; Cultist'in sütun saldırısının binekten düşürmesi puana girmez, uyarı olarak yazılır.
+
+## 27. Yetenek tuşuyla yapılan dash binekte de çalışır
+
+- `The Queen's Stinger`, `Supreme Deathbringer Fairy`, `Betsy's Heart`, `Mark of the Master` ve `Soul of the Master`'ın dash'i yetenek tuşuyla yapılır ve kodda binek kontrolü yoktur (KOD [AccessoryEffectsPlayer.cs#L120](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Core/ModPlayers/AccessoryEffectsPlayer.cs#L120)). Motor binekteyken bunu sıfırlıyordu; artık yayadaki gibi sayar (`ABILITY_DASHES`).
+- Moon Lord Eternity ve Masochist yeniden hesaplandı. `Shrimpy Truffle`: Melee (iki zorluk) ve Karma (Eternity) öne geçti, Summoner'da kanat önde, kalanlarda fark 0.5'ten küçük.
+
+**Yapılacaklar:** Diğer bossların Eternity ve Masochist eşya araması bu düzeltmeyle henüz yeniden çalıştırılmadı. Önerilen eşyaları ve "Binek" satırındaki fark eski hesaptan; yalnız puanları yeni motorla yazıldı. `test_score_builds.py` eşyaları kendisi hesapladığı için bundan etkilenmez.
+
+- [ ] Boss 22-23: Empress of Light, Lunatic Cultist
+- [ ] Boss 25-35: Champion'lar, Eridanus, Abominationn, Mutant (binek puanı en çok burada değişebilir)
+- [ ] Boss 8-21: binek genelde çok geride, değişme olasılığı düşük
+- [ ] Hepsi bitince siteyi ve rehberleri yeniden üret, 36 testi ve site testini çalıştır
+
+## 28. Melee saldırı hızı ve yoyolar
+
+Motor saldırı hızı bonusunu bütün melee silahlara tam uyguluyordu. Vanilla silahlar oyun kodu çalıştırılarak 1x ve 1.5x hızda ölçüldü (**ÖLÇÜM**), üç grup çıktı:
+
+- `NO_SPEED`: yoyolar, zincirli toplar, `Flairon`, `Solar Eruption`, `Golem Fist`, `Terragrim`, `Starlight`, `Sky Dragon's Fury`. Silah dışarıda kalır ve kendi aralığıyla vurur; hiçbir hız bonusu işlemez.
+- `NO_MELEE_SPEED`: fırlatılanlar ve mermi atan kılıçlar (`Zenith`, `Meowmere`, `Star Wrath`, `Influx Waver`, `Daybreak`…). Melee hızı yalnız savuruşu hızlandırır, mermiyi hızlandırmaz. Modun kendi hızı (`AttackSpeed`, Eternity'de `Violent` dahil) kullanım süresini kısalttığı için işler (KOD [FargoSoulsPlayer.cs `UseSpeedMultiplier`](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Core/ModPlayers/FargoSoulsPlayer.cs)).
+- Kalanlar iki hızdan da yararlanır.
+
+Yoyolar:
+
+- `Yoyo Glove` ve `Yoyo Bag` eklendi (OYUN: Skeleton Merchant, Hardmode). `Berserker's Soul` ve `Soul of the Universe` de ikinci yoyoyu verir (KOD [BerserkerSoul.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Souls/BerserkerSoul.cs)). Kazanç `YOYO_GAIN`'de (**ÖLÇÜM**, beş durumun ortalaması): `Terrarian` 1.10, `Kraken` 1.10, `Amarok` 1.76. İki yoyo aynı vuruş bekleme süresini paylaştığı için yakında kazanç çok azdır.
+- `The Blender` artık uzak menzilli sayılır: ipi 750 piksel (KOD `BlenderYoyoProj.cs`).
+- `The Dicer` ve `The Blender`'ın hız ve ikinci yoyo değerleri **TAHMİN**: `Terrarian` ile aynı sayıldı.
+
+Boss 25-29 Masochist Melee yeniden arandı: silah değişmedi (`Terrarian`), puanlar 1.3-2.2 düştü.
+
+**Yapılacaklar:** Diğer build'lerin yalnız puanı yeni motorla yazıldı; silah ve ekipmanları eski aramadan.
+
+- [ ] Boss 30-35 Masochist Melee. Mutant'ta `Gemini Glaives` veya `The Blender` öne geçebilir
+- [ ] Boss 1-24 Masochist Melee. Queen Slime, The Destroyer ve Lunatic Cultist'te ana silah değişebilir
+- [ ] Bütün bossların Karma build'i ile Melee'nin Classic, Expert ve Eternity build'leri
+- [ ] Fargo melee silahları ile Ranged, Magic ve Summoner silahlarının saldırı hızına tepkisi ölçülmedi

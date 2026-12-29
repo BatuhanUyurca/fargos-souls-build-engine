@@ -455,19 +455,19 @@
 
 | Eşya | İlk kullanılabildiği boss | Motorun kullandığı değer |
 | :--- | :--- | :--- |
-| `Berserker's Soul` | #25 Champion of Timber | +%22 hasar, +%10 kritik, +%20 saldırı hızı, hasar/kritik/hız yalnız Melee |
+| `Berserker's Soul` | #25 Champion of Timber | +%22 hasar, +%10 kritik, +%20 saldırı hızı, ikinci yoyo (yalnız yoyo silahlarında), hasar/kritik/hız yalnız Melee |
 | `Sniper's Soul` | #25 Champion of Timber | +%22 hasar, +%10 kritik, +5 zırh delme, hasar/kritik/hız yalnız Ranged |
 | `Arch Wizard's Soul` | #25 Champion of Timber | +%22 hasar, +%10 kritik, hasar/kritik/hız yalnız Magic |
 | `Conjurist's Soul` | #25 Champion of Timber | +%22 hasar, +3 minyon slotu, hasar/kritik/hız yalnız Summon |
 | `Colossus Soul` | #25 Champion of Timber | +10 Defense, +50 maks. can, +%20 DR, +2 can/sn, +%33 iksir iyileştirmesi, debuff bağışıklığı |
 | `Supersonic Soul` | #25 Champion of Timber | ~%16.7 dodge, uzun i-frame, dash, hareket +4.5, debuff bağışıklığı |
 | `Flight Mastery Soul` | #25 Champion of Timber | hareket +5.2 |
-| `Soul of the Universe` | #35 Mutant | +%50 hasar, +%25 kritik, +%25 saldırı hızı, +3 minyon slotu |
+| `Soul of the Universe` | #35 Mutant | +%50 hasar, +%25 kritik, +%25 saldırı hızı, +3 minyon slotu, ikinci yoyo (yalnız yoyo silahlarında) |
 | `Soul of Dimensions` | #35 Mutant | +12 Defense, +100 maks. can, +%20 DR, +2 can/sn, +%33 iksir iyileştirmesi, ~%16.7 dodge, uzun i-frame, dash, hareket +5.8, debuff bağışıklığı, ~20 ek DPS (tahmin) |
 | `Soul of Terraria` | #35 Mutant | +%18 DR, +%20 hasar, +%3 kritik, +%8 saldırı hızı, +%15 atış hızı (güdümlüde yarısı), +2 can/sn, +%15 iksir iyileştirmesi, 150 fazla can, ölümden döndürür (300 can), ~2000 ek DPS (tahmin) |
 | `Soul of the Master` | #35 Mutant | +50 maks. can, +%7 DR, +%12 hasar, +%24 kritik, +%20 saldırı hızı, +2.5 can/sn, Precision Mode, dash, hareket +3, debuff bağışıklığı, ~1500 ek DPS (tahmin) |
 
-## Diğer aksesuarlar (129)
+## Diğer aksesuarlar (131)
 
 | Eşya | İlk kullanılabildiği boss | Motorun kullandığı değer |
 | :--- | :--- | :--- |
@@ -563,6 +563,8 @@
 | `Destroyer Emblem` | #20 Betsy | +%10 hasar, +%8 kritik |
 | `Fire Gauntlet` | #17 Lifelight | +%12 hasar, +%12 saldırı hızı, hasar/kritik/hız yalnız Melee |
 | `Feral Claws` | #1 Trojan Squirrel | Melee: +%12 saldırı hızı (hız kırbaçta da) |
+| `Yoyo Glove` | #12 Queen Slime | ikinci yoyo (yalnız yoyo silahlarında) |
+| `Yoyo Bag` | #12 Queen Slime | ikinci yoyo (yalnız yoyo silahlarında) |
 | `Berserker's Glove` | #12 Queen Slime | +8 Defense, Melee: +%12 saldırı hızı (hız kırbaçta da) |
 | `Flesh Knuckles` | #12 Queen Slime | +8 Defense |
 | `Putrid Scent` | #12 Queen Slime | +%5 hasar, +%5 kritik |

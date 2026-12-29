@@ -32,7 +32,7 @@ Site `file://` ile açılır. Veri `fetch()`/XHR ile değil, `<script src>` üze
 python data/score_builds.py             # özet tablo; ham çıktı için --json
 python data/export_site_data.py         # site verisi; yalnız eşya değiştirme panelinin motoru: --engine-only (saniyeler)
 python data/export_docs.py              # rehber blokları ve item-catalog.md
-python data/test_score_builds.py        # 35 test; yalnız bazıları: ... 3 14
+python data/test_score_builds.py        # 36 test; yalnız bazıları: ... 3 14
 python data/test_site.py                # Playwright ile site testi
 ```
 
@@ -47,7 +47,7 @@ python data/test_site.py                # Playwright ile site testi
 ### 4.2. Motor
 - DPS ve EHP, kuşanılan eşyaların gerçek statlarından hesaplanır; sabit puan yazılmaz. Slot boşalınca veya eşya değişince DPS, EHP ve puan buna göre değişir.
 - Puan = öldürme hızı (45) + dayanma olasılığı (45) + debuff bağışıklığı (10). Aynı formül `site/app.js` `computeCustomBuildScore` içinde de vardır, ikisini birlikte değiştir. Arama yuvarlanmamış `raw_score` ile yapılır.
-- Ana silahı, minyonu ve nöbetçiyi her zorluk için ayrı ayrı `_pick_weapons` seçer. Bir silahı öne çıkarmak için elle atama yapma, `WEAPON_DB` satırını kaynağıyla düzelt. Yeni silahın menzilini `WEAPON_REACH`'e ekle.
+- Ana silahı, minyonu ve nöbetçiyi her zorluk için ayrı ayrı `_pick_weapons` seçer. Bir silahı öne çıkarmak için elle atama yapma, `WEAPON_DB` satırını kaynağıyla düzelt. Yeni silahın menzilini `WEAPON_REACH`'e ekle; melee silah saldırı hızından etkilenmiyorsa `NO_SPEED` veya `NO_MELEE_SPEED`'e de yaz.
 - Yeni eşyanın `ITEM_MIN_BOSS` değerini tarifine veya düşüşüne göre gir.
 - Arama karışık zırhı da dener: `armor_mixes` başka bir karışımın her değerde geçtiği karışımları eler. Karışım tam setten en az `MIX_MARGIN` (0.5) puan iyi değilse tam set önerilir. Yeni set eklerken `ARMOR_SETS` ve `ARMOR_PIECES`'i de doldur.
 - Uçuş süresi (`flight_bonus`) ve her slotta bot araması yalnız Masochist'te Golem ve sonrasında açıktır (`counts_flight`).
@@ -68,4 +68,4 @@ python data/test_site.py                # Playwright ile site testi
 - Masochist'te Masochist AI ve hasarı aktiftir; küresel +%10 düşman DR yoktur.
 
 ### 4.4. Testler
-Motor veya site değişikliği, 35 test ve site testi geçince biter. `test_site.py` şunları denetlemez, site değiştiyse ayrıca bak: `console.error` çıktısı, arama, loadout'ta tek tek eşya değiştirme.
+Motor veya site değişikliği, 36 test ve site testi geçince biter. `test_site.py` şunları denetlemez, site değiştiyse ayrıca bak: `console.error` çıktısı, arama, loadout'ta tek tek eşya değiştirme.

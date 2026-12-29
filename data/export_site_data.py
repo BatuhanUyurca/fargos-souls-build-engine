@@ -721,7 +721,7 @@ STAT_LABELS: Tuple[Tuple[str, str, bool], ...] = (
     ("sentries", "{:+g} nöbetçi slotu", False), ("dmg_arrow", "{:+g}% ok hasarı", True), ("dmg_ammo", "{:+g}% mermi hasarı", True),
     ("lifesteal", "can çalma", False), ("heal_mult", "{:+g}% iksir iyileştirmesi", True), ("overheal", "{:g} fazla can", False),
     ("dodge", "~{:g}% dodge", True), ("graze", "{:g}%'e kadar graze hasarı", True), ("revive", "ölümden döndürür ({:g} can)", False),
-    ("iframe", "uzun i-frame", False), ("precision", "Precision Mode", False), ("active_dash", "dash", False),
+    ("iframe", "uzun i-frame", False), ("yoyo", "ikinci yoyo (yalnız yoyo silahlarında)", False), ("precision", "Precision Mode", False), ("active_dash", "dash", False),
     ("mobility", "hareket {:+g}", False), ("debuff_imm", "debuff bağışıklığı", False), ("effect_dps", "~{:g} ek DPS (tahmin)", False),
 )
 
@@ -2125,7 +2125,7 @@ def build_fishing_guide() -> Dict[str, object]:
                 "where": "UG Glowing Mushroom → Okyanus (1,000+ su)",
                 "when": "Betsy sonrası (Betsy's Heart + Betsy's Wrath ile)",
                 "targets": ["Truffle Worm", "Mutant Antibodies", "Razorblade Typhoon", "Shrimpy Truffle"],
-                "why": "Truffle Worm ile Duke Fishron çağır; +%20 hasarlı Mutant Antibodies, Razorblade Typhoon ve kalıcı güçlendirilmiş Shrimpy Truffle al.",
+                "why": "Truffle Worm ile Duke Fishron çağır; +%25 hasarlı Mutant Antibodies, Razorblade Typhoon ve kalıcı güçlendirilmiş Shrimpy Truffle al.",
             },
             {
                 "arc": "Arc 8–9 (Post-ML → Soul of Eternity)",

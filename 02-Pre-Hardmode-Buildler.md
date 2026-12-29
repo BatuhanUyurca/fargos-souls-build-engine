@@ -71,7 +71,7 @@
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-12.6` puan).
 - Karma (`65.3` · kolaylık `3.5`): `Blood Rain Bow` (`Jester's Arrow`) + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
 - Magic (`63.1` · kolaylık `3.5`): `Diamond Staff` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
-- Melee (`58.7` · kolaylık `3.5`): `Ice Boomerang` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
+- Melee (`58.4` · kolaylık `3.5`): `Ice Boomerang` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
 - Summoner (`57.8` · kolaylık `4.0`): `Snapthorn` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
 - **Masochist #1:** Sandgun Ranger (`57.7` · `Warding`): `Sandgun` (`Sand Blocks`) + `Vampire Frog Staff`, `Death Bloom` · **`Platinum Armor`** · `Dunerider Boots`, `Fledgling Wings`, `Jungle Enchantment`, `Nymph's Perfume`, `Sandstorm in a Bottle`, `Bezoar`
 - **Expert #1:** Sandgun Ranger (`72.9` · `Warding`): `Sandgun` (`Sand Blocks`) + `Vampire Frog Staff`, `Death Bloom` · **`Platinum Armor`** · `Dunerider Boots`, `Fledgling Wings`, `Jungle Enchantment`, `Bezoar`, `Sandstorm in a Bottle`
@@ -121,7 +121,7 @@
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-10.7` puan).
 - Karma (`66.6` · kolaylık `4.5`): `Blood Rain Bow` (`Jester's Arrow`) + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
 - Magic (`64.3` · kolaylık `4.5`): `Diamond Staff` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
-- Melee (`59.7` · kolaylık `4.5`): `Ice Boomerang` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
+- Melee (`59.5` · kolaylık `4.5`): `Ice Boomerang` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
 - Summoner (`58.9` · kolaylık `4.0`): `Snapthorn` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
 - **Masochist #1:** Sandgun Ranger (`57.2` · `Warding`): `Sandgun` (`Sand Blocks`) + `Vampire Frog Staff`, `Death Bloom` · **`Platinum Armor`** · `Dunerider Boots`, `Fledgling Wings`, `Jungle Enchantment`, `Nymph's Perfume`, `Slimy Shield`, `Bezoar`
 - **Expert #1:** Sandgun Ranger (`84.9` · `Warding/Menacing`): `Sandgun` (`Sand Blocks`) + `Vampire Frog Staff`, `Death Bloom` · **`Platinum Armor`** · `Ash Wood Enchantment`, `Fledgling Wings`, `Lead Enchantment`, `Shark Tooth Necklace`, `Bezoar`
@@ -171,7 +171,7 @@
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-15.6` puan).
 - Magic (`58.4` · kolaylık `4.0`): `Gray Zapinator` + `Organ Pile`, `Death Bloom` · `Bramblemage Armor`
 - Karma (`58.3` · kolaylık `4.0`): `Blood Rain Bow` (`Jester's Arrow`) + `Organ Pile`, `Death Bloom` · `Platinum Armor`
-- Melee (`50.0` · kolaylık `4.0`): `Ice Boomerang` + `Organ Pile`, `Death Bloom` · `Platinum Armor`
+- Melee (`49.7` · kolaylık `4.0`): `Ice Boomerang` + `Organ Pile`, `Death Bloom` · `Platinum Armor`
 - Summoner (`49.4` · kolaylık `4.5`): `Snapthorn` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
 - **Masochist #1:** Sandgun Ranger (`48.9` · `Warding`): `Sandgun` (`Sand Blocks`) + `Organ Pile`, `Death Bloom` · **`Platinum Armor`** · `Shield of Cthulhu`, `Amphibian Boots`, `Fledgling Wings`, `Freezing Lungs`, `Bezoar`, `Slimy Shield`
 - **Expert #1:** Sandgun Ranger (`64.4` · `Warding`): `Sandgun` (`Sand Blocks`) + `Vampire Frog Staff`, `Death Bloom` · **`Platinum Armor`** · `Bezoar`, `Amphibian Boots`, `Fledgling Wings`, `Jungle Enchantment`, `Gladiator Enchantment`
@@ -223,7 +223,7 @@ Eater of Worlds: **Eternity #1: Demon Scythe Mage** (Magic) · `53.8` puan · `W
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-15.8` puan).
 - Ranged (`53.6` · kolaylık `4.5`): `Sandgun` (`Sand Blocks`) + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
 - Karma (`53.4` · kolaylık `4.5`): `Ommatophore Staff` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
-- Melee (`46.5` · kolaylık `4.5`): `Starfury` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
+- Melee (`46.3` · kolaylık `4.5`): `Starfury` + `Vampire Frog Staff`, `Death Bloom` · `Platinum Armor`
 - Summoner (`44.8` · kolaylık `4.0`): `Snapthorn` + `Dynamite Squirrel Staff`, `Death Bloom` · `Platinum Armor`
 - **Masochist #1:** Demon Scythe Mage (`43.5` · `Warding`): `Demon Scythe` + `Vampire Frog Staff`, `Death Bloom` · **`Platinum Armor`** · `Shield of Cthulhu`, `Amphibian Boots`, `Fledgling Wings`, `Freezing Lungs`, `Slimy Shield`, `Bezoar`
 - **Expert #1:** Demon Scythe Mage (`72.3` · `Warding`): `Demon Scythe` + `Vampire Frog Staff`, `Death Bloom` · **`Bramblemage Armor`** · `Shield of Cthulhu`, `Amphibian Boots`, `Fledgling Wings`, `Bezoar`, `Tin Enchantment`
@@ -304,7 +304,7 @@ Brain of Cthulhu: **Eternity #1: Demon Scythe Mage** (Magic) · `58.7` puan · `
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-12.2` puan).
 - Karma (`70.0` · kolaylık `4.5`): `Sandgun` (`Sand Blocks`) + `Imp Staff`, `Ballista Rod` · `Crimson Armor`
 - Magic (`67.8` · kolaylık `4.5`): `Gray Zapinator` + `Imp Staff`, `Ballista Rod` · `Crimson Armor`
-- Melee (`66.9` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Ballista Rod` · `Crimson Armor`
+- Melee (`66.6` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Ballista Rod` · `Crimson Armor`
 - Summoner (`61.1` · kolaylık `4.0`): `Snapthorn` + `Vampire Frog Staff`, `Ballista Rod` · `Crimson Armor`
 - **Masochist #1:** Star Cannon Ranger (`66.9` · `Warding`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Ballista Rod` · **`Crimson Armor`** · `Shield of Cthulhu`, `Frostspark Boots`, `Bundle of Horseshoe Balloons`, `Slimy Shield`, `Meteor Enchantment`, `Worm Scarf`
 - **Expert #1:** Star Cannon Ranger (`85.3` · `Warding`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Ballista Rod` · **`Crimson Armor`** · `Bezoar`, `Frostspark Boots`, `Bundle of Horseshoe Balloons`, `Obsidian Enchantment`, `Jungle Enchantment`
@@ -353,7 +353,7 @@ Brain of Cthulhu: **Eternity #1: Demon Scythe Mage** (Magic) · `58.7` puan · `
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-14.2` puan).
 - Karma (`68.6` · kolaylık `4.5`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Magic (`65.1` · kolaylık `4.5`): `Gray Zapinator` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
-- Melee (`64.4` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
+- Melee (`64.0` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Summoner (`57.8` · kolaylık `4.0`): `Snapthorn` + `Dynamite Squirrel Staff`, `Hive Staff` · `Bee Armor`
 - **Masochist #1:** The Bee's Knees Ranger (`63.8` · `Armored`): `The Bee's Knees` (`Wooden Arrows`) + `Imp Staff`, `Hive Staff` · **`Crimson Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Brain of Confusion`, `Worm Scarf`
 - **Expert #1:** Star Cannon Ranger (`78.4` · `Warding`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Hive Staff` · **`Crimson Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bezoar`, `Bee Enchantment`
@@ -402,7 +402,7 @@ Brain of Cthulhu: **Eternity #1: Demon Scythe Mage** (Magic) · `58.7` puan · `
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-17.4` puan). Bu bossa yakınken uçan binekten düşersin, yalnız yürüyen binek işe yarar.
 - Karma (`69.3` · kolaylık `4.5`): `Quad-Barrel Shotgun` (`Meteor Shot`) + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Magic (`68.9` · kolaylık `5.0`): `Book of Skulls` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
-- Melee (`66.2` · kolaylık `3.5`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Molten Armor`
+- Melee (`65.3` · kolaylık `3.5`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Molten Armor`
 - Summoner (`62.0` · kolaylık `3.5`): `Spinal Tap` + `Dynamite Squirrel Staff`, `Hive Staff` · `Bee Armor`
 - **Masochist #1:** The Bee's Knees Ranger (`65.2` · `Warding`): `The Bee's Knees` (`Wooden Arrows`) + `Imp Staff`, `Hive Staff` · **`Crimson Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`, `Worm Scarf`
 - **Expert #1:** Star Cannon Ranger (`82.6` · `Warding`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Hive Staff` · **`Necro Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bezoar`, `Obsidian Shield`
@@ -456,7 +456,7 @@ Brain of Cthulhu: **Eternity #1: Demon Scythe Mage** (Magic) · `58.7` puan · `
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-15.0` puan).
 - Karma (`63.1` · kolaylık `4.5`): `Pew-matic Horn` (`Meteor Shot`) + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
 - Magic (`62.7` · kolaylık `5.0`): `Book of Skulls` + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
-- Melee (`58.6` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
+- Melee (`58.3` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
 - Summoner (`55.3` · kolaylık `4.0`): `Spinal Tap` + `Dynamite Squirrel Staff`, `Houndius Shootius` · `Crimson Armor`
 - **Masochist #1:** The Bee's Knees Ranger (`56.6` · `Armored`): `The Bee's Knees` (`Wooden Arrows`) + `Imp Staff`, `Houndius Shootius` · **`Crimson Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Brain of Confusion`, `Worm Scarf`
 - **Expert #1:** Star Cannon Ranger (`72.7` · `Warding`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Houndius Shootius` · **`Crimson Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`
@@ -507,7 +507,7 @@ Brain of Cthulhu: **Eternity #1: Demon Scythe Mage** (Magic) · `58.7` puan · `
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-9.8` puan).
 - Karma (`56.9` · kolaylık `4.5`): `Quad-Barrel Shotgun` (`Meteor Shot`) + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`
 - Magic (`56.4` · kolaylık `5.0`): `Book of Skulls` + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`
-- Melee (`52.6` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`
+- Melee (`52.4` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`
 - Summoner (`51.2` · kolaylık `4.0`): `Spinal Tap` + `Dynamite Squirrel Staff`, `Houndius Shootius` · `Nekomi Armor`
 - **Masochist #1:** The Bee's Knees Ranger (`52.5` · `Armored`): `The Bee's Knees` (`Wooden Arrows`) + `Imp Staff`, `Houndius Shootius` · **`Crimson Armor`** · `Zephyrus Boots`, `Bee Enchantment`, `Supreme Deathbringer Fairy`, `Jungle Enchantment`, `Biotonic`, `Meteor Enchantment`
 - **Expert #1:** Star Cannon Ranger (`72.8` · `Warding`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Houndius Shootius` · **`Nekomi Armor`** · `Zephyrus Boots`, `Bezoar`, `Jungle Enchantment`, `Bee Enchantment`, `Worm Scarf`

@@ -22,6 +22,7 @@
   const STORAGE_POTIONS = 'fargo2_potions_v1';
   const STORAGE_COMPACT = 'fargo2_compact_mode_v1';
   const STORAGE_ARC_STEPS = 'fargo2_arc_steps_v1';
+  const STORAGE_BANNED = 'fargo2_banned_v1';
   const STORAGE_CLASS = 'fargo2_class_v1';
 
   const CLASS_META = {
@@ -94,12 +95,13 @@
     compactMode: loadBool(STORAGE_COMPACT),
     customScorerOpen: false,
     swapOpen: false,
-    swap: null, // item swap panel: { key, gear, original, base, now, error }, see refreshSwap()
+    swap: null, // item swap panel: { key, gear, locks, original, base, now, advice, error }, see refreshSwap()
     customBuild: null, // filled by copyBuildToCustomScorer() before the first render
     defeated: loadSet(STORAGE_DEFEATED),
     craftedSouls: loadSet(STORAGE_CRAFTED),
     potions: loadSet(STORAGE_POTIONS),
     arcSteps: loadSet(STORAGE_ARC_STEPS),
+    banned: loadSet(STORAGE_BANNED), // items the swap panel never suggests
     fishFilter: { query: '', stage: 'all' },
     calc: {
       rawDamage: 180,
@@ -890,7 +892,7 @@
         .then(() => window.loadPyodide({ indexURL: PYODIDE }))
         .then((py) => {
           py.FS.writeFile('score_builds.py', window.ENGINE_SOURCE);
-          return py.runPython('import score_builds\nscore_builds.swap_panel');
+          return py.runPython('import score_builds\nscore_builds');
         });
       enginePromise.catch(() => { enginePromise = null; }); // so the next click tries again
     }
@@ -908,23 +910,31 @@
     };
   }
 
+  // What the engine's swap_panel and swap_advice read
+  function swapRequest(swap) {
+    const [boss, diff, classKey] = [getBossById(state.selectedBossId), state.difficulty, swap.key.split('|')[2]];
+    const g = swap.gear;
+    return {
+      boss: boss.order, diff, classKey, weapons: g.weapons, support: g.support,
+      armor: g.armor, accessories: g.accessories, reforges: g.reforges, mount: g.mount[0] || null
+    };
+  }
+
   // Score the gear on screen. The first call for a build also stores the untouched result to compare with.
   function refreshSwap() {
     const boss = getBossById(state.selectedBossId);
     const build = boss.builds[state.selectedBuildIdx];
     const diff = state.difficulty;
     const key = [boss.id, diff, build.classKey].join('|');
-    if (!state.swap || state.swap.key !== key) state.swap = { key, gear: gearOf(build), original: null, base: null, now: null, error: '' };
+    if (!state.swap || state.swap.key !== key) state.swap = { key, gear: gearOf(build), locks: new Set(), original: null, base: null, now: null, error: '' };
     const swap = state.swap;
     renderSwapPanel();
     return loadEngine().then(
-      (run) => {
+      (engine) => {
         if (state.swap !== swap) return; // another build was opened meanwhile
         const g = swap.gear;
-        swap.now = JSON.parse(run(JSON.stringify({
-          boss: boss.order, diff, classKey: build.classKey, weapons: g.weapons, support: g.support,
-          armor: g.armor, accessories: g.accessories, reforges: g.reforges, mount: g.mount[0] || null
-        })));
+        swap.now = JSON.parse(engine.swap_panel(JSON.stringify(swapRequest(swap))));
+        swap.advice = null;
         if (!swap.base) {
           swap.base = swap.now;
           g.armor = swap.now.armor;
@@ -932,6 +942,22 @@
         }
         swap.error = '';
         renderSwapPanel();
+        // The advice takes about a second, so the new numbers are painted first
+        const now = swap.now;
+        if (document.getElementById('swap-advice')) setTimeout(() => {
+          if (state.swap !== swap || swap.now !== now || !document.getElementById('swap-advice')) return;
+          try {
+            swap.advice = JSON.parse(engine.swap_advice(JSON.stringify({
+              ...swapRequest(swap),
+              keep: Object.fromEntries(SWAP_SLOTS.map(({ key }) => [key, g[key].map((_, i) => i).filter((i) => swap.locks.has(key + ':' + i))])),
+              banned: [...state.banned]
+            })));
+          } catch (err) {
+            console.error(err);
+            swap.advice = 'error';
+          }
+          document.getElementById('swap-advice').innerHTML = renderSwapAdvice(swap);
+        }, 60);
       }
     ).catch((err) => {
       console.error(err);
@@ -989,9 +1015,12 @@
     return names.length > 1 ? names.map((n) => list.filter((x) => x === n).length + '× ' + n).join(', ') : names[0] || 'Yok';
   }
 
+  // Same three pieces, two modes: the set key switches between them and the engine scores the better one
+  const GAIA_MODES = { 'Gaia Armor': 'Gaia Armor (normal mod)', 'Gaia Offense Armor': 'Gaia Armor (saldırı modu, set tuşuyla açılır)' };
+
   function renderSwapTable(before, after) {
     const [base, now] = [before.result, after.result];
-    const [baseSet, nowSet] = [before, after].map((r) => r.set || 'Yok (karışık)');
+    const [baseSet, nowSet] = [before, after].map((r) => GAIA_MODES[r.set] || r.set || 'Yok (karışık)');
     let html = '<table class="data-table swap-table"><thead><tr><th>Değer</th><th>Önce</th><th>Sonra</th><th>Fark</th></tr></thead><tbody>';
     SWAP_STATS.forEach(([label, get, dec, suffix, higher]) => {
       const a = Number(get(base).toFixed(dec));
@@ -1008,6 +1037,47 @@
     html += '</tbody></table>';
     if (now.hard_fail_reason) html += '<p class="swap-msg neg">⚠️ ' + escHtml(now.hard_fail_reason) + '</p>';
     return html;
+  }
+
+  function renderSwapAdvice(swap) {
+    if (!swap.advice) return '<p class="swap-msg">Öneri hesaplanıyor…</p>';
+    if (swap.advice === 'error') return '<p class="swap-msg neg">Öneri hesaplanamadı.</p>';
+    const reforges = '<strong>' + escHtml(reforgeSummary(swap.advice.reforges)) + '</strong>';
+    if (!swap.advice.steps.length) return '<p class="swap-msg">Kilitli eşyalara dokunmadan puanı artıran bir değişiklik bulunamadı. En iyi reforge: ' + reforges + '.</p>';
+    let before = swap.now.result.raw_score;
+    const item = (name) => '<strong>' + escHtml(name) + '</strong>';
+    const rows = swap.advice.steps.map((s) => {
+      const gain = Math.round((s.score - before) * 10) / 10 || 0; // no "-0.0"
+      before = s.score;
+      const pieces = s.key === 'armor' ? [0, 1, 2].filter((i) => s.old[i] !== s.new[i]) : [];
+      const text = s.key === 'reforges' ? 'Reforge\'ları şöyle yap: ' + reforges
+        : s.key === 'armor' ? 'Zırh: ' + pieces.map((i) => item(s.old[i]) + ' çıkar, ' + item(s.new[i]) + ' giy').join('; ')
+        : s.key === 'mount'
+        ? (s.new ? item(s.new) + ' bineğine bin' : item(s.old) + ' bineğinden in')
+        : s.old ? item(s.old) + ' çıkar' + (s.new ? ', yerine ' + item(s.new) + ' tak' : ', slot boş kalsın') : 'Boş slota ' + item(s.new) + ' tak';
+      const offered = s.slot < 0 && s.key !== 'mount' ? '' : s.new;
+      return '<li>' + text + (s.idle ? ' (kanat, bot ve normal dash binekteyken çalışmaz)' : '') +
+        ' <span class="custom-delta-badge ' + (gain < 0 ? 'neg' : 'pos') + '">' + (gain < 0 ? '' : '+') + gain.toFixed(1) + '</span>' +
+        (offered ? ' <button type="button" class="swap-icon" data-swap-ban="' + escHtml(offered) + '" title="Bende yok, önerme" aria-label="' + escHtml(offered) + ' yasakla">🚫</button>' : '') + '</li>';
+    }).join('');
+    return '<h4>💡 Buna göre sıradaki değişiklikler</h4><ol>' + rows + '</ol>' +
+      '<p class="swap-msg">Hepsiyle puan: ' + swap.now.result.raw_score.toFixed(1) + ' → ' + before.toFixed(1) + '. Reforge: ' + reforges + '. Kilitli (🔒) eşyalara dokunmaz.</p>' +
+      '<button type="button" class="btn" data-swap-apply="1">Önerileri uygula</button>';
+  }
+
+  // Items the advice must avoid: a box to add one, and a chip per item to allow it again
+  function renderBans(names) {
+    return '<div class="swap-bans"><label for="swap-ban">🚫 Yasakla</label>' +
+      '<input class="calc-select" id="swap-ban" list="swap-ban-list" data-swap-ban-input="1" autocomplete="off" spellcheck="false" placeholder="Önerilmesini istemediğin eşya" />' +
+      '<datalist id="swap-ban-list">' + names.filter((n) => !state.banned.has(n)).map((n) => '<option value="' + escHtml(n) + '"></option>').join('') + '</datalist>' +
+      [...state.banned].map((n) => '<button type="button" class="swap-chip" data-swap-unban="' + escHtml(n) + '" aria-label="' + escHtml(n) + ' yasağını kaldır">' + escHtml(n) + ' ✕</button>').join('') + '</div>';
+  }
+
+  function banItem(name) {
+    state.banned.add(name);
+    saveSet(STORAGE_BANNED, state.banned);
+    SWAP_SLOTS.forEach(({ key }) => state.swap.gear[key].forEach((n, i) => { if (n === name) state.swap.locks.delete(key + ':' + i); }));
+    refreshSwap();
   }
 
   function renderSwapPanel() {
@@ -1034,20 +1104,27 @@
         const names = swap.now.options[slot.key][i];
         const id = 'swap-' + slot.key + '-' + i;
         const count = swap.gear[slot.key].length;
+        const locked = swap.locks.has(slot.key + ':' + i);
+        const banned = state.banned.has(name);
         html +=
-          '<div class="swap-row' + (changed ? ' changed' : '') + '">' + renderSprite(name, slot.cat, 28) +
+          '<div class="swap-row' + (changed ? ' changed' : '') + (banned ? ' banned' : '') + '">' + renderSprite(name, slot.cat, 28) +
           '<label for="' + id + '">' + (slot.labels ? slot.labels[i] : slot.label + (count > 1 ? ' ' + (i + 1) : '')) + '</label>' +
           '<div class="swap-pick"><input class="calc-select" id="' + id + '" list="' + id + '-list" data-swap-slot="' + slot.key + '" data-swap-idx="' + i + '" ' +
           'autocomplete="off" spellcheck="false" value="' + escHtml(name || slot.empty) + '" />' +
           '<datalist id="' + id + '-list">' + [...(slot.empty ? [slot.empty] : []), ...names].map((n) => '<option value="' + escHtml(n) + '"></option>').join('') + '</datalist>' +
           (slot.key === 'accessories' && name ? reforgeSelect(i, swap.gear.reforges[i], swap.now.reforges[filled++], swap.now.reforgeOptions) : '') +
-          (changed ? '<span class="swap-old">Önce: ' + escHtml(old || slot.empty) + '</span>' : '') + '</div></div>';
+          (changed ? '<span class="swap-old">Önce: ' + escHtml(old || slot.empty) + '</span>' : '') + '</div>' +
+          '<button type="button" class="swap-icon" data-swap-lock="' + slot.key + ':' + i + '" aria-pressed="' + locked + '" title="' + (locked ? 'Kilitli: öneri buna dokunmaz' : 'Kilitle: öneri buna dokunmasın') + '" aria-label="' + escHtml(name || slot.empty) + ' kilidi">' + (locked ? '🔒' : '🔓') + '</button>' +
+          (name ? '<button type="button" class="swap-icon" data-swap-ban="' + escHtml(name) + '" title="Yasakla: yerine başkasını öner" aria-label="' + escHtml(name) + ' yasakla"' + (banned ? ' disabled' : '') + '>🚫</button>' : '<span></span>') + '</div>';
       });
     });
+    const all = Object.values(swap.now.options).flat(2).concat(...SWAP_SLOTS.map(({ key }) => swap.gear[key].filter(Boolean)));
+    html += renderBans([...new Set(all)].sort());
     html += '</div><div>' + renderSwapTable(swap.base, swap.now);
+    if (changes || swap.locks.size || state.banned.size) html += '<div id="swap-advice" class="swap-advice" role="status">' + renderSwapAdvice(swap) + '</div>';
     html += changes
       ? '<button type="button" class="btn" data-swap-reset="1">↺ Önerilen build\'e dön (' + changes + ' değişiklik)</button>'
-      : '<p class="swap-msg">Soldan bir eşya değiştir, fark burada görünür.</p>';
+      : '<p class="swap-msg">Soldan bir eşya değiştir, kilitle (🔒) veya yasakla (🚫); fark ve öneri burada görünür.</p>';
     html += '</div></div>';
     box.innerHTML = html;
     const again = focused && document.getElementById(focused);
@@ -2827,6 +2904,42 @@
           return;
         }
 
+        if (e.target.closest('[data-swap-apply]')) {
+          state.swap.advice.steps.forEach((s) => {
+            if (s.key === 'mount') state.swap.gear.mount[0] = s.new;
+            else if (s.slot < 0) state.swap.gear[s.key] = s.new; // armor or reforges, the whole list
+            else state.swap.gear[s.key][s.slot] = s.new;
+          });
+          refreshSwap();
+          return;
+        }
+
+        const lock = e.target.closest('[data-swap-lock]');
+        if (lock) {
+          const slot = lock.dataset.swapLock;
+          if (state.swap.locks.delete(slot)) return void refreshSwap();
+          state.swap.locks.add(slot);
+          const [key, i] = slot.split(':');
+          state.banned.delete(state.swap.gear[key][i]); // wanted and banned at once makes no sense
+          saveSet(STORAGE_BANNED, state.banned);
+          refreshSwap();
+          return;
+        }
+
+        const ban = e.target.closest('[data-swap-ban]');
+        if (ban) {
+          banItem(ban.dataset.swapBan);
+          return;
+        }
+
+        const unban = e.target.closest('[data-swap-unban]');
+        if (unban) {
+          state.banned.delete(unban.dataset.swapUnban);
+          saveSet(STORAGE_BANNED, state.banned);
+          refreshSwap();
+          return;
+        }
+
         if (e.target.closest('[data-swap-retry]')) {
           state.swap.error = '';
           refreshSwap();
@@ -2854,7 +2967,7 @@
           refreshSwap();
           return;
         }
-        const pick = e.target.closest('[data-swap-slot]');
+        const pick = e.target.closest('[data-swap-slot], [data-swap-ban-input]');
         const q = pick && pick.value.trim().toLowerCase();
         if (!q) return;
         const names = [...pick.list.options].map((o) => o.value);
@@ -2862,12 +2975,18 @@
         const name = names.find((n) => n.toLowerCase() === q) || (hits.length === 1 && hits[0]);
         if (!name) {
           if (q === pick.defaultValue.toLowerCase()) return;
-          pick.setCustomValidity(hits.length ? hits.length + ' eşya uyuyor, listeden birini seç.' : 'Bu slota uyan böyle bir eşya yok.');
+          pick.setCustomValidity(hits.length ? hits.length + ' eşya uyuyor, listeden birini seç.' : pick.dataset.swapSlot ? 'Bu slota uyan böyle bir eşya yok.' : 'Bu bossta böyle bir eşya yok.');
           pick.reportValidity();
           return;
         }
+        if (!pick.dataset.swapSlot) return banItem(name);
         const empty = SWAP_SLOTS.some((s) => s.empty === name);
         state.swap.gear[pick.dataset.swapSlot][Number(pick.dataset.swapIdx)] = empty ? '' : name;
+        // What the reader picks is locked; an emptied slot waits for advice, but going on foot is a choice
+        const slot = pick.dataset.swapSlot + ':' + pick.dataset.swapIdx;
+        if (empty && pick.dataset.swapSlot !== 'mount') state.swap.locks.delete(slot);
+        else state.swap.locks.add(slot);
+        if (state.banned.delete(name)) saveSet(STORAGE_BANNED, state.banned);
         refreshSwap();
       });
 
@@ -2878,7 +2997,7 @@
         e.target.value = '';
       });
       detail.addEventListener('input', (e) => {
-        if (e.target.matches('[data-swap-slot]')) e.target.setCustomValidity('');
+        if (e.target.matches('[data-swap-slot], [data-swap-ban-input]')) e.target.setCustomValidity('');
       });
       detail.addEventListener('focusout', (e) => {
         if (e.target.matches('[data-swap-slot]')) e.target.value = e.target.defaultValue;

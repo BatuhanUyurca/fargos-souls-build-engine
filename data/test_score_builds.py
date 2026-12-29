@@ -26,6 +26,7 @@ Usage:
 
 from __future__ import annotations
 
+import json
 import os
 import random
 import re
@@ -320,6 +321,16 @@ def test_12_mounts() -> None:
     plain, wet = sb.mount_stats("Shrimpy Truffle", []), sb.mount_stats("Shrimpy Truffle", ["Mutant Antibodies"])
     assert wet[0] > plain[0] and wet[1] == 0.15 and plain[1] == 0.0
     assert sb.mount_stats("Cosmic Car Key", ["Force of Will"])[0] > sb.mount_stats("Cosmic Car Key", [])[0]
+    # A dash on the ability key works on a mount, a normal dash does not
+    rider = next(c for c in sb._seed_candidates(sb.BOSSES[21]) if c.class_key == "melee")
+    ride = lambda dash: sb.evaluate_v3(rider, sb.BOSSES[21], "masochist", "Warding", equipped_accessories=["Mutant Antibodies", dash], mount="Shrimpy Truffle")["raw_score"]
+    saved = sb.ABILITY_DASHES.copy()
+    try:
+        with_dash, tabi = {d: ride(d) for d in ("Supreme Deathbringer Fairy", "Betsy's Heart", "The Queen's Stinger")}, ride("Tabi")
+        sb.ABILITY_DASHES.clear()
+        assert all(ride(d) < score for d, score in with_dash.items()) and ride("Tabi") == tabi
+    finally:
+        sb.ABILITY_DASHES |= saved
     used = 0
     for boss in sb.BOSSES:
         for diff in sb.DIFFICULTY_KEYS:
@@ -341,6 +352,9 @@ def test_12_mounts() -> None:
                                              override_armor=str(res["armor"]), mount=alt)["score"]
                         assert new <= res["score"], (boss.name, diff, c.name, alt)  # type: ignore[operator]
     assert 0 < used < 700
+    # Shrimpy Truffle and Mutant Antibodies only win together; single swaps never find the pair
+    empress = [sb.best_gear(c, 22, "eternity") for c in sb.build_five_class_candidates(sb.BOSSES[21], "eternity")]
+    assert all(mount == "Shrimpy Truffle" and "Mutant Antibodies" in worn for _, worn, mount in empress), empress
     print(f"[PASS] Test 12 — Mounts: chosen on {used}/700 builds, always obtainable and clearly better than on foot")
 
 
@@ -469,6 +483,12 @@ def test_18_melee_speed() -> None:
     dps = lambda weapon, accs: _fight(sb.BOSSES[27], "eternity", accs, f"`{weapon}`")["effective_dps"]
     for weapon, helps in (("Terra Blade", True), ("Kaleidoscope", True), ("Megashark", False), ("Razorblade Typhoon", False)):
         assert (dps(weapon, ["Feral Claws"]) > dps(weapon, [])) == helps, weapon
+    # Yoyos and flails hit on their own timer; thrown and beam weapons only gain from the mod's attack speed
+    for weapon, melee, mod in (("Terrarian", False, False), ("Flairon", False, False), ("Zenith", False, True), ("Meowmere", False, True)):
+        assert (dps(weapon, ["Feral Claws"]) > dps(weapon, [])) == melee and (dps(weapon, ["Mythril Enchantment"]) > dps(weapon, [])) == mod, weapon
+    assert abs(dps("Terrarian", ["Yoyo Bag"]) / dps("Terrarian", []) - 1.10) < 0.01 and dps("Meowmere", ["Yoyo Bag"]) == dps("Meowmere", [])
+    known = {n for n, w in sb.WEAPON_DB.items() if w["cls"] == "Melee"}
+    assert not (sb.NO_SPEED | sb.NO_MELEE_SPEED | set(sb.YOYO_GAIN)) - known and not sb.NO_SPEED & sb.NO_MELEE_SPEED
     print("[PASS] Test 18 — Melee speed: melee weapons and whips only")
 
 
@@ -684,6 +704,55 @@ def test_35_flight_time() -> None:
     # A slot that took boots can go back to a dash, or the search gets stuck on a worse set
     assert "Master Ninja Gear" in sb.swap_options("Aeolus Boots", "accessory", ["Spooky Wings", "Aeolus Boots"], 19, "masochist", wide=True)
     print("[PASS] Test 35 — Flight time joins wings, boots and Pure Heart")
+
+
+def test_36_swap_advice() -> None:
+    """The panel's advice: Mutant Antibodies for the wings leads to its mount, then to dropping the idle dash; the reader's own picks stay."""
+    gear = {"boss": 23, "diff": "masochist", "classKey": "melee", "weapons": ["Influx Waver"], "support": ["Terraprisma"], "armor": "Beetle Armor",
+            "accessories": ["Mutant Antibodies", "Supreme Deathbringer Fairy", "Pure Heart", "Precision Seal", "Biotonic", "Star Veil", "Shinobi Infiltrator Enchantment"],
+            "mount": None, "keep": {"weapons": [], "support": [], "armor": [], "accessories": [0], "mount": []}, "banned": []}
+
+    def advise(**changes: object) -> list:
+        return json.loads(sb.swap_advice(json.dumps({**gear, **changes})))["steps"]
+
+    def apply(steps: list, start: dict) -> dict:
+        out = json.loads(json.dumps(start))
+        for s in steps:
+            if s["slot"] < 0:
+                out[s["key"]] = s["new"] or None
+            else:
+                out[s["key"]][s["slot"]] = s["new"]
+        return out
+
+    steps = advise()
+    assert steps[0]["new"] == "Shrimpy Truffle" and any(s["old"] == "Shinobi Infiltrator Enchantment" and s["idle"] for s in steps), steps
+    assert ("accessories", 0) not in [(s["key"], s["slot"]) for s in steps]
+    got = json.loads(sb.swap_panel(json.dumps(apply(steps, gear))))["result"]["raw_score"]
+    assert abs(got - steps[-1]["score"]) < 1e-9
+    everything = {"weapons": [0], "support": [0], "armor": [0, 1, 2], "accessories": list(range(7)), "mount": [0]}
+    assert all(s["key"] == "reforges" for s in advise(keep=everything))
+    assert all(s["key"] != "mount" for s in advise(keep={**gear["keep"], "mount": [0]}))  # type: ignore[dict-item]
+    # A weak weapon, an empty support slot, a weak armor and a bad reforge each get a better one
+    assert any(s["key"] == "weapons" for s in advise(weapons=["Terra Blade"]))
+    assert any(s["key"] == "support" and s["new"] for s in advise(support=[""]))
+    assert any(s["key"] == "armor" for s in advise(armor="Hallowed Armor"))
+    assert any(s["key"] == "reforges" for s in advise(keep=everything, reforges=["Lucky"] + [""] * 6))
+    # Banned items leave the build and never come back
+    banned = ["Shrimpy Truffle", "Devilshield", "Star Veil", "Influx Waver", "Beetle Shell", "Terraprisma"]
+    steps = advise(banned=banned)
+    end = apply(steps, {**gear, "armor": json.loads(sb.swap_panel(json.dumps(gear)))["armor"]})
+    left = [*end["weapons"], *end["support"], *end["armor"], *end["accessories"], end["mount"]]
+    assert not set(banned) & set(left) and "Mutant Antibodies" in left, left
+    assert advise(mount="Shrimpy Truffle", banned=["Shrimpy Truffle"])[0]["key"] == "mount"
+    # The same three Gaia pieces have two modes, and the panel names the one it scored
+    gaia = {**gear, "boss": 24, "armor": "Gaia Armor"}
+    out = json.loads(sb.swap_panel(json.dumps(gaia)))
+    seed = next(c for c in sb._seed_candidates(sb.BOSSES[23]) if c.class_key == "melee")
+    build = sb.replace(seed, weapons="`Influx Waver`", support_weapons="`Terraprisma`")
+    points = {name: max(float(sb.evaluate_v3(build, sb.BOSSES[23], "masochist", rf, equipped_accessories=gear["accessories"], override_armor=name)["raw_score"])  # type: ignore[arg-type]
+                        for rf in sb._reforge_pool(build, "masochist")) for name in ("Gaia Armor", "Gaia Offense Armor")}
+    assert out["set"] == max(points, key=points.get) and out["result"]["raw_score"] == max(points.values()), (out["set"], points)  # type: ignore[arg-type]
+    print("[PASS] Test 36 — Swap advice follows the reader's change")
 
 
 TESTS = {int(name.split("_")[1]): fn for name, fn in list(globals().items()) if name.startswith("test_")}

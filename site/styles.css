@@ -2033,8 +2033,8 @@ body.compact-mode .boss-layout {
 
 .swap-row {
   display: grid;
-  grid-template-columns: 28px 84px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: 28px 76px minmax(0, 1fr) 28px 28px;
+  gap: 8px;
   align-items: center;
   padding: 6px 8px;
   border-radius: 8px;
@@ -2046,9 +2046,20 @@ body.compact-mode .boss-layout {
 .swap-pick > select { flex: 2 1 130px; width: auto; min-width: 0; }
 .swap-pick > .swap-old { flex-basis: 100%; }
 .swap-row.changed { background: rgba(168, 85, 247, 0.14); }
+.swap-row.banned { background: rgba(244, 63, 94, 0.16); }
+.swap-icon { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; font-size: 15px; cursor: pointer; opacity: 0.55; }
+.swap-icon:hover, .swap-icon:focus-visible, .swap-icon[aria-pressed="true"] { opacity: 1; background: rgba(255, 255, 255, 0.1); }
+.swap-icon:disabled { opacity: 0.2; cursor: default; }
+.swap-bans { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; padding: 8px; font-size: 12px; }
+.swap-bans > input { flex: 1 1 200px; }
+.swap-chip { padding: 5px 9px; border: 1px solid rgba(244, 63, 94, 0.5); border-radius: 999px; background: rgba(244, 63, 94, 0.12); color: inherit; font-size: 12px; cursor: pointer; }
 .swap-old, .swap-msg { color: var(--text-secondary); font-size: 12px; }
 .swap-msg.neg { color: #fda4af; }
 .swap-table { margin-bottom: 12px; }
+.swap-advice { margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(168, 85, 247, 0.14); font-size: 13px; }
+.swap-advice h4 { margin: 0 0 6px; }
+.swap-advice ol { margin: 0 0 6px; padding-left: 20px; }
+.swap-advice li { margin-bottom: 4px; }
 
 @media (max-width: 960px) {
   .custom-scorer-grid, .custom-sliders-grid, .swap-grid {
@@ -3240,4 +3251,10 @@ body[data-difficulty="expert"] {
   .calc-compare-grid-3 {
     grid-template-columns: 1fr;
   }
+}
+
+/* Phones: the item box takes a full line under its label, so names are not cut off */
+@media (max-width: 560px) {
+  .swap-row { grid-template-columns: 28px minmax(0, 1fr) 28px 28px; }
+  .swap-pick { grid-row: 2; grid-column: 1 / -1; }
 }

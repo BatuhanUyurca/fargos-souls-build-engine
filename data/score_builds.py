@@ -132,6 +132,8 @@ MOUNT_DB: Dict[str, Dict[str, object]] = {
 FISHRON_KEEPERS = {"Mutant Antibodies", "Mark of the Master", "Soul of the Master"}
 # KOD ValhallaKnightEnchant.cs / SquireEnchant.cs / WillForce.cs / TerrariaSoul.cs: mount dashSpeed x1.5 and a dash that works while mounted
 MOUNT_BOOSTERS = {"Valhalla Knight Enchantment", "Force of Will", "Soul of Terraria"}
+# KOD AccessoryEffectsPlayer.cs SpecialDashKey: a dash on the ability key; it has no mount check, so it also works while mounted
+ABILITY_DASHES = {"The Queen's Stinger", "Supreme Deathbringer Fairy", "Betsy's Heart", "Mark of the Master", "Soul of the Master"}
 MOUNT_MARGIN = 0.5  # a smaller lead is inside the error of the TAHMİN values, so the build stays on foot
 LOW_GROUND_BOSSES = {9, 19}  # KOD LowGroundBuff.cs: flying mounts are dismissed (Eternity/Masochist)
 
@@ -277,7 +279,8 @@ for _combo, _parts in {
     "Force of Cosmos": ["Solar Enchantment", "Vortex Enchantment", "Nebula Enchantment", "Stardust Enchantment", "Meteor Enchantment", "Wizard Enchantment"],
     "Devilshield": ["Hero Shield", "Frozen Shield", "Paladin's Shield", "Cobalt Shield"],
     "Hallowed Pendant": ["Star Veil", "Cross Necklace"],
-    "Berserker's Soul": ["Fire Gauntlet"],
+    "Berserker's Soul": ["Fire Gauntlet", "Yoyo Bag"],
+    "Yoyo Bag": ["Yoyo Glove"],
     "Sniper's Soul": ["Recon Scope", "Shark Tooth Necklace", "Stinger Necklace"],
     "Arch Wizard's Soul": ["Celestial Emblem"],
     "Conjurist's Soul": ["Papyrus Scarab", "Pygmy Necklace"],
@@ -993,9 +996,19 @@ PIECE_JOIN = " + "  # "Hallowed Mask + Squire's Plating + Squire's Greaves" is a
 # How far away a weapon still works: 0 only next to the boss, 1 middle, 2 far. Vanilla: ÖLÇÜM at 60/200/400 px, Fargo: TAHMİN
 WEAPON_REACH: Dict[str, int] = {w: reach for reach, ws in {
     0: "Obsidian Swordfish|Copper Shortsword|Platinum Broadsword|Volcano|Terragrim|Blood Butcherer|Bee Keeper|Muramasa|Lucy the Axe|Breaker Blade|Fetid Baghnakhs|Sky Dragon's Fury|Splintering Chainsaw|Slime King's Slasher|Mantis Blade|Sisyphean Gauntlet|Jade Dragon|The Baron's Tusk|Slime Slinging Slasher|Blade of Grass|Light's Bane|Enchanted Sword|Ice Blade",
-    1: "Razorleaf Staff|Flower of Fire|Death Sickle|Ghastly Glaive|Chlorophyte Partisan|Seedler|Firecracker|Amazon|Ice Sickle|Mace|Leash of Cthulhu|The Rotted Fork|Sunfury|Night's Edge|Vilethorn|Demon Scythe|Snapthorn|Spinal Tap|Drippler Crippler|True Excalibur|The Dicer|Solar Eruption|Cool Whip|Durendal|Morning Star|Dark Harvest|Kaleidoscope|Zenith|Dragon's Breath|The Blender|Gemini Glaives|Styx Gazer|Eyeleash|Dragon's Demise|Ball O' Hurt|The Meatball|Flamarang|Blue Moon|Cascade|Dao of Pow|Amarok|Hel-Fire|Yelets|Excalibur|Medusa Head|Paladin's Hammer|Flower Pow|The Horseman's Blade|Christmas Tree Sword|Starlight|Magnet Sphere|Leather Whip|Desert Eagle|Nekhakha|Lightning Glaive|Silver Skewer|Vineslinger|Decrepit Airstrike Remote|Destroyer Gun|Voltaic Chain|Tail Whip|The Destroyer Whip|Enchanted Lifeblade|Prisma Regalia|Destruction Cannon|Umbra Regalia|Beenades|Golem Fist",
-    2: "Chain Guillotines|Titanium Repeater|Magic Dagger|Flower of Frost|Tome of Infinite Wisdom|Venom Staff|Nail Gun|Resonance Scepter|Xenopopper|Staff of Earth|Stellar Tune|Crimson Rod|Weather Pain|Celebration|Wasp Gun|Spectre Staff|Rainbow Gun|Terrarian|Flamethrower|Ice Boomerang|Starfury|Platinum/Gold Bow|Demon/Tendon Bow|Boomstick|Minishark|Musket|The Bee's Knees|Molten Fury|Phoenix Blaster|Hellwing Bow|Star Cannon|Diamond Staff|Space Gun|Water Bolt|Shadowflame Knife|Bananarang|True Night's Edge|Terra Blade|Influx Waver|Vampire Knives|Daybreak|Dart Rifle|Dart Rifle/Pistol|Onyx Blaster|Daedalus Stormbow|Megashark|Super Star Shooter|Chlorophyte Shotbow|Snowman Cannon|Chain Gun|Tsunami|Eventide|Vortex Beater|Phantasm|Sky Fracture|Crystal Serpent|Meteor Staff|Refractor Blaster|Razorpine|Blizzard Staff|Laser Machinegun|Razorblade Typhoon|Nebula Blaze|Nebula Arcanum|Star Wrath|S.D.M.G.|Last Prism|Lunar Flare|Twinrangs|The Big Sting|Nuke Fishron|Diffractor Blaster|The Undertaker|Handgun|Quad-Barrel Shotgun|Blowgun|Sandgun|Blood Rain Bow|Pew-matic Horn|Thunder Zapper|Ruby Staff|Emerald Staff|Gray Zapinator|Bee Gun|Magic Missile|Aqua Scepter|Book of Skulls|Flamelash|Sergeant United Shield|Light Discs|Clockwork Assault Rifle|Uzi|Shotgun|Gatligator|Hallowed Repeater|Phantom Phoenix|Laser Rifle|Life Drain|Cursed Flames|Crystal Storm|Frost Staff|Unholy Trident|Rainbow Rod|Magical Harp|The Eye of Cthulhu|Kraken|Scourge of the Corruptor|North Pole|Possessed Hatchet|Flying Dragon|Flairon|Venus Magnum|Tactical Shotgun|Sniper Rifle|Rocket Launcher|Stake Launcher|Candy Corn Rifle|Piranha Gun|Pulse Bow|Stynger|Electrosphere Launcher|Aerial Bane|Nettle Burst|Leaf Blower|Shadowbeam Staff|Inferno Fork|Toxic Flask|Bat Scepter|Heat Ray|Charged Blaster Cannon|Bubble Gun|Nightglow|Meowmere|Celebration Mk2|Acorn Cannon|Boreal Staff|Ommatophore Staff|Gilded Sceptre|Spirit Longbow|The Blastbiter|Bursting Bulb|Rocksong|Rolling Cactus Staff|Mahoguny|The Small Sting|The Bone Zone|Dark Tome|Flesh Hand|Captain's Handcannon|The Pirate Canon|Naval Rustrifle|Rose Tinted Visor|Crystalline Congregation|Lightslinger|The Rockslide|Runeflame Staff|Fish Stick|Hell Zone|Rockeater Launcher|The Regurgitator|Twilight Compendium|The Landslide",
+    1: "Razorleaf Staff|Flower of Fire|Death Sickle|Ghastly Glaive|Chlorophyte Partisan|Seedler|Firecracker|Amazon|Ice Sickle|Mace|Leash of Cthulhu|The Rotted Fork|Sunfury|Night's Edge|Vilethorn|Demon Scythe|Snapthorn|Spinal Tap|Drippler Crippler|True Excalibur|The Dicer|Solar Eruption|Cool Whip|Durendal|Morning Star|Dark Harvest|Kaleidoscope|Zenith|Dragon's Breath|Gemini Glaives|Styx Gazer|Eyeleash|Dragon's Demise|Ball O' Hurt|The Meatball|Flamarang|Blue Moon|Cascade|Dao of Pow|Amarok|Hel-Fire|Yelets|Excalibur|Medusa Head|Paladin's Hammer|Flower Pow|The Horseman's Blade|Christmas Tree Sword|Starlight|Magnet Sphere|Leather Whip|Desert Eagle|Nekhakha|Lightning Glaive|Silver Skewer|Vineslinger|Decrepit Airstrike Remote|Destroyer Gun|Voltaic Chain|Tail Whip|The Destroyer Whip|Enchanted Lifeblade|Prisma Regalia|Destruction Cannon|Umbra Regalia|Beenades|Golem Fist",
+    2: "The Blender|Chain Guillotines|Titanium Repeater|Magic Dagger|Flower of Frost|Tome of Infinite Wisdom|Venom Staff|Nail Gun|Resonance Scepter|Xenopopper|Staff of Earth|Stellar Tune|Crimson Rod|Weather Pain|Celebration|Wasp Gun|Spectre Staff|Rainbow Gun|Terrarian|Flamethrower|Ice Boomerang|Starfury|Platinum/Gold Bow|Demon/Tendon Bow|Boomstick|Minishark|Musket|The Bee's Knees|Molten Fury|Phoenix Blaster|Hellwing Bow|Star Cannon|Diamond Staff|Space Gun|Water Bolt|Shadowflame Knife|Bananarang|True Night's Edge|Terra Blade|Influx Waver|Vampire Knives|Daybreak|Dart Rifle|Dart Rifle/Pistol|Onyx Blaster|Daedalus Stormbow|Megashark|Super Star Shooter|Chlorophyte Shotbow|Snowman Cannon|Chain Gun|Tsunami|Eventide|Vortex Beater|Phantasm|Sky Fracture|Crystal Serpent|Meteor Staff|Refractor Blaster|Razorpine|Blizzard Staff|Laser Machinegun|Razorblade Typhoon|Nebula Blaze|Nebula Arcanum|Star Wrath|S.D.M.G.|Last Prism|Lunar Flare|Twinrangs|The Big Sting|Nuke Fishron|Diffractor Blaster|The Undertaker|Handgun|Quad-Barrel Shotgun|Blowgun|Sandgun|Blood Rain Bow|Pew-matic Horn|Thunder Zapper|Ruby Staff|Emerald Staff|Gray Zapinator|Bee Gun|Magic Missile|Aqua Scepter|Book of Skulls|Flamelash|Sergeant United Shield|Light Discs|Clockwork Assault Rifle|Uzi|Shotgun|Gatligator|Hallowed Repeater|Phantom Phoenix|Laser Rifle|Life Drain|Cursed Flames|Crystal Storm|Frost Staff|Unholy Trident|Rainbow Rod|Magical Harp|The Eye of Cthulhu|Kraken|Scourge of the Corruptor|North Pole|Possessed Hatchet|Flying Dragon|Flairon|Venus Magnum|Tactical Shotgun|Sniper Rifle|Rocket Launcher|Stake Launcher|Candy Corn Rifle|Piranha Gun|Pulse Bow|Stynger|Electrosphere Launcher|Aerial Bane|Nettle Burst|Leaf Blower|Shadowbeam Staff|Inferno Fork|Toxic Flask|Bat Scepter|Heat Ray|Charged Blaster Cannon|Bubble Gun|Nightglow|Meowmere|Celebration Mk2|Acorn Cannon|Boreal Staff|Ommatophore Staff|Gilded Sceptre|Spirit Longbow|The Blastbiter|Bursting Bulb|Rocksong|Rolling Cactus Staff|Mahoguny|The Small Sting|The Bone Zone|Dark Tome|Flesh Hand|Captain's Handcannon|The Pirate Canon|Naval Rustrifle|Rose Tinted Visor|Crystalline Congregation|Lightslinger|The Rockslide|Runeflame Staff|Fish Stick|Hell Zone|Rockeater Launcher|The Regurgitator|Twilight Compendium|The Landslide",
 }.items() for w in ws.split("|")}
+# ÖLÇÜM at 1.5x speed. Vanilla melee speed only speeds up the swing; the mod's own attack speed shortens the use time.
+# NO_SPEED: the weapon stays out and hits on its own timer, so neither helps. Fargo yoyos: TAHMİN, same as vanilla ones
+NO_SPEED = set("Cascade|Amarok|Hel-Fire|Yelets|Kraken|The Eye of Cthulhu|Terrarian|The Dicer|The Blender|Mace|Ball O' Hurt|The Meatball|Blue Moon|Sunfury|Dao of Pow|Flower Pow|Drippler Crippler|Solar Eruption|Flairon|Golem Fist|Terragrim|Starlight|Sky Dragon's Fury".split("|"))
+NO_MELEE_SPEED = set("Chain Guillotines|Death Sickle|Ice Sickle|Seedler|Ice Boomerang|Flamarang|Bananarang|Light Discs|Paladin's Hammer|Possessed Hatchet|Sergeant United Shield|Shadowflame Knife|Vampire Knives|Scourge of the Corruptor|Daybreak|Starfury|Influx Waver|Christmas Tree Sword|Flying Dragon|Star Wrath|Meowmere|Zenith".split("|"))
+# ÖLÇÜM: hits with Yoyo Glove / Yoyo Bag, average of five distances. Two yoyos share one hit cooldown, so the gain is
+# mostly fewer misses and a longer string. Fargo yoyos: TAHMİN, same as Terrarian
+YOYO_GAIN: Dict[str, Tuple[float, float]] = {
+    "Cascade": (1.17, 1.31), "Amarok": (1.24, 1.76), "Hel-Fire": (1.13, 1.54), "Yelets": (1.05, 1.08), "Kraken": (1.06, 1.10),
+    "The Eye of Cthulhu": (1.07, 1.08), "Terrarian": (1.04, 1.10), "The Dicer": (1.04, 1.10), "The Blender": (1.04, 1.10),
+}
 REACH_RISK = (1.25, 1.10, 1.0)  # TAHMİN: the closer you fight, the more often you are hit
 
 
@@ -1127,6 +1140,8 @@ ACCESSORY_DB: Dict[str, Dict[str, object]] = {
     "Destroyer Emblem":          {"dmg": 0.10, "crit": 0.08},
     "Fire Gauntlet": {"dmg": 0.12, "atk_spd": 0.12, "cls": "Melee"},
     "Feral Claws": {"atk_spd_Melee": 0.12},  # OYUN
+    "Yoyo Glove": {"yoyo": 1},  # OYUN; see YOYO_GAIN
+    "Yoyo Bag": {"yoyo": 2},  # OYUN: Yoyo Glove + string + counterweight
     "Berserker's Glove": {"def": 8, "atk_spd_Melee": 0.12},  # OYUN
     "Flesh Knuckles": {"def": 8},  # OYUN
     "Putrid Scent": {"dmg": 0.05, "crit": 0.05},  # OYUN
@@ -1185,14 +1200,14 @@ ACCESSORY_DB: Dict[str, Dict[str, object]] = {
     "Force of Will": {"dr": 0.1, "mobility": 0.3, "effect_dps": 800},  # KOD: Accessories/Forces/WillForce.cs:33-54,; ortalamalar TAHMİN
     "Force of Cosmos": {"mobility": 1.9, "effect_dps": 1500},  # KOD: Accessories/Forces/CosmoForce.cs:78-140; ortalamalar TAHMİN
     # Souls
-    "Berserker's Soul": {"dmg": 0.22, "crit": 0.10, "atk_spd": 0.20, "cls": "Melee"},
+    "Berserker's Soul": {"dmg": 0.22, "crit": 0.10, "atk_spd": 0.20, "cls": "Melee", "yoyo": 2},  # KOD: Accessories/Souls/BerserkerSoul.cs
     "Sniper's Soul": {"dmg": 0.22, "crit": 0.10, "apen": 5, "cls": "Ranged"},
     "Arch Wizard's Soul": {"dmg": 0.22, "crit": 0.10, "cls": "Magic"},
     "Conjurist's Soul": {"dmg": 0.22, "minions": 3, "cls": "Summon"},
     "Colossus Soul": {"def": 10, "hp": 50, "dr": 0.20, "regen": 2.0, "heal_mult": 0.33, "debuff_imm": 0.90},
     "Supersonic Soul": {"mobility": 4.5, "active_dash": 1.2, "dodge": 0.167, "iframe": 1.0, "debuff_imm": 0.15},  # KOD: Accessories/Souls/SupersonicSoul.cs:96-99, same
     "Flight Mastery Soul":       {"mobility": 5.2},
-    "Soul of the Universe": {"dmg": 0.50, "crit": 0.25, "atk_spd": 0.25, "minions": 3},
+    "Soul of the Universe": {"dmg": 0.50, "crit": 0.25, "atk_spd": 0.25, "minions": 3, "yoyo": 2},
     "Soul of Dimensions": {"def": 12, "hp": 100, "dr": 0.2, "regen": 2.0, "heal_mult": 0.33, "mobility": 5.8, "active_dash": 1.5, "dodge": 0.167, "iframe": 1.0, "debuff_imm": 0.9, "effect_dps": 20},  # KOD: Accessories/Souls/DimensionSoul.cs; ortalamalar TAHMİN
     "Soul of Terraria": {"dmg": 0.2, "dr": 0.18, "regen": 2.0, "revive": 300.0, "heal_mult": 0.15, "overheal": 150.0, "atk_spd": 0.08, "adam_spd": 0.15, "crit": 0.03, "effect_dps": 2000},  # KOD: Accessories/Souls/TerrariaSoul.cs; ortalamalar TAHMİN
     "Soul of the Master": {"dmg": 0.12, "crit": 0.24, "dr": 0.07, "hp": 50, "regen": 2.5, "mobility": 3.0, "precision": 1.0, "active_dash": 1.5, "debuff_imm": 0.95, "effect_dps": 1500, "atk_spd": 0.2},  # KOD: Accessories/Souls/MasochistSoul.cs:93-94,; ortalamalar TAHMİN
@@ -1281,7 +1296,7 @@ _GATES: Dict[int, str] = {
         |Mana Cloak|Warrior Emblem|Ranger Emblem|Sorcerer Emblem|Summoner Emblem|Wizard Enchantment|Palladium Enchantment
         |Cobalt Enchantment|Mythril Enchantment|Orichalcum Enchantment|Adamantite Enchantment|Titanium Enchantment
         |Forbidden Enchantment|Spider Armor|Forbidden Armor|Adamantite Armor|Titanium Armor|Cobalt Armor|Palladium Armor|Mythril Armor|Orichalcum Armor|Frost Armor
-        |Chain Guillotines|Obsidian Swordfish|Titanium Repeater|Magic Dagger|Flower of Frost|Firecracker|Magic Quiver|Berserker's Glove|Flesh Knuckles|Putrid Scent
+        |Chain Guillotines|Obsidian Swordfish|Titanium Repeater|Magic Dagger|Flower of Frost|Firecracker|Magic Quiver|Berserker's Glove|Yoyo Glove|Yoyo Bag|Flesh Knuckles|Putrid Scent
         |Shadowflame Knife|Drippler Crippler|Bananarang|Dart Rifle|Dart Rifle/Pistol|Onyx Blaster|Daedalus Stormbow
         |Sky Fracture|Crystal Serpent|Meteor Staff|Cool Whip|Golden Shower|Nimbus Rod|Sanguine Staff""",
     13: "Crystal Assassin Armor|Gelic Wings|Blade Staff",
@@ -1764,9 +1779,9 @@ def swap_options(name: str, slot: str, equipped: Sequence[str], boss_index: int,
     others = [x for x in equipped if x != name]
     spare_dash = "dash" in roles and any(ACCESSORY_DB.get(x, {}).get("active_dash") for x in others)
     if slot == "accessory" and (spare_dash or mount and roles & {"boots", "dash"} or wide and not roles & {"boots", "wings_jump", "dash"}):
-        # Boots and dashes do nothing while mounted, and only one dash works at a time, so their slot may hold anything else.
+        # Boots and normal dashes do nothing while mounted, and only one dash works at a time, so their slot may hold anything else.
         # Wings stay as the backup.
-        roles |= {"sustain", "defense", "force", "soul", "enchantment", "offense_acc"}
+        roles |= {"sustain", "defense", "force", "soul", "enchantment", "offense_acc"} | ({"dash"} if mount else set())  # some dashes work on a mount
     if wide and slot == "accessory" and not mount and counts_flight(boss_index, diff_key) and "wings_jump" not in roles and roles != {"dash"} and not any(x in RUN_BOOTS for x in others):
         roles |= {"boots", "dash", "sustain", "defense", "force", "soul", "enchantment", "offense_acc"}
     has_other_wings = any(x in WINGS_SET for x in others)
@@ -2109,6 +2124,7 @@ def aggregate_equipment_stats(
         "maul_immune": 0.0,
         "effect_dps": 0.0,  # pasif yan etki DPS'i (TAHMİN; aralık orta noktası)
         "rot_dmg": 0.0, "rot_crit": 0.0, "rot_atk_spd": 0.0,
+        "yoyo": 0.0,  # 1 Yoyo Glove, 2 Yoyo Bag
     }
     for cls in WEAPON_CLASSES:
         for k in CLASS_KEYS:
@@ -2168,6 +2184,7 @@ def aggregate_equipment_stats(
                     "iframe", "debuff_imm", "precision", "active_dash", "effect_dps"))
         if "hp" in adata:
             stats["hp_bonus"] += float(adata["hp"])  # type: ignore[arg-type]
+        stats["yoyo"] = max(stats["yoyo"], float(adata.get("yoyo", 0.0)))  # type: ignore[arg-type]
         if "revive" in adata:
             stats["revive"] = max(stats["revive"], float(adata["revive"]))  # type: ignore[arg-type]
         if "tin_cap" in adata:
@@ -2399,6 +2416,13 @@ def calc_weapon_dps(
         # OYUN SummonMeleeSpeedDamageClass: whips inherit all melee attack speed
         atk_spd_mult = 1.0 + eq["atk_spd"] + eq["atk_spd_Melee" if w.get("whip") else f"atk_spd_{w_cls}"] + eq["rot_atk_spd"] * rot + rf_spd + adam_bonus
 
+        if wname in NO_SPEED:
+            atk_spd_mult = 1.0
+        elif wname in NO_MELEE_SPEED:
+            atk_spd_mult = 1.0 + eq["atk_spd"] + eq["rot_atk_spd"] * rot + adam_bonus + (rf["atk_spd"] if rf["melee_only_spd"] == 0.0 else 0.0)
+        if wname in YOYO_GAIN and eq["yoyo"]:
+            proj *= YOYO_GAIN[wname][int(eq["yoyo"]) - 1]
+
         shots_per_sec = (60.0 / max(1.0, use_time)) * atk_spd_mult * et_spd
 
         # Whips and minions cannot crit in vanilla; only a whip's tag crit does (see army_dps)
@@ -2524,7 +2548,7 @@ def evaluate_v3(
     if mount:
         eq["mobility"], mount_dmg, hitbox_mult = mount_stats(mount, acc_list)
         eq["dmg"] += mount_dmg
-        eq["active_dash"] = 1.0 if any(a in MOUNT_BOOSTERS for a in acc_list) else 0.0
+        eq["active_dash"] = 1.0 if any(a in MOUNT_BOOSTERS for a in acc_list) else 0.9 if any(a in ABILITY_DASHES for a in acc_list) else 0.0
     # KOD DeerSinew.cs AddDash: does nothing while mounted or with any other dash. TAHMİN: its 12 px/tick dash is worth 1.0 mobility
     sinew = sinew and not mount and eq["active_dash"] == 0.0
     if sinew:
@@ -2938,6 +2962,12 @@ def _with_mount(build: CandidateBuild, boss: BossProfile, diff_key: str, foot: G
     if not mounts:
         return foot, None
     mounted = _climb(build, boss, diff_key, foot[1], foot[2], mounts[-1], thorough=thorough)
+    worn = list(foot[2])
+    wings = [i for i, a in enumerate(worn) if infer_sub_role(a, "accessory") == "wings_jump"]
+    if "Shrimpy Truffle" in mounts and wings and diff_key in ("eternity", "masochist") and not FISHRON_KEEPERS & set(worn):
+        # Shrimpy Truffle and Mutant Antibodies only win together, so single swaps never find them: start from the pair
+        worn[wings[0]] = "Mutant Antibodies"
+        mounted = max(mounted, _climb(build, boss, diff_key, foot[1], worn, "Shrimpy Truffle", thorough=thorough), key=_gear_value)
     # The mounted set can also be a better set on foot
     return max(foot, _climb(build, boss, diff_key, mounted[1], mounted[2], None, thorough=thorough), key=_gear_value), mounted
 
@@ -3001,6 +3031,14 @@ def score_build(
     return best
 
 
+ADVICE_STEPS, ADVICE_MARGIN = 4, 0.2  # a smaller gain is not worth an item change
+
+
+def _panel_build(q: Dict[str, object]) -> CandidateBuild:
+    seed = next(c for c in _seed_candidates(BOSSES[q["boss"] - 1]) if c.class_key == q["classKey"])  # type: ignore[operator]
+    return replace(seed, weapons=" + ".join(map(weapon_text, q["weapons"])), support_weapons=", ".join(f"`{n}`" for n in q["support"] if n))  # type: ignore[arg-type, attr-defined]
+
+
 def swap_panel(request: str) -> str:
     """
     For the site's item swap panel, which runs this file in the browser: JSON in, JSON out.
@@ -3010,9 +3048,7 @@ def swap_panel(request: str) -> str:
     """
     q = json.loads(request)
     boss, dk = BOSSES[q["boss"] - 1], q["diff"]
-    seed = next(c for c in _seed_candidates(boss) if c.class_key == q["classKey"])
-    ticks = lambda names, sep: sep.join(f"`{n}`" for n in names if n)
-    build = replace(seed, weapons=" + ".join(map(weapon_text, q["weapons"])), support_weapons=ticks(q["support"], ", "))
+    build = seed = _panel_build(q)
     pins = [r for a, r in zip(q["accessories"], q.get("reforges") or [""] * len(q["accessories"])) if a]
 
     def per_slot(rf: str) -> List[str]:
@@ -3038,7 +3074,7 @@ def swap_panel(request: str) -> str:
 
     return json.dumps({
         "armor": armor,
-        "set": sets[0] if sets else "",
+        "set": res["armor"] if sets else "",  # Gaia Armor has two modes: the one that was scored
         "reforges": str(res["reforge"]).split(",") if any(pins) else per_slot(str(res["reforge"])),  # of the filled slots, in order
         "reforgeOptions": {r: reforge_bonuses_v3(r, 1, boss.stage, dk in ("eternity", "masochist")) for r in AUTO_REFORGE_POOL if "/" not in r},
         "result": {k: res[k] for k in ("raw_score", "reforge", "effective_dps", "ttk_sec", "effective_def", "effective_dr", "dmg_taken", "hits_to_die",
@@ -3047,6 +3083,130 @@ def swap_panel(request: str) -> str:
         "options": {"weapons": options("weapon", q["weapons"]), "support": options("support", q["support"]), "armor": [sorted(p for p in table if piece_gate(p) <= boss.index) for table in ARMOR_PIECES],
                     "accessories": options("accessory", q["accessories"]), "mount": [sorted(swap_options("", "mount", [], boss.index, dk))]},
     })
+
+
+def swap_advice(request: str) -> str:
+    """
+    For the same panel: what to change next, given what the reader already changed. JSON in, JSON out.
+    in: the swap_panel request plus keep: for each key (weapons, support, armor, accessories, mount) the slots the reader locked,
+        and banned: item names never to suggest; one that is worn is replaced first, even when that costs points
+    out: steps: up to ADVICE_STEPS changes, each the best one after those before it: key, slot, old, new, score, idle
+        (idle: wings, boots or a normal dash that do not work on the mount), then one with key "reforges" when others beat the ones
+        in use, chosen by the reader or not; armor and reforges change as a list ("" = the panel picks).
+        reforges: what all filled accessories carry in the end
+    shortcut: one change at a time, from the best item and from each mount, and armor changes by a full set or one piece;
+        other pairs that only win together are missed. The full search takes minutes.
+    """
+    q = json.loads(request)
+    boss, dk, keep, banned = BOSSES[q["boss"] - 1], q["diff"], q["keep"], set(q["banned"])
+    main_cls = str(WEAPON_DB[q["weapons"][0]]["cls"])
+    sets = [armor_pieces(n, main_cls) for n in swap_options("", "armor", [], boss.index, dk, weapon_cls=build_armor_cls(_panel_build(q)), any_role=True)]
+    pieces = [[p for p in table if piece_gate(p) <= boss.index] for table in ARMOR_PIECES]
+    Gear = Dict[str, Any]
+    Change = Tuple[str, int, Any]  # key, slot, new
+
+    def panel(gear: Gear) -> Gear:
+        out = json.loads(swap_panel(json.dumps(gear)))
+        out["value"] = out["result"]["raw_score"] - MIX_MARGIN * (not out["set"])  # like the full search: a mix must clearly beat a set
+        return out
+
+    def after(gear: Gear, change: Change) -> Gear:
+        key, i, new = change
+        return {**gear, key: new if key in ("mount", "armor", "reforges") else [new if k == i else a for k, a in enumerate(gear[key])]}
+
+    def quick(gear: Gear, reforges: Sequence[str]) -> float:
+        """Score with one reforge per accessory slot, without trying others."""
+        worn = [(a, r) for a, r in zip(gear["accessories"], reforges) if a]
+        rf = ",".join(r for _, r in worn) if len(worn) > 1 else worn[0][1] if worn else "Warding"
+        build, names = _panel_build(gear), matching_sets(gear["armor"])
+        return max(float(evaluate_v3(build, boss, dk, rf, equipped_accessories=[a for a, _ in worn], override_armor=name, mount=gear["mount"])["raw_score"])  # type: ignore[arg-type]
+                   for name in names or [PIECE_JOIN.join(gear["armor"])]) - MIX_MARGIN * (not names)
+
+    def per_slot(gear: Gear, out: Gear) -> List[str]:
+        given = iter(out["reforges"])
+        return [next(given) if a else "Warding" for a in gear["accessories"]]
+
+    def best_change(gear: Gear, out: Gear, changes: Sequence[Change]) -> Change:
+        reforges = per_slot(gear, out)
+        ranked = sorted(changes, key=lambda ch: quick(after(gear, ch), reforges), reverse=True)
+        return max(ranked[:5], key=lambda ch: panel(after(gear, ch))["value"])
+
+    def banned_slots(gear: Gear) -> set:
+        slots = {(key, i) for key in ("weapons", "support", "accessories") for i, n in enumerate(gear[key]) if n in banned and i not in keep[key]}
+        return slots | ({("armor", -1)} if any(p in banned and i not in keep["armor"] for i, p in enumerate(gear["armor"])) else set())
+
+    def all_changes(gear: Gear, done: set, any_role: bool = False) -> List[Change]:
+        mount, worn = gear["mount"], [a or f"empty {i}" for i, a in enumerate(gear["accessories"])]
+        wingless = not mount and not any(infer_sub_role(a, "accessory") == "wings_jump" for a in worn)
+        out: List[Change] = [("accessories", i, alt) for i, a in enumerate(worn) if i not in keep["accessories"] and ("accessories", i) not in done
+                             for alt in swap_options(a, "accessory", worn, boss.index, dk, mount, wide=True, any_role=wingless or any_role)]
+        hybrid = q["classKey"] == "mixed" and len(gear["weapons"]) == 1
+        for key, slot in (("weapons", "weapon"), ("support", "support")):
+            held = [n or f"empty {i}" for i, n in enumerate(gear[key])]
+            out += [(key, i, alt) for i, n in enumerate(held) if i not in keep[key] and (key, i) not in done
+                    for alt in swap_options(n, slot, held, boss.index, dk, any_role=hybrid and key == "weapons")
+                    if not WEAPON_DB[alt].get("rare") and (alt not in WHIP_ITEMS or key == "weapons" and not hybrid or n in WHIP_ITEMS)]
+        if ("armor", -1) not in done:
+            now = gear["armor"]
+            tries = sets + [[p if k == i else old for k, old in enumerate(now)] for i in range(3) for p in pieces[i]]
+            out += [("armor", -1, t) for t in tries if t != now and all(t[i] == now[i] for i in keep["armor"])]
+        return [ch for ch in out if not banned.intersection([p for i, p in enumerate(ch[2]) if i not in keep["armor"]] if ch[0] == "armor" else [ch[2]])]
+
+    def climb(gear: Gear, out: Gear, first: Optional[Change]) -> Tuple[Gear, Gear, List[Gear]]:
+        steps: List[Gear] = []
+        stuck: set = set()  # banned, but nothing can replace it
+        free = 0
+        while free < ADVICE_STEPS:
+            bad = set() if first else banned_slots(gear) - stuck
+            changes = [first] if first else [ch for any_role in (False, True) for ch in all_changes(gear, set(), any_role) if ch[:2] in bad] if bad else (
+                all_changes(gear, {(s["key"], s["slot"]) for s in steps}))
+            if bad and not changes:
+                changes = [(key, i, "") for key, i in bad if key in ("support", "accessories")]
+                if not changes:
+                    stuck |= bad
+                    continue
+            if not changes:
+                break
+            key, i, new = change = best_change(gear, out, changes)
+            then = panel(after(gear, change))
+            if not first and not bad and min(then["value"] - out["value"], then["result"]["raw_score"] - out["result"]["raw_score"]) < ADVICE_MARGIN:
+                break
+            old = gear[key] if i < 0 else gear[key][i]
+            idle = key == "accessories" and bool(gear["mount"] and old) and old not in ABILITY_DASHES and bool(
+                infer_sub_role(old, "accessory") in ("boots", "wings_jump", "dash") or ACCESSORY_DB.get(old, {}).get("active_dash"))
+            steps.append({"key": key, "slot": i, "old": old or "", "new": new or "", "score": then["result"]["raw_score"], "idle": idle})
+            free += not bad
+            gear, out, first = after(gear, change), then, None
+        return gear, out, steps
+
+    start = panel(q)
+    q["armor"] = start["armor"]
+    must = bool(banned_slots(q)) or not keep["mount"] and q["mount"] in banned
+    firsts: List[Optional[Change]] = [] if not keep["mount"] and q["mount"] in banned else [None]
+    if not keep["mount"]:
+        mounts: List[Change] = [("mount", -1, m) for m in swap_options("", "mount", [], boss.index, dk) if m != q["mount"] and m not in banned]
+        firsts += [best_change(q, start, mounts)] if mounts else []
+        firsts += [("mount", -1, None)] if q["mount"] else []
+    gear, out, steps = max((climb(q, start, first) for first in firsts), key=lambda found: (-len(banned_slots(found[0])), found[1]["value"]))
+    if not must and out["value"] < start["value"] + ADVICE_MARGIN:
+        gear, out, steps = q, start, []
+
+    # The panel tries one reforge or two halves; here each slot may differ
+    best = per_slot(gear, out)
+    top = plain = quick(gear, best)
+    while True:
+        tries = {tuple(r if k == i else old for k, old in enumerate(best)) for i, a in enumerate(gear["accessories"]) if a
+                 for r in AUTO_REFORGE_POOL if "/" not in r}
+        found = max(((quick(gear, t), t) for t in sorted(tries)), default=(top, ()))
+        if found[0] <= top + 1e-9:
+            break
+        top, best = found[0], list(found[1])
+    if top >= plain + ADVICE_MARGIN:
+        old = gear.get("reforges") or []
+        out, new = max(((panel(after(gear, ("reforges", -1, new))), new) for new in ([""] * len(best), [r if a else "" for a, r in zip(gear["accessories"], best)])),
+                       key=lambda found: round(found[0]["result"]["raw_score"], 2))  # on a tie the first: the panel picks
+        steps.append({"key": "reforges", "slot": -1, "old": old, "new": new, "score": out["result"]["raw_score"], "idle": False})
+    return json.dumps({"steps": steps, "reforges": out["reforges"]})
 
 
 def close_options(cands: Sequence[CandidateBuild], boss: BossProfile, diff_key: str) -> List[str]:

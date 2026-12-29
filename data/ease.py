@@ -172,7 +172,7 @@ BOSS_AFTER: Dict[int, List[str]] = {
          "[E]**Al:** `Betsy's Heart`. Ateşli dash verir, hemen tak; sonra `Mark of the Master`'a girer.",
          "**Al:** `Betsy's Wings` düşene kadar tekrar kesmeye değer.",
          "**Sıradaki, Duke Fishron:** yer altı mantar biyomundan `Truffle Worm` yakala, okyanusta uzun platform kur."],
-    21: ["[E]**Al:** `Mutant Antibodies`. Elindeki silahın sınıfına +%25 hasar verir, hemen tak. `Mutant's Credit Card`'ı da kullan, `Mutant` %30 daha ucuz satar.",
+    21: ["[E]**Al:** `Mutant Antibodies`. Elindeki silahın sınıfına +%25 hasar verir, hemen tak. `Shrimpy Truffle`'a binersen onu hep tam hızda tutar ve +%15 hasar daha gelir; kanat, bot ve normal dash slotlarını o zaman başka eşyaya ayır (`Supreme Deathbringer Fairy` kalsın, onun dash'i binekte de çalışır). `Mutant's Credit Card`'ı da kullan, `Mutant` %30 daha ucuz satar.",
          "**Al:** Magic isen `Razorblade Typhoon`, Ranged isen `Tsunami` gelene kadar tekrar kes.",
          "**Sıradaki, Empress of Light:** gece Hallow'da `Prismatic Lacewing` yakala ve öldür. Gündüze sarkarsa çok daha sert vurur."],
     22: ["[E]**Al:** `Precision Seal`. Hitbox'ını küçültür; `Mark of the Master` parçası.",
