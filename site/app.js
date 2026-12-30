@@ -398,7 +398,7 @@
     return {
       slots,
       hasPact,
-      text: hasPact ? slots + ' Slot (Mutant\'s Pact +1 Fargo)' : slots + T(' Aksesuar Slotu')
+      text: hasPact ? slots + T(' Slot (Mutant\'s Pact +1 Fargo)') : slots + T(' Aksesuar Slotu')
     };
   }
 
@@ -881,7 +881,7 @@
       T('<span class="mini-stat">Alınan: ') + customRes.dmgTaken + ' dmg</span>' +
       '<span class="mini-stat">HTD: ' + customRes.hitsToDie.toFixed(1) + T(' vuruş</span>') +
       '<span class="mini-stat">TTK: ' + customRes.ttk.toFixed(0) + 's</span>' +
-      '<span class="mini-stat">Dayanma: ' + percent(Math.round(customRes.pWin * 100)) + '</span>' +
+      T('<span class="mini-stat">Dayanma: ') + percent(Math.round(customRes.pWin * 100)) + '</span>' +
       '</div></div>' +
       '<div class="custom-score-card">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
@@ -1153,7 +1153,7 @@
           (ammo ? '<span class="swap-ammo">' + escHtml(ammo) + '</span>' : '') +
           (changed ? T('<span class="swap-old">Önce: ') + escHtml(old || slot.empty) + '</span>' : '') + '</div>' +
           '<button type="button" class="swap-icon" data-swap-lock="' + slot.key + ':' + i + '" aria-pressed="' + locked + '" title="' + (locked ? T('Kilitli: öneri buna dokunmaz') : T('Kilitle: öneri buna dokunmasın')) + '" aria-label="' + escHtml(name || slot.empty) + T(' kilidi">') + (locked ? '🔒' : '🔓') + '</button>' +
-          (name ? '<button type="button" class="swap-icon" data-swap-ban="' + escHtml(name) + T('" title="Yasakla: yerine başkasını öner" aria-label="') + escHtml(name) + ' yasakla"' + (banned ? ' disabled' : '') + '>🚫</button>' : '<span></span>') + '</div>';
+          (name ? '<button type="button" class="swap-icon" data-swap-ban="' + escHtml(name) + T('" title="Yasakla: yerine başkasını öner" aria-label="') + escHtml(name) + T(' yasakla') + '"' + (banned ? ' disabled' : '') + '>🚫</button>' : '<span></span>') + '</div>';
       });
     });
     const all = Object.values(swap.now.options).flat(2).concat(...SWAP_SLOTS.map(({ key }) => swap.gear[key].filter(Boolean)));
@@ -1161,7 +1161,7 @@
     html += '</div><div>' + renderSwapTable(swap.base, swap.now);
     if (changes || swap.locks.size || state.banned.size) html += '<div id="swap-advice" class="swap-advice" role="status">' + renderSwapAdvice(swap) + '</div>';
     html += changes
-      ? T('<button type="button" class="btn" data-swap-reset="1">↺ Önerilen build\'e dön (') + changes + T(' değişiklik)</button>')
+      ? T('<button type="button" class="btn" data-swap-reset="1">↺ Önerilen build\'e dön (') + changes + (EN ? (changes === 1 ? ' change)' : ' changes)') : ' değişiklik)') + '</button>'
       : T('<p class="swap-msg">Soldan bir eşya değiştir, kilitle (🔒) veya yasakla (🚫); fark ve öneri burada görünür.</p>');
     html += '</div></div>';
     box.innerHTML = html;
@@ -1371,7 +1371,7 @@
       const cat = (SPRITES[item.name] && SPRITES[item.name].category) || fallbackCat;
       const roleCls =
         item.role === 'Kritik'
-          ? T('role-badge-kritik')
+          ? 'role-badge-kritik'
           : item.role === 'Çekirdek'
           ? 'role-badge-cekirdek'
           : 'role-badge-destek';

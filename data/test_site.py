@@ -23,7 +23,7 @@ INDEX = (INDEX_DIR / "index.html").as_uri()
 
 CHECK = """(lang) => {
   const bad = [];
-  const TURKISH = /[çğıöşüÇĞİÖŞÜ]|%\\d|(?<![\\w'])(hasar|puan|minyon|kritik|sn|ve|ile|veya|tahmin|savunma|olarak|kadar|sonra|daha|yok|var|bir|bu|en|tak|giy)(?![\\w'])/;
+  const TURKISH = /[çğıöşüÇĞİÖŞÜ]|%\\d|(?<![\\w'])(hasar|puan|minyon|kritik|sn|ve|ile|veya|tahmin|savunma|olarak|kadar|sonra|daha|yok|var|bir|bu|en|tak|giy|dayanma|yasakla|kilitle|kilitli|kilidi|fark|uygula|temizle|kapat|zorluk|silah|aksesuar|binek|iksir)(?![\\w'])/i;
   const left = new Set();
   const look = (text) => { if (lang === 'en' && text && TURKISH.test(text)) left.add(text.trim().slice(0, 120)); };
   const scan = (root) => {
@@ -90,16 +90,24 @@ def main() -> int:
         for lang in ("tr", "en"):
             page = browser.new_page(locale=lang)  # no saved choice, so the browser language decides
             errors = []
+            console_errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
-            page.route("http*://**", lambda r: r.abort())  # images and fonts are optional
+            page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and not m.text.startswith("Failed to load resource:") else None)
+            page.route(re.compile(r"^https?://"), lambda r: r.abort())  # images and fonts are optional
             page.goto(INDEX)
             res = page.evaluate(CHECK, lang)
+            other = "en" if lang == "tr" else "tr"
+            with page.expect_navigation():
+                page.click("#lang-btn")
+            toggled = page.evaluate("() => ({ lang: document.documentElement.lang, saved: localStorage.getItem('fargo2_lang_v1') })")
             page.close()
             assert not errors, (lang, errors[:5])
+            assert not console_errors, (lang, console_errors[:5])
             assert res["lang"] == lang, (lang, res["lang"])
+            assert toggled == {"lang": other, "saved": other}, (lang, toggled)
             assert res["n"] == 700 and not res["bad"], (lang, res["n"], len(res["bad"]), res["bad"][:8])
             assert not res["left"], ("untranslated text, add it to site/i18n.js", len(res["left"]), res["left"][:8])
-            print(f"[PASS] Site over file:// ({lang}): 700/700 copied builds match the engine, raw damage follows the difficulty, no page errors")
+            print(f"[PASS] Site over file:// ({lang}): 700/700 copied builds match the engine, raw damage follows the difficulty, language toggle works, no page/console errors")
         browser.close()
     return 0
 

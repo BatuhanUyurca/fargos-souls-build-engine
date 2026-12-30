@@ -24,12 +24,12 @@
     [/; fark, silah başına isabet tahmininin hata payı içinde\./g, '; the gap is within the error margin of the hits-per-weapon estimate.'],
     [/4 Sınıf Rotasyonu/g, '4-Class Rotation'],
     [/Hibrit/g, 'Hybrid'],
-    [/^Süre Aşımı/g, 'Out of time'],
+    [/Süre Aşımı/g, 'Out of time'],
     [/Şafak Despawn/g, 'Dawn Despawn'],
     [/Şafak 1-Shot/g, 'Dawn 1-Shot'],
     [/Harita Sonu/g, 'End of the Map'],
     [/Mutant Desperation 1-HP Fazı Hayatta Kalma Yetersiz/g, "Not enough survival for Mutant's 1-HP desperation phase"],
-    [/Düşmana Eternity'de (-\d+) \(Classic\/Expert (-\d+)\) Defense \((.+?)\) kırarak tüm silahların DPS'ini katlar/g, "Raises every weapon's DPS by cutting enemy Defense by $1 in Eternity ($2 in Classic/Expert) ($3)"],
+    [/Düşmana Eternity'de -(\d+) \(Classic\/Expert -(\d+)\) Defense \((.+?)\) kırarak tüm silahların DPS'ini katlar/g, "Raises every weapon's DPS by cutting enemy Defense by $1 in Eternity ($2 in Classic/Expert) ($3)"],
     [/Düşmana (-\d+) Defense \((.+?)\) uygulayarak zırhlı bosslara hasarı artırır/g, 'Raises damage to armored bosses with $1 enemy Defense ($2)'],
     [/can için bar dolmadan set tuşuna bas: her jeton (\d+) can verir, dolu barda ise can yerine büyük saldırı yapar/g, 'press the set key before the bar is full to heal: each token gives $1 life, but a full bar does a big attack instead of healing'],
     [/isabetle \+%(\d+)'e kadar kritik/g, 'up to +$1% crit from hits'],
@@ -64,6 +64,8 @@
     [/iksir iyileştirmesi/g, 'potion healing'],
     [/mermi hasarı/g, 'bullet damage'],
     [/zırh delme/g, 'armor penetration'],
+    [/\+1 minyon slotu/g, '+1 minion slot'],
+    [/\+1 nöbetçi slotu/g, '+1 sentry slot'],
     [/minyon slotu/g, 'minion slots'],
     [/nöbetçi slotu/g, 'sentry slots'],
     [/minyon/g, 'minion'],
@@ -75,8 +77,8 @@
     [/fazla can/g, 'extra life'],
     [/(\d) can\b/g, '$1 life'],
     [/hareket \+/g, 'movement +'],
-    [/hasar/g, 'damage'],
-    [/kritik/g, 'crit'],
+    [/(?<![A-Za-z0-9_-])hasar(?![A-Za-z0-9_-])/g, 'damage'],
+    [/(?<![A-Za-z0-9_-])kritik(?![A-Za-z0-9_-])/g, 'crit'],
     [/ hız(?=[,.;]|$)/g, ' speed'],
     [/` ile,/g, '`:'],
     [/` ile /g, '` with '],
@@ -113,6 +115,7 @@
     "🏁 Kestikten Sonra": "🏁 After the Kill",
     "🏁 Kestikten Sonra:": "🏁 After the kill:",
     "Wiki'de aç:": "Open on the wiki:",
+    "Slot (Mutant's Pact +1 Fargo)": "Slots (Mutant's Pact +1 Fargo)",
     "Aksesuar Slotu": "accessory slots",
     "puan": "points",
     "**Bin.** Yayadan daha iyi (": "**Ride it.** Better than on foot (",
@@ -392,12 +395,12 @@
     "veya": "or",
     "öne çıkar.": "stands out.",
     "Full Armored (+3% DR/slot) Warding'i Geçiyor!": "Full Armored (+3% DR/slot) beats Warding!",
-    "Armored vuruş başına": "Per hit, Armored cuts",
+    "Armored vuruş başına": "Per hit: Armored",
     "(efektif DR:": "(effective DR:",
-    ") keserken Warding (": ") while Warding (",
+    ") keserken Warding (": "), vs. Warding (",
     "kesiyor.": ".",
     "Def) Çok Güçlü!": "Def) is very strong!",
-    "Vuruş başına": "Per hit it cuts",
+    "Vuruş başına": "Per hit:",
     "kesiyor ve": "and at",
     "HP ile": "HP it lets you survive",
     "ekstra vuruş": "extra hits",
@@ -1562,9 +1565,9 @@
   function T(s) {
     if (!EN || typeof s !== 'string' || !s) return s;
     if (!cache.has(s)) {
-      cache.set(s, Object.hasOwn(WORDS, s) || !/[<>]|="/.test(s) ? text(s)
-        : !/[<>]/.test(s) ? tag(s)
-        : s.split(/(<[^<>]*(?:>|$)|^[^<>]*>)/).map((part, i) => (i % 2 ? tag(part) : text(part))).join(''));
+      cache.set(s, Object.hasOwn(WORDS, s) || !/<|>(?!=)|="/.test(s) ? text(s)
+        : !/<|>(?!=)/.test(s) ? tag(s)
+        : s.split(/(<[^<>]*(?:>|$)|^[^<>]*>(?!=))/).map((part, i) => (i % 2 ? tag(part) : text(part))).join(''));
     }
     return cache.get(s);
   }
