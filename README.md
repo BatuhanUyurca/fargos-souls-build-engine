@@ -1,5 +1,9 @@
 # Fargo's Souls 2.0 Build Rehberi ve Puanlama Motoru
 
+[![CI](https://github.com/BatuhanUyurca/fargos-souls-build-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/BatuhanUyurca/fargos-souls-build-engine/actions/workflows/ci.yml)
+
+**Canlı rehber (GitHub Pages):** [batuhanuyurca.github.io/fargos-souls-build-engine](https://batuhanuyurca.github.io/fargos-souls-build-engine/) — repoyu klonlamadan doğrudan tarayıcıda çalışır.
+
 Terraria'nın Fargo's Souls 2.0 (*Returnal*) modu için, her boss öncesi en güçlü ekipmanı **hesaplayan** bir Python motoru ve onun sonuçlarını gösteren sunucusuz bir web rehberi.
 
 > **English:** A Python engine that searches for the strongest gear before each of 35 bosses in Terraria's Fargo's Souls 2.0 mod, at 4 difficulties and for 5 class setups (700 builds). Scores come from a damage and survival model, not from hand-written tier lists. The static site runs the same engine in the browser through Pyodide, so you can swap an item and see the score change. The site and guides are in Turkish.
@@ -70,4 +74,4 @@ Formüller: [mechanics-and-formulas.md](data/mechanics-and-formulas.md) · Deği
 
 ---
 
-Resmî olmayan bir hayran projesidir; Re-Logic veya Fargo ekibiyle bağlantısı yoktur. Eşya görselleri [terraria.wiki.gg](https://terraria.wiki.gg) ve [fargosmods.wiki.gg](https://fargosmods.wiki.gg) üzerinden yüklenir.
+Resmî olmayan bir hayran projesidir; Re-Logic veya Fargo ekibiyle bağlantısı yoktur. Eşya görselleri [terraria.wiki.gg](https://terraria.wiki.gg) ve [fargosmods.wiki.gg](https://fargosmods.wiki.gg) üzerinden yüklenir. [MIT Lisansı](LICENSE) ile lisanslanmıştır.
