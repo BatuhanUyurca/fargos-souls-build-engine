@@ -10,8 +10,8 @@
 > - `AGENTS.md` doğrulandı (`10,019` bayt; ancak §4.3'te `Mutant's Pact` kapısı konusunda kaynak kodla çelişki tespit edildi — Bölüm 1'de işaretlenmiştir).
 >
 > **Doğrulama Politikası (Sıfır Tahmin):**
-> - **35 Boss verisi:** `https://fargosmods.wiki.gg` ve `https://terraria.wiki.gg` MediaWiki API'lerinden canlı doğrulandı ([v3-audit-bosses.md](file:///c:/Users/uyurc/OneDrive/Desktop/ter/data/v3-audit-bosses.md)).
-> - **2.0 (*Returnal*) mekanikleri, Enchantment'lar ve silah nerf'leri:** Resmi açık kaynak `Fargo-Team/FargosSoulsMod` `2.0` dalı (vs. `1.7.3.7` `master` dalı) C# kaynak kodu ve `en-US` lokalizasyon dosyalarından birebir doğrulandı + ilgili wiki URL'leri eklendi ([v3-audit-items-rules.md](file:///c:/Users/uyurc/OneDrive/Desktop/ter/data/v3-audit-items-rules.md)).
+> - **35 Boss verisi:** `https://fargosmods.wiki.gg` ve `https://terraria.wiki.gg` MediaWiki API'lerinden canlı doğrulandı ([v3-audit-bosses.md](v3-audit-bosses.md)).
+> - **2.0 (*Returnal*) mekanikleri, Enchantment'lar ve silah nerf'leri:** Resmi açık kaynak `Fargo-Team/FargosSoulsMod` `2.0` dalı (vs. `1.7.3.7` `master` dalı) C# kaynak kodu ve `en-US` lokalizasyon dosyalarından birebir doğrulandı + ilgili wiki URL'leri eklendi ([v3-audit-items-rules.md](v3-audit-items-rules.md)).
 > - Doğrudan doğrulanamayan, wiki'de `??`/`???` olan veya infobox'ta yer almayan **hiçbir sayı tahmin edilmedi**; tamamı açıkça **`DOĞRULANMADI`** olarak işaretlendi.
 
 ---
