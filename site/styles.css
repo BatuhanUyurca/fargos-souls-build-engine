@@ -911,6 +911,7 @@ code, .item-inline {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow-wrap: anywhere;
   color: #cbd5e1;
 }
 
@@ -2044,7 +2045,8 @@ body.compact-mode .boss-layout {
 .swap-pick { display: flex; flex-wrap: wrap; gap: 4px 8px; }
 .swap-pick > input { flex: 3 1 170px; }
 .swap-pick > select { flex: 2 1 130px; width: auto; min-width: 0; }
-.swap-pick > .swap-old { flex-basis: 100%; }
+.swap-pick > .swap-old, .swap-pick > .swap-ammo { flex-basis: 100%; }
+.swap-ammo { color: #fdba74; font-size: 12px; }
 .swap-row.changed { background: rgba(168, 85, 247, 0.14); }
 .swap-row.banned { background: rgba(244, 63, 94, 0.16); }
 .swap-icon { width: 28px; height: 28px; padding: 0; border: 0; border-radius: 6px; background: none; font-size: 15px; cursor: pointer; opacity: 0.55; }
@@ -2056,6 +2058,7 @@ body.compact-mode .boss-layout {
 .swap-old, .swap-msg { color: var(--text-secondary); font-size: 12px; }
 .swap-msg.neg { color: #fda4af; }
 .swap-table { margin-bottom: 12px; }
+@media (max-width: 480px) { .swap-table th, .swap-table td { padding-left: 5px; padding-right: 5px; } } /* long armor names pushed the page wider than the phone */
 .swap-advice { margin-bottom: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(168, 85, 247, 0.14); font-size: 13px; }
 .swap-advice h4 { margin: 0 0 6px; }
 .swap-advice ol { margin: 0 0 6px; padding-left: 20px; }

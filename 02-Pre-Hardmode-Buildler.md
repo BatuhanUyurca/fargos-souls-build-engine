@@ -350,7 +350,7 @@ Brain of Cthulhu: **Eternity #1: Demon Scythe Mage** (Magic) · `58.7` puan · `
 - **Silah:** `The Bee's Knees` (`Wooden Arrows`) · **destek:** `Imp Staff`, `Hive Staff`
 - **Zırh:** `Crimson Armor`
 - **Aksesuarlar (5):** `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-14.2` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-12.6` puan).
 - Karma (`68.6` · kolaylık `4.5`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Magic (`65.1` · kolaylık `4.5`): `Gray Zapinator` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Melee (`64.0` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
@@ -399,10 +399,10 @@ Brain of Cthulhu: **Eternity #1: Demon Scythe Mage** (Magic) · `58.7` puan · `
 - **Silah:** `The Bee's Knees` (`Wooden Arrows`) · **destek:** `Imp Staff`, `Hive Staff`
 - **Zırh:** `Crimson Armor`
 - **Aksesuarlar (5):** `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-17.4` puan). Bu bossa yakınken uçan binekten düşersin, yalnız yürüyen binek işe yarar.
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-16.2` puan). Bu bossa yakınken uçan binekten düşersin, yalnız yürüyen binek işe yarar.
 - Karma (`69.3` · kolaylık `4.5`): `Quad-Barrel Shotgun` (`Meteor Shot`) + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Magic (`68.9` · kolaylık `5.0`): `Book of Skulls` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
-- Melee (`65.3` · kolaylık `3.5`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Molten Armor`
+- Melee (`65.5` · kolaylık `3.5`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Summoner (`62.0` · kolaylık `3.5`): `Spinal Tap` + `Dynamite Squirrel Staff`, `Hive Staff` · `Bee Armor`
 - **Masochist #1:** The Bee's Knees Ranger (`65.2` · `Warding`): `The Bee's Knees` (`Wooden Arrows`) + `Imp Staff`, `Hive Staff` · **`Crimson Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`, `Worm Scarf`
 - **Expert #1:** Star Cannon Ranger (`82.6` · `Warding`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Hive Staff` · **`Necro Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bezoar`, `Obsidian Shield`
@@ -453,7 +453,7 @@ Brain of Cthulhu: **Eternity #1: Demon Scythe Mage** (Magic) · `58.7` puan · `
 - **Silah:** `The Bee's Knees` (`Wooden Arrows`) · **destek:** `Imp Staff`, `Houndius Shootius`
 - **Zırh:** `Crimson Armor`
 - **Aksesuarlar (5):** `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-15.0` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-13.3` puan).
 - Karma (`63.1` · kolaylık `4.5`): `Pew-matic Horn` (`Meteor Shot`) + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
 - Magic (`62.7` · kolaylık `5.0`): `Book of Skulls` + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
 - Melee (`58.3` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
@@ -504,7 +504,7 @@ Brain of Cthulhu: **Eternity #1: Demon Scythe Mage** (Magic) · `58.7` puan · `
 - **Silah:** `The Bee's Knees` (`Wooden Arrows`) · **destek:** `Imp Staff`, `Houndius Shootius`
 - **Zırh:** `Nekomi Armor`
 - **Aksesuarlar (5):** `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Biotonic`, `Bee Enchantment`, `Jungle Enchantment`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-9.8` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-7.5` puan).
 - Karma (`56.9` · kolaylık `4.5`): `Quad-Barrel Shotgun` (`Meteor Shot`) + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`
 - Magic (`56.4` · kolaylık `5.0`): `Book of Skulls` + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`
 - Melee (`52.4` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`

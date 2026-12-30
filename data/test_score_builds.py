@@ -133,6 +133,14 @@ def test_3_candidate_order_invariance() -> None:
 
 def test_4_strict_slot_cap_and_gates() -> None:
     """Verify 700/700 strict slot caps, Mutant's Pact Fargo-only, 0 Eternity in Classic/Expert, 0 orphan Wizard, 0 double wings, 0 Mega-Soul dupes."""
+    assert {"Force of Life", "Soul of Dimensions"} <= sb.WINGS_SET  # the game refuses to equip both
+    row = lambda *a: sb.aggregate_equipment_stats("", a, (), sb.BOSSES[34], True)  # plain stats of an ingredient add up next to the big Souls, the rest does not
+    one, two = row("Soul of Dimensions"), row("Soul of Dimensions", "Colossus Soul")
+    assert abs(two["dr"] - one["dr"] - 0.20) < 1e-9 and two["heal_mult"] == one["heal_mult"] and two["debuff_imm"] == one["debuff_imm"]
+    assert sb._conflicts_mega("Star Veil", ["Supersonic Soul"]) and sb._conflicts_mega("Force of Earth", ["Soul of Terraria"]) and not sb._conflicts_mega("Worm Scarf", ["Colossus Soul"])
+    acc = sb.ACCESSORY_DB  # a Soul is never slower or softer than what it contains
+    assert float(acc["Soul of Dimensions"]["mobility"]) - sb.DASH_MOBILITY >= float(acc["Flight Mastery Soul"]["mobility"])
+    assert float(acc["Soul of Terraria"]["dr"]) >= max(float(acc[f]["dr"]) for f in ("Force of Earth", "Force of Life", "Force of Will"))
     total = 0
     bad_slot = 0
     bad_pact = 0
@@ -166,9 +174,7 @@ def test_4_strict_slot_cap_and_gates() -> None:
                 wings = [a for a in accs if a in sb.WINGS_SET]
                 if len(wings) > 1:
                     double_wing += 1
-                for mega, children in sb.MEGA_SOUL_CHILDREN.items():
-                    if mega in accs and any(c in accs for c in children):
-                        dup_mega += 1
+                dup_mega += any(sb._conflicts_mega(a, [x for x in accs if x != a]) for a in accs)
 
     assert total == 700
     assert bad_slot == 0, f"bad_slot={bad_slot}"
@@ -232,7 +238,20 @@ def test_7_ease_rating() -> None:
         for diff in sb.DIFFICULTY_KEYS:
             rows = [sb.score_build(c, boss, diff) for c in sb.build_five_class_candidates(boss, diff)]
             rated, easy = ease.table(boss, diff, rows)
+            if boss.index == 35:  # a yoyo follows the cursor
+                assert all("nişan ister" in v["why"] for n, v in rated.items() if n in ("Terrarian Melee", "The Blender Melee"))
             power = {str(r["build"]): float(r["score"]) for r in rows}
+            for s in (ease.tank(boss, diff) or {"sets": []})["sets"]:  # hand-written gear must be wearable
+                a = s["accessories"]
+                assert len(a) == sb.slot_cap_for(boss.index, diff)[0] and sb.is_fargo_pact_item(a[-1]) and sum(x in sb.WINGS_SET for x in a) == 1, a
+                assert not any(sb._conflicts_mega(x, [y for y in a if y != x]) or sb.ITEM_MIN_BOSS.get(x, 99) > boss.index for x in a), a
+            end = ease.endgame(boss, diff)
+            assert bool(end) == (boss.index == 35 and diff in ("eternity", "masochist"))
+            if end:  # post-Mutant gear: wearable, and better than the gear that killed Mutant
+                a = end["accessories"]
+                assert len(a) == sb.slot_cap_for(boss.index, diff)[0] and sb.is_fargo_pact_item(a[-1]) and sum(x in sb.WINGS_SET for x in a) == 1, a
+                assert not any(sb._conflicts_mega(x, [y for y in a if y != x]) for x in a), a
+                assert set(end["classes"]) == {"melee", "ranged", "magic", "summoner", "mixed"} and min(r["score"] for v in end["classes"].values() for r in v) > max(float(r["score"]) for r in rows)
             assert len(rated) == 5 and all(1.0 <= float(v["score"]) <= 5.0 for v in rated.values()), (boss.index, diff)
             assert easy is None or power[easy] >= max(power.values()) - ease.EASE_WINDOW, (boss.index, diff, easy)
             by.update({(boss.index, diff, str(r["class_key"])): float(rated[str(r["build"])]["score"]) for r in rows})
@@ -488,7 +507,7 @@ def test_18_melee_speed() -> None:
         assert (dps(weapon, ["Feral Claws"]) > dps(weapon, [])) == melee and (dps(weapon, ["Mythril Enchantment"]) > dps(weapon, [])) == mod, weapon
     assert abs(dps("Terrarian", ["Yoyo Bag"]) / dps("Terrarian", []) - 1.10) < 0.01 and dps("Meowmere", ["Yoyo Bag"]) == dps("Meowmere", [])
     known = {n for n, w in sb.WEAPON_DB.items() if w["cls"] == "Melee"}
-    assert not (sb.NO_SPEED | sb.NO_MELEE_SPEED | set(sb.YOYO_GAIN)) - known and not sb.NO_SPEED & sb.NO_MELEE_SPEED
+    assert not (sb.NO_MELEE_SPEED | set(sb.YOYO_GAIN)) - known and not sb.NO_SPEED - set(sb.WEAPON_DB) and not sb.NO_SPEED & sb.NO_MELEE_SPEED
     print("[PASS] Test 18 — Melee speed: melee weapons and whips only")
 
 
@@ -624,6 +643,10 @@ def test_30_weapons_per_difficulty() -> None:
         for d in ("classic", "expert"):
             assert not set(sb.weapon_pool(boss.index, False, d)) & sb.ETERNITY_ONLY_ITEMS
     assert differ > 0
+    # The fishing pole needs Luminite Bars
+    pole = {n for n in sb.WEAPON_DB if n.startswith("Miss Drakovi")}
+    assert not {"Crescent Moon", "Top Hat Squirrel", "Cracked Baseball Bat"} & set(sb.WEAPON_DB)  # KOD: IsLoadingEnabled is false, so they are not in the game
+    assert len(pole) == 4 and all(bool(pole & set(sb.weapon_pool(b.index, s, "masochist"))) == (b.index >= 25) for b in sb.BOSSES for s in (False, True))
     print(f"[PASS] Test 30 — Weapons per difficulty: they differ on {differ}/35 bosses")
 
 

@@ -4,7 +4,7 @@ What differs from vanilla Terraria, most important first. Single source for the 
 Row: (tier, title, scope, silent, vanilla, here, do, source)
   scope  E = Eternity + Masochist, M = Masochist only, H = every difficulty
   silent True = easy to miss: no item tooltip, buff icon or message at the moment it matters
-  source file in the mod's 2.0 branch, or the installed 2.0.0.8 / Mutant Mod 3.4.0.3 build
+  source file in the mod's 2.0 branch, or the installed 2.0.0.17 / Mutant Mod 3.4.0.7 build
 The order inside the list is a judgement call; the facts are not.
 """
 
@@ -20,8 +20,8 @@ TIERS = {
 }
 SCOPE = {"E": "Eternity + Masochist", "M": "Masochist", "H": "Her zorluk"}
 GH = "https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/"
-DLL = "kurulu Souls 2.0.0.8"
-MM = "kurulu Mutant Mod 3.4.0.3"
+DLL = "kurulu Souls 2.0.0.17"
+MM = "kurulu Mutant Mod 3.4.0.7"
 
 ROWS = [
     # --- 1: fights ---

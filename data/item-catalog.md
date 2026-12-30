@@ -8,10 +8,14 @@
 > - Vanilla silahların çoğunda kullanım başına isabet, oyunun kendi kodu ekransız çalıştırılarak **ÖLÇÜLDÜ** (60, 200 ve 400 piksel). Fargo silahlarında, topuzlarda ve birkaç silahta isabet **TAHMİN**'dir; hangisi olduğu `score_builds.py` satırındaki notta yazar.
 > - Efekt DPS'i ve mobilite puanı **TAHMİN**'dir.
 
-## Silahlar (300)
+## Silahlar (315)
 
 | Eşya | İlk kullanılabildiği boss | Motorun kullandığı değer |
 | :--- | :--- | :--- |
+| `Acorn Hammer` | #1 Trojan Squirrel | Melee: 20 hasar, useTime 30, kullanım başına ~0.7 isabet |
+| `Sparkthrower` | #1 Trojan Squirrel | Ranged: 12 hasar, useTime 12, kullanım başına ~0.9 isabet |
+| `Soulpiercer` | #1 Trojan Squirrel | Ranged: 30 hasar, useTime 50, kullanım başına ~1.2 isabet |
+| `Ghastlight` | #1 Trojan Squirrel | Summon: 12 hasar, useTime 48, kullanım başına ~1.0 isabet, minyon |
 | `Flower of Fire` | #9 Deerclops | Magic: 48 hasar, useTime 16, kullanım başına ~0.86 isabet, 12 mana |
 | `Chain Guillotines` | #12 Queen Slime | Melee: 59 hasar, useTime 14, kullanım başına ~0.97 isabet |
 | `Obsidian Swordfish` | #12 Queen Slime | Melee: 70 hasar, useTime 20, kullanım başına ~1.61 isabet |
@@ -109,6 +113,13 @@
 | `Stardust Dragon Staff` | #24 Moon Lord | Summon: 40 hasar, useTime 16, kullanım başına ~2.4 isabet, minyon |
 | `The Blender` | #35 Mutant | Melee: 198 hasar, useTime 7, kullanım başına ~1.5 isabet |
 | `Gemini Glaives` | #35 Mutant | Melee: 300 hasar, useTime 60, kullanım başına ~8.0 isabet |
+| `The Penetrator` | başlangıç | Melee: 1700 hasar, useTime 16, kullanım başına ~6.0 isabet |
+| `Phantasmal Leash of Cthulhu` | başlangıç | Melee: 2800 hasar, useTime 20, kullanım başına ~50.0 isabet |
+| `Slime Rain` | başlangıç | Melee: 6000 hasar, useTime 4, kullanım başına ~0.4 isabet |
+| `Sparkling Love` | başlangıç | Melee: 1700 hasar, useTime 60, kullanım başına ~8.0 isabet |
+| `Sparkling Love - Summon` | başlangıç | Summon: 1700 hasar, useTime 66, kullanım başına ~8.0 isabet, 100 mana |
+| `The Biggest Sting` | başlangıç | Ranged: 7744 hasar, useTime 6, kullanım başına ~1.2 isabet |
+| `The Guardian` | başlangıç | Magic: 1499 hasar, useTime 50, kullanım başına ~15.0 isabet, 100 mana |
 | `Styx Gazer` | başlangıç | Melee: 1700 hasar, useTime 22, kullanım başına ~2.0 isabet |
 | `Staff of Unleashed Ocean` | #35 Mutant | Summon: 240 hasar, useTime 58, kullanım başına ~0.95 isabet, minyon, 400 zırh delme |
 | `Abigail's Flower` | #1 Trojan Squirrel | Summon: 6 hasar, useTime 35.93, kullanım başına ~1.0 isabet, minyon |
@@ -305,6 +316,10 @@
 | `Prisma Regalia` | #23 Lunatic Cultist | Melee: 210 hasar, useTime 36, kullanım başına ~1.2 isabet |
 | `Hell Zone` | #25 Champion of Timber | Ranged: 85 hasar, useTime 4, kullanım başına ~1.5 isabet |
 | `Rockeater Launcher` | #25 Champion of Timber | Ranged: 344 hasar, useTime 20, kullanım başına ~1.6 isabet |
+| `Miss Drakovi's Fishing Pole - Melee` | #25 Champion of Timber | Melee: 280 hasar, useTime 15, kullanım başına ~2.55 isabet |
+| `Miss Drakovi's Fishing Pole - Ranged` | #25 Champion of Timber | Ranged: 260 hasar, useTime 60, kullanım başına ~11.6 isabet |
+| `Miss Drakovi's Fishing Pole - Magic` | #25 Champion of Timber | Magic: 180 hasar, useTime 25, kullanım başına ~5.15 isabet, 45 mana |
+| `Miss Drakovi's Fishing Pole - Minion` | #25 Champion of Timber | Summon: 108 hasar, useTime 33.7, kullanım başına ~1.0 isabet, minyon |
 | `Big Brain Buster` | #25 Champion of Timber | Summon: 200 hasar, useTime 68, kullanım başına ~0.9 isabet, minyon |
 | `Slime Slinging Slasher` | #25 Champion of Timber | Melee: 845 hasar, useTime 33, kullanım başına ~1.6 isabet |
 | `The Regurgitator` | #25 Champion of Timber | Magic: 130 hasar, useTime 10, kullanım başına ~2.8 isabet, 20 mana |
@@ -313,7 +328,7 @@
 | `The Landslide` | #35 Mutant | Magic: 420 hasar, useTime 60, kullanım başına ~7.0 isabet, 24 mana |
 | `Umbra Regalia` | #35 Mutant | Melee: 480 hasar, useTime 27, kullanım başına ~1.5 isabet |
 
-## Zırhlar (52)
+## Zırhlar (53)
 
 | Eşya | İlk kullanılabildiği boss | Motorun kullandığı değer |
 | :--- | :--- | :--- |
@@ -368,7 +383,8 @@
 | `Gaia Offense Armor` | #24 Moon Lord | +30 Defense, -50 maks. can, -%11 DR, +%60 hasar, +%33 kritik, +20 zırh delme, +2 minyon slotu, hareket +0.6 |
 | `Stardust Armor` | #25 Champion of Timber | +38 Defense, +%66 hasar, +5 minyon slotu, +1 nöbetçi slotu, hasar/kritik/hız yalnız Summon |
 | `Eridanus Armor` | #34 Abominationn | +70 Defense, +%4 DR, +%35 hasar, +%30 kritik, +4 minyon slotu, ~600 ek DPS (tahmin), aktif sınıfa ek +%55 hasar, +%20 kritik, +%30 hız |
-| `Styx Armor` | #35 Mutant | +75 Defense, +%4 DR, +%55 hasar, +%30 kritik, +3 minyon slotu, ~800 ek DPS (tahmin) |
+| `Eternal Armor` | başlangıç | +170 Defense, +200 maks. can, +%30 DR, +%170 hasar, +%70 kritik, +%20 saldırı hızı, +10 minyon slotu, +7 can/sn, +10 nöbetçi slotu, ölümden döndürür (4000 can), ~20000 ek DPS (tahmin), Melee: +%40 saldırı hızı (hız kırbaçta da) |
+| `Styx Armor` | #35 Mutant | +75 Defense, +%4 DR, +%55 hasar, +%30 kritik, +3 minyon slotu, +1.6 can/sn, can için bar dolmadan set tuşuna bas: her jeton 12 can verir, dolu barda ise can yerine büyük saldırı yapar |
 
 ## Enchantment'lar (62)
 
@@ -451,7 +467,7 @@
 | `Force of Will` | #25 Champion of Timber | +%10 DR, hareket +0.3, ~800 ek DPS (tahmin) |
 | `Force of Cosmos` | #34 Abominationn | hareket +1.9, ~1500 ek DPS (tahmin) |
 
-## Soul'lar (11)
+## Soul'lar (12)
 
 | Eşya | İlk kullanılabildiği boss | Motorun kullandığı değer |
 | :--- | :--- | :--- |
@@ -463,9 +479,10 @@
 | `Supersonic Soul` | #25 Champion of Timber | ~%16.7 dodge, uzun i-frame, dash, hareket +4.5, debuff bağışıklığı |
 | `Flight Mastery Soul` | #25 Champion of Timber | hareket +5.2 |
 | `Soul of the Universe` | #35 Mutant | +%50 hasar, +%25 kritik, +%25 saldırı hızı, +3 minyon slotu, ikinci yoyo (yalnız yoyo silahlarında) |
-| `Soul of Dimensions` | #35 Mutant | +12 Defense, +100 maks. can, +%20 DR, +2 can/sn, +%33 iksir iyileştirmesi, ~%16.7 dodge, uzun i-frame, dash, hareket +5.8, debuff bağışıklığı, ~20 ek DPS (tahmin) |
-| `Soul of Terraria` | #35 Mutant | +%18 DR, +%20 hasar, +%3 kritik, +%8 saldırı hızı, +%15 atış hızı (güdümlüde yarısı), +2 can/sn, +%15 iksir iyileştirmesi, 150 fazla can, ölümden döndürür (300 can), ~2000 ek DPS (tahmin) |
-| `Soul of the Master` | #35 Mutant | +50 maks. can, +%7 DR, +%12 hasar, +%24 kritik, +%20 saldırı hızı, +2.5 can/sn, Precision Mode, dash, hareket +3, debuff bağışıklığı, ~1500 ek DPS (tahmin) |
+| `Soul of Dimensions` | #35 Mutant | +12 Defense, +100 maks. can, +%20 DR, +2 can/sn, +%33 iksir iyileştirmesi, ~%16.7 dodge, uzun i-frame, dash, hareket +7.7, debuff bağışıklığı, ~20 ek DPS (tahmin) |
+| `Soul of Terraria` | #35 Mutant | +%30 DR, +%20 hasar, +%3 kritik, +%8 saldırı hızı, +%15 atış hızı (güdümlüde yarısı), +2.5 can/sn, can çalma, +%15 iksir iyileştirmesi, 150 fazla can, ölümden döndürür (300 can), dash, hareket +4.7, ~2000 ek DPS (tahmin) |
+| `Soul of the Master` | #35 Mutant | +7 Defense, +50 maks. can, +%12 DR, +%12 hasar, +%24 kritik, +%20 saldırı hızı, +14 zırh delme, +2.5 can/sn, can çalma, ~%10 dodge, Precision Mode, dash, hareket +3, debuff bağışıklığı, ~1500 ek DPS (tahmin) |
+| `Soul of Eternity` | başlangıç | +107 Defense, +50 maks. can, +%82 DR, +%282 hasar, +%127 kritik, +%128 saldırı hızı, +%15 atış hızı (güdümlüde yarısı), +14 zırh delme, +20 minyon slotu, +9 can/sn, +10 nöbetçi slotu, can çalma, +%48 iksir iyileştirmesi, 150 fazla can, ~%26.7 dodge, ölümden döndürür (300 can), uzun i-frame, ikinci yoyo (yalnız yoyo silahlarında), Precision Mode, dash, hareket +10.4, debuff bağışıklığı, ~3520 ek DPS (tahmin) |
 
 ## Diğer aksesuarlar (131)
 

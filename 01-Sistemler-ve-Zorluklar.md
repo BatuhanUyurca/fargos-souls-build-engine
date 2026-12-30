@@ -65,7 +65,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Boss sürerken istediğin kadar doğarsın.
 - **Burada:** Çok oyunculuda her oyuncu boss başına yalnızca bir kez yeniden doğar.
 - **Yap:** İlk ölümden sonra güvenli oyna.
-- Kaynak: kurulu Souls 2.0.0.8
+- Kaynak: kurulu Souls 2.0.0.17
 
 ### Build'ini değiştirir
 
@@ -88,7 +88,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Aksesuar takınca çalışır.
 - **Burada:** Bazı eşyalar aktif beceri verir (`Betsy's Heart` dash'i gibi) ve tuş atamadan hiçbir şey yapmaz. Etkiler menüden tek tek kapatılabilir.
 - **Yap:** Ayarlar → Kontroller'de `Active Skill 1/2/3` ve `Active Skill Menu` tuşlarını ata.
-- Kaynak: kurulu Souls 2.0.0.8
+- Kaynak: kurulu Souls 2.0.0.17
 
 **12. Warding erken oyunda zayıf** · Eternity + Masochist
 
@@ -109,14 +109,14 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** `Hallowed Armor` 30 saniyede bir darbeyi siler.
 - **Burada:** Bekleme 45 saniye. `Cross Necklace`'ın uzun dokunulmazlığı da art arda gelen darbelerde çalışmaz.
 - **Yap:** Dodge'u plan değil sigorta say.
-- Kaynak: kurulu Souls 2.0.0.8
+- Kaynak: kurulu Souls 2.0.0.17
 
 **15. Kırbaç değiştirmek daha az kazandırır** · Eternity + Masochist
 
 - **Vanilla:** Her kırbacın etiket hasarı tam eklenir.
 - **Burada:** Düşmanda 2 etiket varsa her biri 0.75, 3 etiket varsa 0.67 güçle çalışır.
 - **Yap:** Tek iyi kırbaca odaklan, ikinciyi yalnızca özel etkisi için kullan.
-- Kaynak: kurulu Souls 2.0.0.8
+- Kaynak: kurulu Souls 2.0.0.17
 
 **16. Erken iksirler kısıldı** · Eternity + Masochist
 
@@ -153,14 +153,14 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Küre ordu ihtimalini açar, ordu sonra gelir.
 - **Burada:** Goblin'ler yenilmemişse ve canın 200+ ise `Shadow Orb` veya `Crimson Heart` kırınca ordu hemen başlar.
 - **Yap:** Kırmadan önce evini ve iksirini hazırla.
-- Kaynak: kurulu Souls 2.0.0.8
+- Kaynak: kurulu Souls 2.0.0.17
 
 **21. Kötü havada miniboss gelir** · Eternity + Masochist
 
 - **Vanilla:** Hardmode öncesi yüzey kum fırtınası ve kar yağışında güvenlidir.
 - **Burada:** Hardmode öncesi 300+ canla: çöl fırtınasında 40 saniye sonra `Tyrantlion`, kar yağışında `Escarghost`. 400+ canla uzayın kenarlarında 200 saniye sonra `Wyvern`. İlk ikisi yenilince durur.
 - **Yap:** "A mighty foe is approaching" yazısı 10 saniye önce çıkar: savaşmayacaksan biyomdan ayrıl.
-- Kaynak: kurulu Souls 2.0.0.8
+- Kaynak: kurulu Souls 2.0.0.17
 
 **22. Hardmode düşmanları erken çıkar** · Eternity + Masochist · 🔇 kolay kaçar
 
@@ -174,7 +174,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Jungle Temple tuzaklarını kazmayla sökersin.
 - **Burada:** Tuzak ve basınç plakaları `Lihzahrd Blessing` olmadan kırılmaz. Buff'ı sunağı görecek kadar yaklaşınca alırsın, 10 dakika sürer ve düşman doğmasını da azaltır.
 - **Yap:** Önce sunağa git, buff varken tuzakları sök, sonra Golem'i çağır.
-- Kaynak: kurulu Souls 2.0.0.8
+- Kaynak: kurulu Souls 2.0.0.17
 
 **24. Bazı biyomlar pasif olarak yıpratır** · Eternity + Masochist · 🔇 kolay kaçar
 
@@ -190,7 +190,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Her boss'tan önce iksir içersin.
 - **Burada:** Süresi en az 2 dakika olan iksirden 30 tane üstünde, `Piggy Bank`'te, `Safe`'te ya da `Potion Cooler`'da durursa etkisi bitmez, iksir harcanmaz.
 - **Yap:** Her iksirden 30'a tamamla ve `Piggy Bank`'e at.
-- Kaynak: kurulu Mutant Mod 3.4.0.3
+- Kaynak: kurulu Mutant Mod 3.4.0.7
 
 **26. Çağırma eşyası kaybedince gitmez** · Eternity + Masochist
 
@@ -204,7 +204,7 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Geceyi, biyomu veya etkinliği beklersin.
 - **Burada:** `Mutant`, `Deviantt` ve `Abominationn`'ın sattığı çağırıcılar koşul aramaz, saati de ayarlar. Boss yaşarken başka düşman doğmaz.
 - **Yap:** Bir boss kesince gelen `Mutant`'tan satın al.
-- Kaynak: kurulu Mutant Mod 3.4.0.3
+- Kaynak: kurulu Mutant Mod 3.4.0.7
 
 **28. Bedava temel güç** · Eternity + Masochist · 🔇 kolay kaçar
 
@@ -218,14 +218,14 @@ Terraria'yı biliyorsan önce burayı oku. Liste en çok can yakandan en aza do�
 - **Vanilla:** Mermi harcanır.
 - **Burada:** Hardmode'da 3996 ve üstü mermi ya da atılan silah harcanmaz.
 - **Yap:** Kullandığın mermiden dört yığın yap, bir daha uğraşma.
-- Kaynak: kurulu Mutant Mod 3.4.0.3
+- Kaynak: kurulu Mutant Mod 3.4.0.7
 
 **30. Kasmayı kısaltan küçük kurallar** · Her zorluk · 🔇 kolay kaçar
 
 - **Vanilla:** Biyom kurar, NPC taşır, balık görevi için gün beklersin.
 - **Burada:** Çeşme yanındaki alanı kendi biyomu sayar. Böcek ağı köylü NPC'yi yakalar. Angler görevi anında yenilenir. Bilgi eşyaları `Piggy Bank`'te de çalışır. Banner'dan nadir eşya üretilir.
 - **Yap:** Kasmaya başlamadan Mutant Mod ayarlarına bir kez göz at.
-- Kaynak: kurulu Mutant Mod 3.4.0.3
+- Kaynak: kurulu Mutant Mod 3.4.0.7
 <!-- /MOTOR -->
 
 ---
@@ -368,8 +368,8 @@ Bir kez kullanılır ve kalıcıdır. `Deer Sinew`, `Concentrated Rainbow Matter
 | `Arcane Crystal` | Her zorluk | `Mana Crystal`'ı Shimmer'a at | Mana daha erken ve daha hızlı dolar. | Magic oynuyorsan yap. Kaynak: tModLoader.dll |
 | `Galaxy Pearl` | Her zorluk | `Pink Pearl`'ü Shimmer'a at | +0.03 şans. | Etkisi küçük, inci çıkarsa bas. Kaynak: tModLoader.dll |
 | `Rabies Vaccine` | Eternity + Masochist | `Cave Bat` ve `Giant Bat` (%5) | `Feral Bite`'a kalıcı bağışıklık. | Düşünce bas. Bir kez kullanınca artık düşmez. Kaynak: [UpdatesPlayer.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/7d8653d009d03c83a36133ddb79130ef495935e7/Core/ModPlayers/UpdatesPlayer.cs) |
-| `Mutant's Discount Card` | Eternity + Masochist | Wall of Flesh çantası | `Mutant` NPC'nin fiyatları %20 düşer. | Alışverişten önce bas. Kaynak: kurulu Mutant Mod 3.4.0.3 |
-| `Mutant's Credit Card` | Eternity + Masochist | Duke Fishron çantası | `Mutant` NPC'nin fiyatları %30 daha düşer, öbür kartla birlikte %50. | Alışverişten önce bas. Kaynak: kurulu Mutant Mod 3.4.0.3 |
+| `Mutant's Discount Card` | Eternity + Masochist | Wall of Flesh çantası | `Mutant` NPC'nin fiyatları %20 düşer. | Alışverişten önce bas. Kaynak: kurulu Mutant Mod 3.4.0.7 |
+| `Mutant's Credit Card` | Eternity + Masochist | Duke Fishron çantası | `Mutant` NPC'nin fiyatları %30 daha düşer, öbür kartla birlikte %50. | Alışverişten önce bas. Kaynak: kurulu Mutant Mod 3.4.0.7 |
 | `Torch God's Favor` | Her zorluk | Yeraltında 100'den çok meşale yakınca başlayan olay | Koyduğun meşale biyomun meşalesine döner, şansın düşmez. | Bas. Kaynak: tModLoader.dll |
 | `Ambrosia` | Her zorluk | Herhangi bir meyveyi Shimmer'a at | Kazma ve blok koyma %5 hızlanır. | Bas, bir meyveye mal olur. Kaynak: tModLoader.dll |
 | `Gummy Worm` | Her zorluk | `Gold Worm`'u Shimmer'a at | +3 balıkçılık gücü. | Balık tutacaksan bas. Kaynak: tModLoader.dll |
@@ -382,8 +382,8 @@ Bir kez kullanılır ve kalıcıdır. `Deer Sinew`, `Concentrated Rainbow Matter
 
 | Eşya | Zorluk | Nereden | Ne yapar | Karar |
 | :--- | :--- | :--- | :--- | :--- |
-| `Death Fruit` | Her zorluk | Mutant Mod (kaynağı DOĞRULANMADI) | Maksimum canını düşürür: önce `Life Fruit`'ları, sonra `Life Crystal`'ları, sonra 20'şer can geri alır. | **Basma.** Kendini zorlamak isteyenler içindir. `Life Fruit`'ların silindiyse yeniden toplaman gerekir. Kaynak: kurulu Mutant Mod 3.4.0.3 |
-| `Koha Crystal` | Her zorluk | Mutant Mod (kaynağı DOĞRULANMADI) | Bastığın `Mana Crystal`'ları geri alır, maksimum manan düşer. | **Basma.** Kaynak: kurulu Mutant Mod 3.4.0.3 |
+| `Death Fruit` | Her zorluk | Mutant Mod (kaynağı DOĞRULANMADI) | Maksimum canını düşürür: önce `Life Fruit`'ları, sonra `Life Crystal`'ları, sonra 20'şer can geri alır. | **Basma.** Kendini zorlamak isteyenler içindir. `Life Fruit`'ların silindiyse yeniden toplaman gerekir. Kaynak: kurulu Mutant Mod 3.4.0.7 |
+| `Koha Crystal` | Her zorluk | Mutant Mod (kaynağı DOĞRULANMADI) | Bastığın `Mana Crystal`'ları geri alır, maksimum manan düşer. | **Basma.** Kaynak: kurulu Mutant Mod 3.4.0.7 |
 <!-- /MOTOR -->
 
 ---
@@ -414,7 +414,7 @@ Kaynak: [Wiki: Weapons](https://fargosmods.wiki.gg/wiki/Eternity_Mode/General_Ch
   - **`Phantasm` / `Nebula Arcanum` & `Blaze`:** Hasar **`-%20`** (`0.8x`).
   - **`Stardust Dragon Staff`:** Hasar **`-%33`** (`0.67x`) · **`Last Prism`:** Hasar **`-%25`** (`0.75x`).
   - **`Razorpine`:** Hasar **`-%30`** (`0.7x`) · **`Morning Star` / `Spectre Staff` / `Xeno Staff`:** Hasar **`-%30`** (`0.7x`).
-  - **`Starfury` / `Phoenix Blaster`:** Hasar **`-%20`** · **`Molten Fury`:** Hasar **`-%25`** · **`Vampire Knives`:** Lifesteal `1/2`–`1/3`.
+  - **`Starfury` / `Phoenix Blaster`:** Hasar **`-%20`** · **`Molten Fury`:** Hasar **`-%15`** · **`Boomstick`:** Hız **`-%20`** (ikisi de 2.0.0.17) · **`Vampire Knives`:** Lifesteal `1/2`–`1/3`.
 - **2.0'da NERFİ KALDIRILAN / BUFF'LANANLAR:**
   - **`Demon Scythe`:** Eski Evil Boss öncesi -%40 nerfi **KALDIRILDI!** Pre-HM'de tam güçte S-Tier!
   - **`Snowman Cannon`:** Eski -%30 hız nerfi **KALDIRILDI!**

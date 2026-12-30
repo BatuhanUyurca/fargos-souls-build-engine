@@ -9,6 +9,7 @@ TAHMİN: `near`/`far` tehlike dereceleri, silah menzil sınıfları ve ceza kats
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import score_builds as sb
@@ -187,6 +188,7 @@ BOSS_AFTER: Dict[int, List[str]] = {
     24: ["[E]**Al:** `Chalice of the Moon` (envanterde de çalışır) ve 150 `Luminite`.",
          "**İlk iş:** 25 `Luminite Bar` ile `Luminite Omniforge`. Force'lar ve sınıf Soul'ları burada yapılır.",
          "**Yap:** kendi sınıfının Soul'u ve `Colossus Soul`; sütun zırhını da burada tamamla.",
+         "**Yap:** `Miss Drakovi's Fishing Pole` (Champion'ların çoğunda Ranger'ın en iyi silahı): `Golden Fishing Rod` + `Obsidian Swordfish` + `Toxikarp` + `Crystal Serpent` + `Zephyr Fish` + 200 `Bone` + 30 `Soul of Night` + 5 `Luminite Bar`, `Luminite Omniforge`'da. Malzemesi bol balık tutma ister; `Zephyr Fish` çıkmazsa `Celebration Mk2` yakın sonuç verir.",
          "[E]**Yap:** `Mark of the Master`. `Chalice of the Moon` tarifte harcanır ama etkisi kalır.",
          "**Sıradaki, 8 Champion:** `Ancient Manipulator`'da `Sigil of Champions` yap. Hangi biyomda kullanırsan oranın Champion'ı gelir."],
     25: ["**Al:** ağaç Enchantment'ları.", "**Yap:** eksik kalan varsa tekrar kes, sonra `Force of Timber`.",
@@ -218,8 +220,9 @@ BOSS_AFTER: Dict[int, List[str]] = {
          "**Yap:** `Styx Armor` ve sınıfının Post-Abom silahı.",
          "[E]**Bil:** `Zenith`'in vuruş hızı cezası artık -%70 değil -%50.",
          "**Sıradaki, Mutant:** aynı arenayı kullan, önce saldırıları öğrenmek için dene."],
-    35: ["**Al:** `Eternal Energy`. İki son tarif de 30'ar tane ister.",
+    35: ["**Al:** `Eternal Energy`. `Soul of Eternity` 30, `Eternal Armor` 36, son silahlar 15 ya da 30 tane ister.",
          "[E]**Yap:** `Soul of Eternity`: `Soul of the Universe` + `Soul of Dimensions` + `Soul of Terraria` + `Soul of the Master` + 30 `Eternal Energy`, `Crucible of the Cosmos`'ta.",
+         "[E]**Yap:** `Eternal Armor`: `Nekomi`, `Gaia` ve `Styx` zırhlarının karşılık gelen parçaları + 36 `Eternal Energy`. Ölünce 2 dakikada bir tam canla diriltir.",
          "[E]**Yap:** istersen `Styx Gazer`: 30 `Eternal Energy` + 30 `Abominable Energy` + 30 `Deviating Energy` + `Broken Hilt` + `Anabasis Cell`.",
          "**Sonra:** oyun bitti. Eternity'de bitirdiysen sıradaki hedef Masochist."],
 }
@@ -240,7 +243,8 @@ def rate(cand: sb.CandidateBuild, armor: str, boss: sb.BossProfile, diff_key: st
     near, far, _ = BOSS_PLAY[boss.index]
     weapons, _ = sb.parse_primary_weapons(cand.weapons)
     reaches = [sb.WEAPON_REACH[w] for w in weapons]
-    homing = max(float(sb.WEAPON_DB[w].get("homing", 0.0)) for w in weapons)  # type: ignore[arg-type]
+    # a yoyo follows the cursor, so it needs aim
+    homing = max(0.0 if w in sb.YOYO_GAIN else float(sb.WEAPON_DB[w].get("homing", 0.0)) for w in weapons)  # type: ignore[arg-type]
     mode = 1.0 if diff_key in ("eternity", "masochist") else 0.6  # taktikler Eternity davranışına dayanır
     reach = min(reaches)
     score, why = 5.0, []
@@ -264,6 +268,63 @@ def rate(cand: sb.CandidateBuild, armor: str, boss: sb.BossProfile, diff_key: st
         score -= 1.0 if hits_to_die < 3.0 else 0.5
         why.append(f"~{hits_to_die:.0f} vuruşta ölürsün")
     return {"score": max(1.0, round(score * 2) / 2), "why": why, "reach": REACH_TEXT[reach]}
+
+
+# (boss, zorluk): kaçmakta zorlanan için zırh ve aksesuarlar; silahlar sınıfın kendi build'inden gelir, puanı motor hesaplar.
+# Zırh Melee'nin olduğu için sınıf araması onu öbür sınıflarda denemez.
+TANK_GEAR = {
+    (35, "masochist"): ("Solar Flare Armor", {
+        "`Soul of Dimensions` yoksa": ["Flight Mastery Soul", "Colossus Soul", "Soul of Terraria", "Soul of the Master", "Worm Scarf", "Star Veil", "Celestial Shell", "Soul of the Universe"],
+        "`Soul of Dimensions` varsa": ["Soul of Dimensions", "Soul of Terraria", "Soul of the Master", "Colossus Soul", "Worm Scarf", "Devilshield", "Celestial Shell", "Soul of the Universe"],
+    }),
+}
+
+
+def tank(boss: sb.BossProfile, diff_key: str) -> Optional[Dict[str, object]]:
+    if (boss.index, diff_key) not in TANK_GEAR:
+        return None
+    armor, sets = TANK_GEAR[boss.index, diff_key]
+    classes = {}
+    for c in sb.build_five_class_candidates(boss, diff_key):
+        rows = [max((sb.evaluate_v3(c, boss, diff_key, rf, equipped_accessories=accs, override_armor=armor, mount=None)
+                     for rf in sb._reforge_pool(c, diff_key)), key=lambda x: float(x["raw_score"])) for accs in sets.values()]  # type: ignore[arg-type]
+        classes[c.class_key] = {"weapons": c.weapons, "support": c.support_weapons, "results": [
+            {"reforge": r["reforge"], "score": r["score"], "dmgTaken": r["dmg_taken"], "dps": round(float(r["effective_dps"]))} for r in rows]}  # type: ignore[arg-type]
+    return {"armor": armor, "sets": [{"label": k, "accessories": v} for k, v in sets.items()], "classes": classes}
+
+
+# Mutant kesildikten sonraki eşyalarla Mutant'ı tekrar kesmek için. Yan slotların toplamı 1-2 puan, o yüzden bütün sınıflara tek liste.
+END_GEAR = {
+    (35, "eternity"): ["Colossus Soul", "Worm Scarf", "Devilshield", "Celestial Shell", "Avenger Emblem", "Destroyer Emblem", "Soul of Eternity"],
+    (35, "masochist"): ["Colossus Soul", "Worm Scarf", "Devilshield", "Celestial Shell", "Avenger Emblem", "Destroyer Emblem", "Mark of the Master", "Soul of Eternity"],
+}
+END_WEAPONS = {  # silah: (sınıf, nasıl kullanılır, tarifteki Eternal Energy)
+    "Phantasmal Leash of Cthulhu": ("melee", "sol tuşu basılı tutup çevir, bossun dibinde dur: çevirirken hasarı 50 katına çıkar", 15),
+    "The Penetrator": ("melee", "sol tık, orta mesafeden kılıç", 30),
+    "Slime Rain": ("melee", "tepeden yağar, bossun altında dur", 15),
+    "Sparkling Love": ("melee", "sol tık, balta döner ve güdümlü kalpler saçar", 30),
+    "Styx Gazer": ("melee", "sol tık, etrafında dönen tırpanlar", 30),
+    "The Biggest Sting": ("ranged", "uzaktan ateş et, dart ister", 15),
+    "The Guardian": ("magic", "güdümlü, fırlat ve kaç", 15),
+    "Sparkling Love - Summon": ("summoner", "sağ tık, hedefi kendi bulur", 30),
+}
+
+
+def endgame(boss: sb.BossProfile, diff_key: str) -> Optional[Dict[str, object]]:
+    if (boss.index, diff_key) not in END_GEAR:
+        return None
+    accs = END_GEAR[boss.index, diff_key]
+    classes: Dict[str, List[Dict[str, object]]] = {}
+    cands = {c.class_key: c for c in sb.build_five_class_candidates(boss, diff_key)}
+    for weapon, (cls, how, _) in END_WEAPONS.items():
+        c = replace(cands[cls], weapons=f"`{weapon}`")
+        r = max((sb.evaluate_v3(c, boss, diff_key, rf, equipped_accessories=accs, override_armor="Eternal Armor", mount=None)
+                 for rf in sb._reforge_pool(c, diff_key)), key=lambda x: float(x["raw_score"]))  # type: ignore[arg-type]
+        classes.setdefault(cls, []).append({"weapon": weapon, "how": how, "reforge": r["reforge"], "score": r["score"], "dmgTaken": r["dmg_taken"], "dps": round(float(r["effective_dps"]), -4)})  # type: ignore[arg-type]
+    for rows in classes.values():
+        rows.sort(key=lambda r: -float(r["score"]))  # type: ignore[arg-type]
+    classes["mixed"] = [rows[0] for rows in classes.values()]
+    return {"armor": "Eternal Armor", "accessories": accs, "classes": classes}
 
 
 def easiest(rows: Sequence[Tuple[str, float, float]]) -> Optional[str]:

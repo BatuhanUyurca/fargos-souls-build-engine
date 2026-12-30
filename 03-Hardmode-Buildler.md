@@ -24,15 +24,15 @@
 <!-- MOTOR:build 12 -->
 **Eternity #1: Cursed Flames Mage** (Magic) · `80.7` puan · `Warding` · ~870 DPS · ~38 sn
 
-≈ **Yakın seçenekler:** Karma, Melee, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.0/5` · uzaktan vurur · bu boss uzakta duranı zorlar, nişan ister
 - **Silah:** `Cursed Flames` · **destek:** `Pirate Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Adamantite Helmet` + `Adamantite Breastplate` + `Adamantite Leggings`
 - **Aksesuarlar (6):** `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Star Veil`, `Supreme Deathbringer Fairy`, `Bee Enchantment`, `Ankh Shield`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-5.8` puan).
-- Karma (`80.3` · kolaylık `3.5`): `Fetid Baghnakhs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
-- Melee (`78.9` · kolaylık `4.0`): `Chain Guillotines` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-4.9` puan).
+- Melee (`80.3` · kolaylık `3.5`): `Fetid Baghnakhs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
+- Karma (`78.9` · kolaylık `4.0`): `Chain Guillotines` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
 - Ranged (`78.6` · kolaylık `4.0`): `Titanium Repeater` (`Holy Arrows`) + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Helmet` + `Adamantite Breastplate` + `Adamantite Leggings`
 - Summoner (`75.6` · kolaylık `4.0`): `Firecracker` + `Overgrown Key`, `Queen Spider Staff`, `Golden Shower` · `Titanium Mask` + `Forbidden Robes` + `Frost Leggings`
 - **Masochist #1:** Cursed Flames Mage (`77.8` · `Warding`): `Cursed Flames` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · **`Adamantite Helmet` + `Adamantite Breastplate` + `Adamantite Leggings`** · `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Bee Enchantment`, `Biotonic`, `Ankh Shield`, `Star Veil`
@@ -71,16 +71,16 @@
 <!-- MOTOR:build 13 -->
 **Eternity #1: Cursed Flames Mage** (Magic) · `74.5` puan · `Armored` · ~996 DPS · ~50 sn
 
-≈ **Yakın seçenekler:** Ranged, Karma, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `3.5/5` · uzaktan vurur · bu boss uzakta duranı zorlar, nişan ister
 - **Silah:** `Cursed Flames` · **destek:** `Spider Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Palladium Armor`
 - **Aksesuarlar (6):** `Gelic Wings`, `Zephyrus Boots`, `Star Veil`, `Supreme Deathbringer Fairy`, `Biotonic`, `Jungle Enchantment`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-8.5` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-7.7` puan).
+- Melee (`72.9` · kolaylık `3.0`): `Fetid Baghnakhs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
+- Karma (`72.9` · kolaylık `3.5`): `Meteor Staff` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Palladium Armor`
 - Ranged (`72.4` · kolaylık `3.5`): `Titanium Repeater` (`Holy Arrows`) + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Palladium Armor`
-- Karma (`72.1` · kolaylık `3.5`): `Bananarang` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
-- Melee (`72.1` · kolaylık `3.5`): `Chain Guillotines` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
 - Summoner (`70.1` · kolaylık `3.5`): `Firecracker` + `Overgrown Key`, `Queen Spider Staff`, `Golden Shower` · `Spider Armor`
 - **Masochist #1:** Cursed Flames Mage (`69.6` · `Armored`): `Cursed Flames` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · **`Palladium Armor`** · `Gelic Wings`, `Zephyrus Boots`, `Jungle Enchantment`, `Biotonic`, `Supreme Deathbringer Fairy`, `Star Veil`, `Worm Scarf`
 - **Expert #1:** Daedalus Stormbow Ranger (`76.5` · `Warding`): `Daedalus Stormbow` (`Holy Arrows`) + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · **`Frost Armor`** · `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Shield of Cthulhu`, `Bee Enchantment`, `Star Veil`, `Ankh Shield`
@@ -122,16 +122,16 @@
 <!-- MOTOR:build 14 -->
 **Eternity #1: Naval Rustrifle Ranger** (Ranged) · `62.8` puan · `Armored` · ~678 DPS · ~177 sn
 
-≈ **Yakın seçenekler:** Magic, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Magic, Karma, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
 - **Silah:** `Naval Rustrifle` (`Ichor Bullets`) · **destek:** `Pirate Staff`, `Queen Spider Staff`
 - **Zırh:** `Frost Armor`
 - **Aksesuarlar (6):** `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Ankh Shield`, `Bee Enchantment`, `Star Veil`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-6.5` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-5.2` puan).
 - Magic (`61.9` · kolaylık `4.5`): `Cursed Flames` + `Pirate Staff`, `Queen Spider Staff` · `Adamantite Helmet` + `Adamantite Breastplate` + `Adamantite Leggings`
 - Karma (`61.1` · kolaylık `4.5`): `Daedalus Stormbow` (`Holy Arrows`) + `Pirate Staff`, `Queen Spider Staff` · `Frost Armor`
-- Melee (`59.9` · kolaylık `4.5`): `Chain Guillotines` + `Pirate Staff`, `Queen Spider Staff` · `Adamantite Armor`
+- Melee (`61.0` · kolaylık `4.0`): `Vineslinger` + `Pirate Staff`, `Queen Spider Staff` · `Adamantite Armor`
 - Summoner (`51.8` · kolaylık `4.0`): `Firecracker` + `Overgrown Key`, `Queen Spider Staff` · `Spider Armor`
 - **Masochist #1:** Naval Rustrifle Ranger (`60.3` · `Warding`): `Naval Rustrifle` (`Ichor Bullets`) + `Pirate Staff`, `Queen Spider Staff` · **`Titanium Mask` + `Frost Breastplate` + `Orichalcum Leggings`** · `Gelic Wings`, `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Biotonic`, `Jungle Enchantment`, `Star Veil`, `Dread Shell`
 - **Expert #1:** Daedalus Stormbow Ranger (`68.5` · `Warding`): `Daedalus Stormbow` (`Holy Arrows`) + `Pirate Staff`, `Queen Spider Staff` · **`Frost Armor`** · `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Shield of Cthulhu`, `Bee Enchantment`, `Star Veil`, `Ankh Shield`
@@ -163,10 +163,10 @@
 - **Silah:** `Naval Rustrifle` (`Ichor Bullets`) · **destek:** `Pirate Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Squire's Great Helm` + `Huntress's Jerkin` + `Squire's Greaves`
 - **Aksesuarlar (6):** `Gelic Wings`, `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Ankh Shield`, `Monk Enchantment`, `Star Veil`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-7.9` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-6.5` puan).
 - Magic (`76.9` · kolaylık `4.5`): `Cursed Flames` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire's Great Helm` + `Squire's Plating` + `Apprentice's Trousers`
 - Karma (`76.6` · kolaylık `4.5`): `Phantom Phoenix` (`Holy Arrows`) + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire Armor`
-- Melee (`76.1` · kolaylık `4.5`): `Light Discs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
+- Melee (`76.0` · kolaylık `4.5`): `Light Discs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire Armor`
 - Summoner (`74.0` · kolaylık `4.0`): `Voltaic Chain` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire Armor`
 - **Masochist #1:** Naval Rustrifle Ranger (`73.0` · `Armored`): `Naval Rustrifle` (`Ichor Bullets`) + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · **`Squire's Great Helm` + `Huntress's Jerkin` + `Squire's Greaves`** · `Gelic Wings`, `Zephyrus Boots`, `Monk Enchantment`, `Supreme Deathbringer Fairy`, `Biotonic`, `Star Veil`, `Worm Scarf`
 - **Expert #1:** Naval Rustrifle Ranger (`80.2` · `Menacing`): `Naval Rustrifle` (`Ichor Bullets`) + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · **`Squire's Great Helm` + `Huntress's Jerkin` + `Squire's Greaves`** · `Frozen Wings`, `Zephyrus Boots`, `Adamantite Enchantment`, `Monk Enchantment`, `Star Veil`, `Ankh Shield`
@@ -245,7 +245,7 @@
 - **Silah:** `Rainbow Rod` · **destek:** `Spider Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Squire's Great Helm` + `Squire's Plating` + `Apprentice's Trousers`
 - **Aksesuarlar (6):** `Butterfly Wings`, `Aeolus Boots`, `Supreme Deathbringer Fairy`, `Star Veil`, `Pure Heart`, `Biotonic`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-10.3` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-8.3` puan).
 - Ranged (`74.8` · kolaylık `3.5`): `Chlorophyte Shotbow` (`Holy Arrows`) + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire's Great Helm` + `Huntress's Jerkin` + `Squire's Greaves`
 - Karma (`73.6` · kolaylık `3.5`): `Venom Staff` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire Armor`
 - Melee (`73.5` · kolaylık `3.5`): `The Baron's Tusk` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
@@ -291,7 +291,7 @@
 - **Silah:** `Crystalline Congregation` · **destek:** `Expixive Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - **Aksesuarlar (6):** `Flame Wings`, `Aeolus Boots`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Biotonic`, `Star Veil`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-6.6` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-5.4` puan).
 - Ranged (`65.1` · kolaylık `4.5`): `Chlorophyte Shotbow` (`Holy Arrows`) + `Expixive Staff`, `Queen Spider Staff`, `Golden Shower` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - Karma (`64.9` · kolaylık `4.5`): `Rainbow Rod` + `Expixive Staff`, `Queen Spider Staff`, `Golden Shower` · `Turtle Armor`
 - Melee (`64.4` · kolaylık `5.0`): `Twinrangs` + `Expixive Staff`, `Queen Spider Staff`, `Golden Shower` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
@@ -334,20 +334,20 @@
 <!-- MOTOR:build 19 -->
 **Eternity #1: Scourge of the Corruptor Melee** (Melee) · `73.0` puan · `Warding` · ~1967 DPS · ~82 sn
 
-≈ **Yakın seçenekler:** Magic, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Karma, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `5.0/5` · uzaktan vurur
 - **Silah:** `Scourge of the Corruptor` · **destek:** `Deadly Sphere Staff`, `Queen Spider Staff`
 - **Zırh:** `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - **Aksesuarlar (6):** `Spooky Wings`, `Star Veil`, `Reinforced Plating`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Biotonic`
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Ancient Horn` (`-4.3` puan). Bu bossa yakınken uçan binekten düşersin, yalnız yürüyen binek işe yarar.
+- Karma (`70.7` · kolaylık `4.5`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - Magic (`70.6` · kolaylık `4.5`): `Razorpine` + `Deadly Sphere Staff`, `Queen Spider Staff` · `Hallowed Hood` + `Hallowed Plate Mail` + `Hallowed Greaves`
-- Karma (`70.6` · kolaylık `4.5`): `The Eye of Cthulhu` + `Deadly Sphere Staff`, `Queen Spider Staff` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - Ranged (`69.5` · kolaylık `4.5`): `Stake Launcher` (`Stakes`) + `Deadly Sphere Staff`, `Queen Spider Staff` · `Squire's Great Helm` + `Shroomite Breastplate` + `Squire's Greaves`
 - Summoner (`67.1` · kolaylık `4.0`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff` · `Spooky Armor`
 - **Masochist #1:** Scourge of the Corruptor Melee (`73.6` · `Warding`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Queen Spider Staff` · **`Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Supreme Deathbringer Fairy`, `Reinforced Plating`, `Pure Heart`, `Biotonic`, `Star Veil`
-- **Expert #1:** Terra Blade + Deadly Sphere Hibrit (`76.5` · `Warding`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Hallowed Mask` + `Monk's Shirt` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Fire Gauntlet`, `Ankh Shield`, `Star Veil`, `Berserker's Glove`
-- **Classic #1:** Terra Blade + Deadly Sphere Hibrit (`78.4` · `Menacing`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Hallowed Mask` + `Monk's Shirt` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Fire Gauntlet`, `Ankh Shield`, `Star Veil`
+- **Expert #1:** Terra Blade Melee (`76.5` · `Warding`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Hallowed Mask` + `Monk's Shirt` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Fire Gauntlet`, `Ankh Shield`, `Star Veil`, `Berserker's Glove`
+- **Classic #1:** Terra Blade Melee (`78.4` · `Menacing`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Hallowed Mask` + `Monk's Shirt` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Fire Gauntlet`, `Ankh Shield`, `Star Veil`
 
 **Taktik (Eternity):**
 
@@ -384,20 +384,20 @@
 ### Boss Öncesi En OP Build
 
 <!-- MOTOR:build 20 -->
-**Eternity #1: Laser Machinegun Mage** (Magic) · `85.1` puan · `Menacing` · ~2768 DPS · ~27 sn
+**Eternity #1: Influx Waver Melee** (Melee) · `85.8` puan · `Menacing` · ~2828 DPS · ~26 sn
 
-≈ **Yakın seçenekler:** Melee, Karma, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Magic, Karma, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
-- **Silah:** `Laser Machinegun` · **destek:** `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower`
-- **Zırh:** `Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`
-- **Aksesuarlar (6):** `Spooky Wings`, `Biotonic`, `Supreme Deathbringer Fairy`, `Shinobi Infiltrator Enchantment`, `Pure Heart`, `Star Veil`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Witch's Broom` (`-1.0` puan).
-- Melee (`84.4` · kolaylık `4.5`): `Influx Waver` + `Deadly Sphere Staff`, `Flameburst Staff`, `Golden Shower` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
-- Karma (`83.7` · kolaylık `5.0`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Flameburst Staff`, `Golden Shower` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
+- **Silah:** `Influx Waver` · **destek:** `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower`
+- **Zırh:** `Valhalla Knight Armor`
+- **Aksesuarlar (6):** `Spooky Wings`, `Star Veil`, `Biotonic`, `Supreme Deathbringer Fairy`, `Shinobi Infiltrator Enchantment`, `Pure Heart`
+- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Witch's Broom` (`-0.4` puan).
+- Magic (`85.4` · kolaylık `4.5`): `Laser Machinegun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · `Dark Artist's Hat` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`
+- Karma (`85.3` · kolaylık `5.0`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · `Valhalla Knight Armor`
 - Ranged (`83.5` · kolaylık `4.5`): `Stynger` (`Stynger Bolts`) + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · `Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Red Riding Leggings`
 - Summoner (`80.3` · kolaylık `4.0`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · `Spooky Armor`
-- **Masochist #1:** Laser Machinegun Mage (`84.4` · `Warding`): `Laser Machinegun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Spooky Wings`, `Master Ninja Gear`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Biotonic`, `Star Veil`, `Sparkling Adoration`
+- **Masochist #1:** Influx Waver Melee (`85.4` · `Warding`): `Influx Waver` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Valhalla Knight Armor`** · `Spooky Wings`, `Master Ninja Gear`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Sparkling Adoration`, `Biotonic`, `Star Veil`
 - **Expert #1:** Laser Machinegun Mage (`83.4` · `Warding`): `Laser Machinegun` + `Deadly Sphere Staff`, `Flameburst Staff`, `Golden Shower` · **`Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Spooky Wings`, `Valhalla Knight Enchantment`, `Ankh Shield`, `Celestial Shell`, `Star Veil`, `Adamantite Enchantment` · binek `Witch's Broom`
 - **Classic #1:** Laser Machinegun Mage (`83.5` · `Menacing`): `Laser Machinegun` + `Deadly Sphere Staff`, `Flameburst Staff`, `Golden Shower` · **`Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Spooky Wings`, `Valhalla Knight Enchantment`, `Ankh Shield`, `Adamantite Enchantment`, `Star Veil` · binek `Cosmic Car Key`
 
@@ -434,16 +434,16 @@
 ### Boss Öncesi En OP Build
 
 <!-- MOTOR:build 21 -->
-**Eternity #1: Influx Waver Melee** (Melee) · `73.7` puan · `Armored` · ~2211 DPS · ~65 sn
+**Eternity #1: Influx Waver Melee** (Melee) · `74.4` puan · `Armored` · ~2413 DPS · ~59 sn
 
 ≈ **Yakın seçenekler:** Karma, Magic, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
 - **Silah:** `Influx Waver` · **destek:** `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath`
-- **Zırh:** `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
+- **Zırh:** `Valhalla Knight's Helm` + `Squire's Plating` + `Valhalla Knight's Greaves`
 - **Aksesuarlar (6):** `Betsy's Wings`, `Master Ninja Gear`, `Supreme Deathbringer Fairy`, `Star Veil`, `Pure Heart`, `Biotonic`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Witch's Broom` (`-4.4` puan).
-- Karma (`73.0` · kolaylık `5.0`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Witch's Broom` (`-3.5` puan).
+- Karma (`73.7` · kolaylık `5.0`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight's Helm` + `Squire's Plating` + `Valhalla Knight's Greaves`
 - Magic (`72.0` · kolaylık `4.5`): `Laser Machinegun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Dark Artist Armor`
 - Ranged (`71.7` · kolaylık `4.5`): `Xenopopper` (`Ichor Bullets`) + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight's Helm` + `Red Riding Dress` + `Valhalla Knight's Greaves`
 - Summoner (`66.5` · kolaylık `3.5`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
@@ -481,19 +481,19 @@
 ### Boss Öncesi En OP Build
 
 <!-- MOTOR:build 22 -->
-**Eternity #1: Bubble Gun Mage** (Magic) · `81.8` puan · `Armored` · ~3103 DPS · ~41 sn
+**Eternity #1: Bubble Gun Mage** (Magic) · `81.9` puan · `Armored` · ~3201 DPS · ~40 sn
 
-≈ **Yakın seçenekler:** Ranged, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
 - **Silah:** `Bubble Gun` · **destek:** `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath`
 - **Zırh:** `Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`
-- **Aksesuarlar (6):** `Mutant Antibodies`, `Devilshield`, `Supreme Deathbringer Fairy`, `Star Veil`, `Biotonic`, `Pure Heart`
-- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+1.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`79.5` · kolaylık `4.5`): `Tsunami` (`Holy Arrows`) + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Red Riding Leggings`
-- Melee (`79.2` · kolaylık `4.5`): `Influx Waver` + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Hallowed Mask` + `Valhalla Knight's Breastplate` + `Valhalla Knight's Greaves`
-- Karma (`77.1` · kolaylık `5.0`): `Flairon` + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Hallowed Mask` + `Valhalla Knight's Breastplate` + `Valhalla Knight's Greaves`
-- Summoner (`71.9` · kolaylık `4.0`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
+- **Aksesuarlar (6):** `Mutant Antibodies`, `Brain of Confusion`, `Supreme Deathbringer Fairy`, `Star Veil`, `Biotonic`, `Pure Heart`
+- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+2.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`79.7` · kolaylık `4.5`): `Influx Waver` + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
+- Ranged (`79.7` · kolaylık `4.5`): `Tsunami` (`Holy Arrows`) + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Red Riding Leggings`
+- Karma (`77.9` · kolaylık `5.0`): `Flairon` + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
+- Summoner (`72.9` · kolaylık `4.0`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
 - **Masochist #1:** Bubble Gun Mage (`79.2` · `Armored`): `Bubble Gun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Squire's Great Helm` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Mutant Antibodies`, `Pure Heart`, `Supreme Deathbringer Fairy`, `Star Veil`, `Biotonic`, `Brain of Confusion`, `Devilshield` · binek `Shrimpy Truffle`
 - **Expert #1:** Bubble Gun Mage (`79.5` · `Warding/Menacing`): `Bubble Gun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Fishron Wings`, `Valhalla Knight Enchantment`, `Star Veil`, `Ankh Shield`, `Devilshield`, `Celestial Shell` · binek `Witch's Broom`
 - **Classic #1:** Bubble Gun Mage (`79.9` · `Menacing`): `Bubble Gun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Fishron Wings`, `Master Ninja Gear`, `Ankh Shield`, `Star Veil`, `Adamantite Enchantment`
@@ -529,20 +529,20 @@
 ### Boss Öncesi En OP Build
 
 <!-- MOTOR:build 23 -->
-**Eternity #1: Bubble Gun Mage** (Magic) · `74.8` puan · `Armored` · ~3311 DPS · ~34 sn
+**Eternity #1: Bubble Gun Mage** (Magic) · `75.5` puan · `Armored` · ~3564 DPS · ~31 sn
 
-≈ **Yakın seçenekler:** Ranged, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Ranged, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
 - **Silah:** `Bubble Gun` · **destek:** `Terraprisma`, `Flameburst Staff`
 - **Zırh:** `Spectre Mask` + `Beetle Shell` + `Dark Artist's Leggings`
-- **Aksesuarlar (6):** `Mutant Antibodies`, `Biotonic`, `Reinforced Plating`, `Pure Heart`, `Precision Seal`, `Star Veil`
-- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+3.2` puan). Sütun saldırısı değerse binekten düşersin. `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`73.4` · kolaylık `4.5`): `Tsunami` (`Holy Arrows`) + `Terraprisma`, `Flameburst Staff` · `Valhalla Knight's Helm` + `Red Riding Dress` + `Valhalla Knight's Greaves`
-- Melee (`72.6` · kolaylık `4.5`): `Influx Waver` + `Terraprisma`, `Flameburst Staff` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
-- Karma (`71.3` · kolaylık `4.0`): `Starlight` + `Terraprisma`, `Flameburst Staff` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
-- Summoner (`68.9` · kolaylık `4.0`): `Kaleidoscope` + `Terraprisma`, `Queen Spider Staff` · `Spooky Armor`
-- **Masochist #1:** Bubble Gun Mage (`69.9` · `Armored`): `Bubble Gun` + `Terraprisma`, `Flameburst Staff` · **`Spectre Mask` + `Dark Artist's Robes` + `Dark Artist's Leggings`** · `Empress Wings`, `Star Veil`, `Pure Heart`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Master Ninja Gear`
+- **Aksesuarlar (6):** `Mutant Antibodies`, `Biotonic`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Precision Seal`, `Star Veil`
+- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+4.0` puan). Sütun saldırısı değerse binekten düşersin. `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`74.0` · kolaylık `4.5`): `Influx Waver` + `Terraprisma`, `Flameburst Staff` · `Hallowed Mask` + `Beetle Shell` + `Valhalla Knight's Greaves`
+- Ranged (`73.9` · kolaylık `4.5`): `Tsunami` (`Holy Arrows`) + `Terraprisma`, `Flameburst Staff` · `Red Riding Armor`
+- Karma (`73.4` · kolaylık `4.5`): `Stellar Tune` + `Terraprisma`, `Flameburst Staff` · `Beetle Armor`
+- Summoner (`69.6` · kolaylık `4.0`): `Kaleidoscope` + `Terraprisma`, `Queen Spider Staff` · `Spooky Armor`
+- **Masochist #1:** Bubble Gun Mage (`70.7` · `Armored`): `Bubble Gun` + `Terraprisma`, `Flameburst Staff` · **`Spectre Mask` + `Beetle Shell` + `Dark Artist's Leggings`** · `Mutant Antibodies`, `Star Veil`, `Reinforced Plating`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Devilshield` · binek `Shrimpy Truffle`
 - **Expert #1:** Bubble Gun Mage (`81.7` · `Menacing`): `Bubble Gun` + `Terraprisma`, `Flameburst Staff` · **`Dark Artist Armor`** · `Empress Wings`, `Master Ninja Gear`, `Ankh Shield`, `Star Veil`, `Devilshield`, `Adamantite Enchantment`
 - **Classic #1:** Bubble Gun Mage (`83.1` · `Menacing`): `Bubble Gun` + `Terraprisma`, `Flameburst Staff` · **`Dark Artist Armor`** · `Empress Wings`, `Shinobi Infiltrator Enchantment`, `Ankh Shield`, `Adamantite Enchantment`, `Star Veil`
 
@@ -579,21 +579,21 @@
 ### Boss Öncesi En OP Multiclass Build
 
 <!-- MOTOR:build 24 -->
-**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `63.1` puan · `Armored` · ~5874 DPS · ~80 sn
+**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `62.6` puan · `Armored` · ~8588 DPS · ~54 sn
 
 ≈ **Yakın seçenekler:** Ranged, Magic, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `3.0/5` · orta menzil · biraz yaklaşman gerekir, 4 silah arasında geçiş
-- **En rahat:** Flairon Melee (Melee) · kolaylık `5.0/5` · `60.7` puan
-- **Silah:** `Flairon` + `Phantasm` (`Holy Arrows`) + `Bubble Gun` + `Kaleidoscope` · **destek:** `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath`
-- **Zırh:** `Beetle Armor`
-- **Aksesuarlar (7):** `Mutant Antibodies`, `Pure Heart`, `Star Veil`, `Precision Seal`, `Sparkling Adoration`, `Supreme Deathbringer Fairy`, `Spectre Enchantment`
-- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+0.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- **Kolaylık:** `2.0/5` · orta menzil · biraz yaklaşman gerekir, 4 silah arasında geçiş, nişan ister, ~5 vuruşta ölürsün
+- **En rahat:** Bubble Gun Mage (Magic) · kolaylık `4.5/5` · `62.4` puan
+- **Silah:** `Influx Waver` + `Phantasm` (`Holy Arrows`) + `Bubble Gun` + `Kaleidoscope` · **destek:** `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath`
+- **Zırh:** `Gaia Offense Armor`
+- **Aksesuarlar (7):** `Empress Wings`, `Pure Heart`, `Star Veil`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Shinobi Infiltrator Enchantment`
+- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`+0.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
 - Ranged (`62.5` · kolaylık `4.0`): `Phantasm` (`Holy Arrows`) + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Magic (`62.4` · kolaylık `4.5`): `Bubble Gun` + `Stardust Dragon Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Spectre Mask` + `Gaia Plate` + `Dark Artist's Leggings`
-- Melee (`60.7` · kolaylık `5.0`): `Flairon` + `Stardust Dragon Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Hallowed Mask` + `Gaia Plate` + `Valhalla Knight's Greaves`
+- Melee (`60.7` · kolaylık `4.5`): `Influx Waver` + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Shinobi Infiltrator's Helmet` + `Gaia Plate` + `Valhalla Knight's Greaves`
 - Summoner (`55.1` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Spooky Armor`
-- **Masochist #1:** 4 Sınıf Rotasyonu (`57.4` · `Armored`): `Flairon` + `Phantasm` (`Holy Arrows`) + `Bubble Gun` + `Kaleidoscope` + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Gaia Offense Armor`** · `Spooky Wings`, `Pure Heart`, `Star Veil`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Worm Scarf`, `Shinobi Infiltrator Enchantment` · **En rahat:** Flairon Melee
+- **Masochist #1:** 4 Sınıf Rotasyonu (`57.4` · `Armored`): `Influx Waver` + `Phantasm` (`Holy Arrows`) + `Bubble Gun` + `Kaleidoscope` + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Gaia Offense Armor`** · `Spooky Wings`, `Pure Heart`, `Star Veil`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Worm Scarf`, `Shinobi Infiltrator Enchantment` · **En rahat:** Bubble Gun Mage
 - **Expert #1:** Phantasm Ranger (`74.5` · `Menacing`): `Phantasm` (`Holy Arrows`) + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Gaia Armor`** · `Empress Wings`, `Master Ninja Gear`, `Ankh Shield`, `Devilshield`, `Worm Scarf`, `Star Veil` · **En rahat:** Flairon Melee
 - **Classic #1:** Phantasm Ranger (`79.8` · `Menacing`): `Phantasm` (`Holy Arrows`) + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Gaia Offense Armor`** · `Empress Wings`, `Master Ninja Gear`, `Ankh Shield`, `Star Veil`, `Adamantite Enchantment`
 
@@ -607,6 +607,7 @@
 - **Al:** `Chalice of the Moon` (envanterde de çalışır) ve 150 `Luminite`.
 - **İlk iş:** 25 `Luminite Bar` ile `Luminite Omniforge`. Force'lar ve sınıf Soul'ları burada yapılır.
 - **Yap:** kendi sınıfının Soul'u ve `Colossus Soul`; sütun zırhını da burada tamamla.
+- **Yap:** `Miss Drakovi's Fishing Pole` (Champion'ların çoğunda Ranger'ın en iyi silahı): `Golden Fishing Rod` + `Obsidian Swordfish` + `Toxikarp` + `Crystal Serpent` + `Zephyr Fish` + 200 `Bone` + 30 `Soul of Night` + 5 `Luminite Bar`, `Luminite Omniforge`'da. Malzemesi bol balık tutma ister; `Zephyr Fish` çıkmazsa `Celebration Mk2` yakın sonuç verir.
 - **Yap:** `Mark of the Master`. `Chalice of the Moon` tarifte harcanır ama etkisi kalır.
 - **Sıradaki, 8 Champion:** `Ancient Manipulator`'da `Sigil of Champions` yap. Hangi biyomda kullanırsan oranın Champion'ı gelir.
 <!-- /MOTOR -->

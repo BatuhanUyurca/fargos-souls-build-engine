@@ -3,6 +3,7 @@
 
   const DATA = window.GUIDE_DATA;
   const SPRITES = window.SPRITES || {};
+  const WEAPON_AMMO = (DATA && DATA.weaponAmmo) || {}; // weapon -> the ammo its score assumes
 
   if (!DATA || !Array.isArray(DATA.bosses)) {
     document.body.innerHTML =
@@ -205,7 +206,7 @@
       .replace(/'/g, '&#39;');
   }
 
-  function renderTactics(boss, diff) {
+  function renderTactics(boss, diff, classKey) {
     const easy = boss.easiest && boss.easiest[diff] && boss.builds.find((b) => b.name === boss.easiest[diff]);
     let html = '<section class="glass-card card-tactics"><h3 class="card-title">🧭 Nasıl Oynanır</h3><ul class="sw-list">';
     (boss.tactics || []).forEach((t) => {
@@ -216,6 +217,27 @@
       html +=
         '<p class="easy-pick"><strong>🌿 En rahat build:</strong> ' + escHtml(easy.name) +
         ' (' + easy.scores[diff].total.toFixed(1) + ' puan, kolaylık ' + easy.ease[diff].score.toFixed(1) + '/5)</p>';
+    }
+    const tank = boss.tank && boss.tank[diff];
+    if (tank) {
+      const own = tank.classes[classKey];
+      html += '<div class="easy-pick"><strong>🛡️ Kaçmakta zorlanıyorsan (' + escHtml(CLASS_META[classKey].label) + '):</strong> ' +
+        formatRichText(own.weapons + ', `' + tank.armor + '`, yanında ' + own.support + '. Zırhın hasar bonusu yalnız Melee silahlara işler, dayanıklılık için giyilir.') +
+        '<ul class="sw-list">' + tank.sets.map((s, i) => {
+          const r = own.results[i];
+          return '<li>' + formatRichText('**' + s.label + '** (' + r.reforge + '): ' + s.accessories.map((n) => '`' + n + '`').join(', ')) +
+            '<br>' + r.score.toFixed(1) + ' puan · vuruş başına ' + r.dmgTaken + ' hasar · ' + r.dps.toLocaleString('tr-TR') + ' DPS</li>';
+        }).join('') + '</ul></div>';
+    }
+    const end = boss.endgame && boss.endgame[diff];
+    if (end) {
+      html += '<div class="easy-pick"><strong>🏆 Mutant’ı kestikten sonra (' + escHtml(CLASS_META[classKey].label) + '):</strong> ' +
+        formatRichText('`' + end.armor + '` + ' + end.accessories.map((n) => '`' + n + '`').join(', ') + '. ' +
+          (classKey === 'mixed' ? 'Silahlar: her sınıfın en iyisi.' : 'Silahlar, puan sırasıyla:')) +
+        '<ul class="sw-list">' + end.classes[classKey].map((r) =>
+          '<li>' + formatRichText('`' + r.weapon + '` (' + r.reforge + '): ' + r.how) +
+          '<br>' + r.score.toFixed(1) + ' puan · vuruş başına ' + r.dmgTaken + ' hasar · ~' + r.dps.toLocaleString('tr-TR') + ' DPS (tahmin)</li>'
+        ).join('') + '</ul></div>';
     }
     return html + '</section>';
   }
@@ -238,7 +260,7 @@
 
   function getWikiUrl(name, forceSource) {
     const src = forceSource || (SPRITES[name] && SPRITES[name].source) || 'terraria';
-    const slug = encodeURIComponent(String(name || '').replace(/ /g, '_'));
+    const slug = encodeURIComponent(String(name || '').split(' - ')[0].replace(/ /g, '_')); // "Item - Mode" shares one page
     if (src === 'fargo') {
       return 'https://fargosmods.wiki.gg/wiki/' + slug;
     }
@@ -1039,6 +1061,14 @@
     return html;
   }
 
+  // The ammo a weapon needs; `old`: the weapon it replaces
+  function ammoText(name, old) {
+    const [ammo, before] = [WEAPON_AMMO[name], WEAPON_AMMO[old]];
+    if (ammo === before) return ammo ? 'Mermi: ' + ammo : '';
+    if (!ammo) return old && before ? 'Mermi gerekmez (önce: ' + before + ')' : '';
+    return old ? 'Mermiyi de değiştir: ' + (before || 'yok') + ' → ' + ammo : 'Mermi: ' + ammo;
+  }
+
   function renderSwapAdvice(swap) {
     if (!swap.advice) return '<p class="swap-msg">Öneri hesaplanıyor…</p>';
     if (swap.advice === 'error') return '<p class="swap-msg neg">Öneri hesaplanamadı.</p>';
@@ -1055,8 +1085,9 @@
         : s.key === 'mount'
         ? (s.new ? item(s.new) + ' bineğine bin' : item(s.old) + ' bineğinden in')
         : s.old ? item(s.old) + ' çıkar' + (s.new ? ', yerine ' + item(s.new) + ' tak' : ', slot boş kalsın') : 'Boş slota ' + item(s.new) + ' tak';
+      const ammo = s.key === 'weapons' ? ammoText(s.new, s.old) : '';
       const offered = s.slot < 0 && s.key !== 'mount' ? '' : s.new;
-      return '<li>' + text + (s.idle ? ' (kanat, bot ve normal dash binekteyken çalışmaz)' : '') +
+      return '<li>' + text + (ammo ? ' <span class="swap-ammo">' + escHtml(ammo) + '</span>' : '') + (s.idle ? ' (kanat, bot ve normal dash binekteyken çalışmaz)' : '') +
         ' <span class="custom-delta-badge ' + (gain < 0 ? 'neg' : 'pos') + '">' + (gain < 0 ? '' : '+') + gain.toFixed(1) + '</span>' +
         (offered ? ' <button type="button" class="swap-icon" data-swap-ban="' + escHtml(offered) + '" title="Bende yok, önerme" aria-label="' + escHtml(offered) + ' yasakla">🚫</button>' : '') + '</li>';
     }).join('');
@@ -1106,6 +1137,7 @@
         const count = swap.gear[slot.key].length;
         const locked = swap.locks.has(slot.key + ':' + i);
         const banned = state.banned.has(name);
+        const ammo = slot.key === 'weapons' ? ammoText(name, changed ? old : '') : '';
         html +=
           '<div class="swap-row' + (changed ? ' changed' : '') + (banned ? ' banned' : '') + '">' + renderSprite(name, slot.cat, 28) +
           '<label for="' + id + '">' + (slot.labels ? slot.labels[i] : slot.label + (count > 1 ? ' ' + (i + 1) : '')) + '</label>' +
@@ -1113,6 +1145,7 @@
           'autocomplete="off" spellcheck="false" value="' + escHtml(name || slot.empty) + '" />' +
           '<datalist id="' + id + '-list">' + [...(slot.empty ? [slot.empty] : []), ...names].map((n) => '<option value="' + escHtml(n) + '"></option>').join('') + '</datalist>' +
           (slot.key === 'accessories' && name ? reforgeSelect(i, swap.gear.reforges[i], swap.now.reforges[filled++], swap.now.reforgeOptions) : '') +
+          (ammo ? '<span class="swap-ammo">' + escHtml(ammo) + '</span>' : '') +
           (changed ? '<span class="swap-old">Önce: ' + escHtml(old || slot.empty) + '</span>' : '') + '</div>' +
           '<button type="button" class="swap-icon" data-swap-lock="' + slot.key + ':' + i + '" aria-pressed="' + locked + '" title="' + (locked ? 'Kilitli: öneri buna dokunmaz' : 'Kilitle: öneri buna dokunmasın') + '" aria-label="' + escHtml(name || slot.empty) + ' kilidi">' + (locked ? '🔒' : '🔓') + '</button>' +
           (name ? '<button type="button" class="swap-icon" data-swap-ban="' + escHtml(name) + '" title="Yasakla: yerine başkasını öner" aria-label="' + escHtml(name) + ' yasakla"' + (banned ? ' disabled' : '') + '>🚫</button>' : '<span></span>') + '</div>';
@@ -1228,7 +1261,7 @@
     html += '</article>';
 
     // 2. Tactics and the easiest build
-    html += renderTactics(boss, diff);
+    html += renderTactics(boss, diff, activeEntry.build.classKey);
 
     // 2b. Strengths vs Weaknesses
     html += '<div class="analysis-grid">';
@@ -1398,6 +1431,7 @@
             '<div class="alt-row-body">' +
             '<div class="alt-row-head">' +
             '<span class="alt-name">' + escHtml(alt.name) + '</span>' +
+            (WEAPON_AMMO[alt.name] ? '<span class="swap-ammo">Mermi: ' + escHtml(WEAPON_AMMO[alt.name]) + '</span>' : '') +
             '<span class="alt-delta' + (dVal >= 0 ? ' pos' : '') + '">' + dText + '</span>' +
             renderWikiLink(alt.name) +
             '</div>' +

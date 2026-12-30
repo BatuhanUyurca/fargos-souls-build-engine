@@ -208,6 +208,7 @@ WINGS_SET = {
     "Fairy/Frozen Wings", "Gelic/Frozen Wings", "Gelic/Butterfly Wings",
     "Butterfly/Flame Wings", "Steampunk/Spooky Wings", "Fishron/Empress Wings",
     "Empress/Fishron Wings", "Flight Mastery Soul", "Bee Enchantment", "Force of Life",
+    "Soul of Eternity", "Soul of Dimensions",  # KOD: DimensionSoul.cs has EquipType.Wings; LifeForce.cs CanAccessoryBeEquippedWith refuses two of them
 }
 
 MEGA_SOUL_CHILDREN = {
@@ -242,6 +243,7 @@ MEGA_SOUL_CHILDREN = {
         "Celestial Starboard", "Aeolus Boots", "Supersonic Soul",
         "Flight Mastery Soul", "Colossus Soul", "Empress Wings",
     },
+    "Soul of Eternity": {"Soul of the Universe", "Soul of Dimensions", "Soul of Terraria", "Soul of the Master"},
     "Soul of the Universe": {
         "Berserker's Soul", "Sniper's Soul", "Arch Wizard's Soul", "Conjurist's Soul",
     },
@@ -260,7 +262,9 @@ for _combo, _parts in {
     "Mark of the Master": ["Pumpking's Cape", "Ice Queen's Tiara", "Saucer Control Console"],
     "Biotonic": ["Freezing Lungs", "Squeaky Toy", "Nymph's Perfume", "Sands of Time", "Tim's Concoction"],
     "Lithospheric Lantern": ["Crystal Skull", "Dread Shell", "Wretched Pouch", "Wyvern Feather", "Runic Candle", "Security Wallet"],
-    "Supersonic Soul": ["Aeolus Boots", "Hallowed Pendant", "Master Ninja Gear", "Shield of Cthulhu", "Brain of Confusion", "Bundle of Horseshoe Balloons"],
+    "Supersonic Soul": ["Hermes Boots", "Flurry Boots", "Sailfish Boots", "Dunerider Boots", "Spectre Boots", "Lightning Boots", "Frostspark Boots",  # KOD: SupersonicSoul.cs sets accRunSpeed, plain boots add nothing
+                        "Aeolus Boots", "Hallowed Pendant", "Master Ninja Gear", "Shield of Cthulhu", "Brain of Confusion", "Bundle of Horseshoe Balloons",
+                        "Cloud in a Bottle", "Blizzard in a Bottle", "Sandstorm in a Bottle", "Tsunami in a Bottle", "Shiny Red Balloon"],
     "Colossus Soul": ["Devilshield", "Ankh Shield", "Worm Scarf", "Charm of Myths"],
     "Flight Mastery Soul": ["Soaring Insignia", "Celestial Starboard", "Fledgling Wings", "Flame Wings", "Frozen Wings", "Festive Wings", "Spooky Wings", "Betsy's Wings", "Fishron Wings", "Empress Wings"],
     "Cobalt Enchantment": ["Ancient Cobalt Enchantment"],
@@ -289,7 +293,7 @@ for _combo, _parts in {
     "Meteor Enchantment": ["Magiluminescence"],
 }.items():
     MEGA_SOUL_CHILDREN.setdefault(_combo, set()).update(_parts)
-for _ in range(4):  # a combo inside a combo brings its own ingredients (Force -> Enchantment -> Enchantment)
+for _ in range(5):  # a combo inside a combo brings its own ingredients (Force -> Enchantment -> Enchantment)
     for _parts in MEGA_SOUL_CHILDREN.values():
         _parts |= {g for c in _parts for g in MEGA_SOUL_CHILDREN.get(c, ())}
 
@@ -364,11 +368,17 @@ SUPPORT_ONLY_WEAPONS = set(DEBUFF_SUPPORT)  # minions and sentries are added bel
 #   et_dmg: verified 2.0 Eternity damage multiplier (EModeItemBalance.cs)
 #   et_spd: verified 2.0 Eternity speed multiplier (EModeItemBalance.cs)
 #   adam_ex: True if exempt from Adamantite Enchantment fire rate (1.4.4 swords, spears, whips, minions)
+#   no_prefix: True if the weapon cannot be reforged. No row counts its own reforge, so this one loses what the others would gain
 #   dot: True if the damage counted here is itself a debuff (halved on Champion of Life); ÖLÇÜM values hold direct hits only
 
 # Vanilla dmg/crit/use were read from tModLoader.dll (1.4.4.9). `use` is ticks per swing or volley.
 # For flails dmg is the thrown hit (2x base). For minions and held guns `use` is the hit interval (TAHMİN).
 WEAPON_DB: Dict[str, Dict[str, object]] = {
+    # Fargo weapons that were missing; hits per use: TAHMİN from the projectile code
+    "Acorn Hammer": {"dmg": 20, "use": 30, "proj": 0.7, "cls": "Melee", "adam_ex": True},  # KOD: SquirrelWorkshop/Items/AcornHammer.cs: a swing and a throw in ~83 ticks
+    "Sparkthrower": {"dmg": 12, "use": 12, "proj": 0.9, "cls": "Ranged", "pierce": 1.1},  # KOD: SquirrelWorkshop/Items/Sparkthrower.cs
+    "Soulpiercer": {"dmg": 30, "use": 50, "proj": 1.2, "cls": "Ranged", "pierce": 1.3, "adam_ex": True},  # KOD: CursedCoffin/SummoningMethod/Soulpiercer.cs; use 20 + reuseDelay 30
+    "Ghastlight": {"dmg": 12, "use": 48, "proj": 1.0, "cls": "Summon", "homing": 0.8, "adam_ex": True, "minion": True},  # KOD: CursedCoffin/SummoningMethod/SoulLight.cs; 25-35 ticks between dashes
     # v6: missing vanilla weapons
     "Flower of Fire": {"dmg": 48, "use": 16, "proj": 0.86, "cls": "Magic", "homing": 0.0, "pierce": 1.0, "mana": 12},  # ÖLÇÜM
     "Chain Guillotines": {"dmg": 59, "use": 14, "proj": 0.97, "cls": "Melee", "homing": 0.0, "pierce": 1.15},  # ÖLÇÜM
@@ -405,11 +415,11 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
     # Pre-Hardmode Ranged
     "Platinum/Gold Bow":       {"dmg": 13,  "use": 25, "proj": 1.0, "cls": "Ranged", "ammo": 10, "pierce": 1.45},
     "Demon/Tendon Bow":        {"dmg": 19,  "use": 30, "proj": 1.0, "cls": "Ranged", "ammo": 10, "pierce": 1.45},
-    "Boomstick": {"dmg": 14, "use": 40, "proj": 3.24, "cls": "Ranged", "ammo": 9, "pierce": 1.05},  # ÖLÇÜM
+    "Boomstick": {"dmg": 14, "use": 40, "proj": 3.24, "cls": "Ranged", "ammo": 9, "pierce": 1.05, "et_spd": 0.8},  # ÖLÇÜM; et_spd OYUN 2.0.0.17
     "Minishark": {"dmg": 6, "use": 8, "proj": 1.02, "cls": "Ranged", "ammo": 7, "pierce": 1.0},  # ÖLÇÜM
     "Musket": {"dmg": 31, "use": 32, "proj": 1.01, "cls": "Ranged", "ammo": 7, "et_spd": 0.75, "crit": 0.11},  # ÖLÇÜM
     "The Bee's Knees": {"dmg": 23, "use": 23, "proj": 2.29, "cls": "Ranged", "ammo": 5, "homing": 0.85, "pierce": 1.15},  # ÖLÇÜM
-    "Molten Fury": {"dmg": 31, "use": 22, "proj": 1.4, "cls": "Ranged", "ammo": 10, "pierce": 1.3, "et_dmg": 0.75},  # ÖLÇÜM
+    "Molten Fury": {"dmg": 31, "use": 22, "proj": 1.4, "cls": "Ranged", "ammo": 10, "pierce": 1.3, "et_dmg": 0.85},  # ÖLÇÜM; et_dmg OYUN 2.0.0.17
     "Phoenix Blaster": {"dmg": 30, "use": 14, "proj": 1.0, "cls": "Ranged", "ammo": 8, "et_dmg": 0.8},  # ÖLÇÜM
     "Hellwing Bow": {"dmg": 22, "use": 13, "proj": 1.2, "cls": "Ranged", "ammo": 5, "pierce": 1.55},  # ÖLÇÜM
     "Beenades": {"dmg": 12, "use": 15, "proj": 2.79, "cls": "Ranged", "homing": 0.8, "pierce": 1.3},  # ÖLÇÜM
@@ -477,6 +487,14 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
     "Stardust Dragon Staff": {"dmg": 40, "use": 16, "proj": 2.4, "cls": "Summon", "homing": 0.95, "pierce": 1.5, "et_dmg": 0.67, "adam_ex": True, "minion": True},  # TAHMİN proj
     "The Blender": {"dmg": 198, "use": 7, "proj": 1.5, "cls": "Melee", "homing": 0.5, "pierce": 1.55, "adam_ex": True},  # KOD: Items/Weapons/SwarmDrops/Blender.cs; TAHMİN proj/homing/pierce
     "Gemini Glaives": {"dmg": 300, "use": 60, "proj": 8.0, "cls": "Melee", "homing": 0.85, "pierce": 1.2},  # KOD: Items/Weapons/SwarmDrops/GeminiGlaives.cs; TAHMİN proj/homing/pierce
+    # POST-MUTANT, only in ease.END_GEAR. The hits are cautious TAHMİN: every one of them kills Mutant long before their error matters
+    "The Penetrator": {"dmg": 1700, "use": 16, "proj": 6.0, "cls": "Melee", "adam_ex": True},  # KOD: Items/Weapons/FinalUpgrades/Penetrator.cs, sol tık kılıç
+    "Phantasmal Leash of Cthulhu": {"dmg": 2800, "use": 20, "proj": 50.0, "cls": "Melee", "adam_ex": True},  # KOD: Items/Weapons/FinalUpgrades/PhantasmalLeashOfCthulhu.cs; PhantasmalFlail.cs: çevirirken hasar x50, 20 tick'te bir isabet
+    "Slime Rain": {"dmg": 6000, "use": 4, "proj": 0.4, "cls": "Melee"},  # KOD: Items/Weapons/FinalUpgrades/SlimeRain.cs; 5 top 1600 px genişliğe rastgele düşer
+    "Sparkling Love": {"dmg": 1700, "use": 60, "proj": 8.0, "cls": "Melee", "homing": 0.6},  # KOD: Items/Weapons/FinalUpgrades/SparklingLove.cs; balta dönmeden yenisi atılmaz
+    "Sparkling Love - Summon": {"dmg": 1700, "use": 66, "proj": 8.0, "cls": "Summon", "homing": 0.8, "mana": 100},  # KOD: Items/Weapons/FinalUpgrades/SparklingLove.cs sağ tık
+    "The Biggest Sting": {"dmg": 7744, "use": 6, "proj": 1.2, "cls": "Ranged", "ammo": 10},  # KOD: Items/Weapons/FinalUpgrades/TheBiggestSting.cs
+    "The Guardian": {"dmg": 1499, "use": 50, "proj": 15.0, "cls": "Magic", "homing": 0.9, "mana": 100},  # KOD: Items/Weapons/SwarmDrops/GuardianTome.cs; deler, 10 sn hedefin içinden geçip döner
     "Styx Gazer": {"dmg": 1700, "use": 22, "proj": 2.0, "cls": "Melee", "pierce": 1.55, "adam_ex": True},  # KOD stat, TAHMİN proj; POST-MUTANT, hiçbir adayda kullanılamaz
     "Staff of Unleashed Ocean": {"dmg": 240, "use": 58, "proj": 0.95, "cls": "Summon", "homing": 0.95, "apen": 400, "adam_ex": True, "minion": True},  # KOD: Patreon/DemonKing/StaffOfUnleashedOcean.cs; TAHMİN proj/homing/pierce
     # Support Minions / Sentries (used for free passive DPS + pure Summoner scaling)
@@ -677,6 +695,12 @@ WEAPON_DB: Dict[str, Dict[str, object]] = {
     "Prisma Regalia": {"dmg": 210, "use": 36, "proj": 1.2, "cls": "Melee", "homing": 0.1, "pierce": 1.3, "adam_ex": True},  # KOD: Items/Weapons/BossDrops/PrismaRegalia.cs; TAHMİN proj/homing/pierce
     "Hell Zone": {"dmg": 85, "use": 4, "proj": 1.5, "cls": "Ranged", "pierce": 1.5},  # KOD: Items/Weapons/SwarmDrops/HellZone.cs; TAHMİN proj/homing/pierce
     "Rockeater Launcher": {"dmg": 344, "use": 20, "proj": 1.6, "cls": "Ranged"},  # KOD: Items/Weapons/SwarmDrops/EaterLauncher.cs; TAHMİN proj/homing/pierce
+    # KOD: https://github.com/Fargowilta/FargowiltasSouls/blob/dev/Content/Patreon/Sasha/MissDrakovisFishingPole.cs, one item with four modes.
+    # ÖLÇÜM of its projectile code; "dmg" already holds the mode multipliers (0.7 / 0.65 / 0.45 / 0.3)
+    "Miss Drakovi's Fishing Pole - Melee": {"dmg": 280, "use": 15, "proj": 2.55, "cls": "Melee", "homing": 0.0, "no_prefix": True},
+    "Miss Drakovi's Fishing Pole - Ranged": {"dmg": 260, "use": 60, "proj": 11.6, "cls": "Ranged", "ammo": 9, "homing": 0.0, "no_prefix": True},  # 9 bullets + crystal shards
+    "Miss Drakovi's Fishing Pole - Magic": {"dmg": 180, "use": 25, "proj": 5.15, "cls": "Magic", "mana": 45, "homing": 0.0, "no_prefix": True},
+    "Miss Drakovi's Fishing Pole - Minion": {"dmg": 108, "use": 33.7, "proj": 1.0, "cls": "Summon", "homing": 0.0, "adam_ex": True, "minion": True, "no_prefix": True},
     "Big Brain Buster": {"dmg": 200, "use": 68, "proj": 0.9, "cls": "Summon", "homing": 0.6, "adam_ex": True, "minion": True},  # KOD: Items/Weapons/SwarmDrops/BigBrainBuster.cs; TAHMİN proj/homing/pierce
     "Slime Slinging Slasher": {"dmg": 845, "use": 33, "proj": 1.6, "cls": "Melee", "pierce": 1.45, "adam_ex": True},  # KOD: Items/Weapons/SwarmDrops/SlimeSlingingSlasher.cs; TAHMİN proj/homing/pierce
     "The Regurgitator": {"dmg": 130, "use": 10, "proj": 2.8, "cls": "Magic", "mana": 20, "homing": 0.3, "pierce": 1.45},  # KOD: Items/Weapons/SwarmDrops/Regurgitator.cs; TAHMİN proj/homing/pierce
@@ -746,7 +770,9 @@ ARMOR_DB: Dict[str, Dict[str, object]] = {
     "Gaia Offense Armor": {"def": 30, "dmg": 0.6, "crit": 0.33, "dr": -0.11, "minions": 2, "apen": 20, "hp": -50, "mobility": 0.6},  # KOD: Armor/Gaia/GaiaHelmet.cs:95-100; Gaia Armor set tuşuyla saldırı modunda
     "Stardust Armor": {"def": 38, "dmg": 0.66, "minions": 5, "sentries": 1, "cls": "Summon"},
     "Eridanus Armor": {"def": 70, "dmg": 0.35, "crit": 0.30, "dr": 0.04, "minions": 4, "effect_dps": 600, "rotation": {"dmg": 0.55, "crit": 0.20, "atk_spd": 0.30}},  # KOD; effect_dps (300 tabanlı minyon) TAHMİN
-    "Styx Armor": {"def": 75, "dmg": 0.55, "crit": 0.30, "dr": 0.04, "minions": 3, "effect_dps": 800},  # KOD; effect_dps TAHMİN; DR jetonları Anabasis Cell satırında
+    # EternalFlame/Core/Leggings.cs; revive: full HP every 120 s (FargoSoulsPlayer.cs PreKill), written for the HP Soul of Eternity gives
+    "Eternal Armor": {"def": 170, "dmg": 1.70, "crit": 0.70, "dr": 0.30, "atk_spd": 0.20, "atk_spd_Melee": 0.40, "hp": 200, "regen": 7.0, "minions": 10, "sentries": 10, "revive": 4000.0, "effect_dps": 20000},  # KOD; effect_dps (900 ve 1700 tabanlı iki minyon) TAHMİN; POST-MUTANT
+    "Styx Armor": {"def": 75, "dmg": 0.55, "crit": 0.30, "dr": 0.04, "minions": 3, "regen": 1.6},  # KOD; her 125 bin hasara 12 can (StyxCrown.cs), jetonların yarısı cana gider: TAHMİN; bar dolunca set tuşu can yerine büyük saldırı yapar (~800 DPS), o sayılmaz; DR jetonları Anabasis Cell satırında
 }
 
 
@@ -802,6 +828,7 @@ ARMOR_SETS: Dict[str, Tuple[Tuple[str, ...], str, str]] = {
     "Squirreltech Armor": (("Squirreltech Helmet",), "Squirreltech Breastplate", "Squirreltech Greaves"),
     "Gaia Armor": (("Gaia Helmet",), "Gaia Plate", "Gaia Greaves"),
     "Eridanus Armor": (("Cosmic Hat",), "Cosmic Battleplate", "Cosmic Starstompers"),
+    "Eternal Armor": (("Eternal Flame",), "Eternal Core", "Eternal Leggings"),
     "Styx Armor": (("Styx Crown",), "Styx Chestplate", "Styx Leggings"),
     "Gaia Offense Armor": (("Gaia Helmet",), "Gaia Plate", "Gaia Greaves"),
 }
@@ -876,6 +903,7 @@ ARMOR_PIECES: Tuple[Dict[str, Dict[str, float]], ...] = (
         "Squirreltech Helmet": {"def": 2},
         "Gaia Helmet": {"def": 15, "dmg": 0.1, "crit": 0.06},
         "Cosmic Hat": {"def": 20, "dmg": 0.1, "crit": 0.05, "minions": 1, "sentries": 1},
+        "Eternal Flame": {"def": 50, "dmg": 0.5, "crit": 0.2, "minions": 10, "sentries": 10},
         "Styx Crown": {"def": 20, "dmg": 0.1, "crit": 0.1, "minions": 3, "sentries": 1},
         "Magic Hat": {"def": 2, "dmg_Magic": 0.06, "crit_Magic": 0.06},
     },
@@ -930,12 +958,14 @@ ARMOR_PIECES: Tuple[Dict[str, Dict[str, float]], ...] = (
         "Squirreltech Breastplate": {"def": 3},
         "Gaia Plate": {"def": 20, "dmg": 0.1, "crit": 0.06, "dr": 0.04, "minions": 2},
         "Cosmic Battleplate": {"def": 30, "dmg": 0.05, "crit": 0.1, "dr": 0.04},
+        "Eternal Core": {"def": 70, "dmg": 0.7, "crit": 0.3, "dr": 0.3, "hp": 200, "regen": 7.0},
         "Styx Chestplate": {"def": 35, "dmg": 0.15, "crit": 0.1, "dr": 0.04},
         "Mystic Robe": {"def": 2, "dmg_Magic": 0.06, "crit_Magic": 0.06},
         "Gi": {"def": 4, "dmg": 0.05, "crit": 0.05, "atk_spd_Melee": 0.1},
         "Flinx Fur Coat": {"def": 1, "minions": 1, "dmg_Summon": 0.05},
     },
     {  # legs
+        "Vagrant Curse": {"def": 3, "dmg_Magic": 0.05},  # KOD: Armor/VagrantCurse.cs; from Cursed Urns in the Underground Desert (CursedUrn.cs)
         "Platinum Greaves": {"def": 5},
         "Gladiator Leggings": {"def": 5},
         "Ninja Pants": {"def": 3, "crit": 0.03},
@@ -985,23 +1015,24 @@ ARMOR_PIECES: Tuple[Dict[str, Dict[str, float]], ...] = (
         "Squirreltech Greaves": {"def": 3},
         "Gaia Greaves": {"def": 15, "dmg": 0.1, "crit": 0.06},
         "Cosmic Starstompers": {"def": 20, "dmg": 0.05, "crit": 0.05},
+        "Eternal Leggings": {"def": 50, "dmg": 0.5, "crit": 0.2, "atk_spd_Melee": 0.4},
         "Styx Leggings": {"def": 20, "dmg": 0.1, "crit": 0.1},
     },
 )
 # Good single pieces that belong to no set above
-LOOSE_PIECE_GATES = {"Magic Hat": 1, "Mystic Robe": 1, "Gi": 1, "Flinx Fur Coat": 1}  # OYUN: Chest.SetupTravelShop; the coat is Snow biome crafting
+LOOSE_PIECE_GATES = {"Vagrant Curse": 1, "Magic Hat": 1, "Mystic Robe": 1, "Gi": 1, "Flinx Fur Coat": 1}  # OYUN: Chest.SetupTravelShop; the coat is Snow biome crafting
 PIECE_JOIN = " + "  # "Hallowed Mask + Squire's Plating + Squire's Greaves" is an armor name too, see armor_row
 
 
 # How far away a weapon still works: 0 only next to the boss, 1 middle, 2 far. Vanilla: ÖLÇÜM at 60/200/400 px, Fargo: TAHMİN
 WEAPON_REACH: Dict[str, int] = {w: reach for reach, ws in {
-    0: "Obsidian Swordfish|Copper Shortsword|Platinum Broadsword|Volcano|Terragrim|Blood Butcherer|Bee Keeper|Muramasa|Lucy the Axe|Breaker Blade|Fetid Baghnakhs|Sky Dragon's Fury|Splintering Chainsaw|Slime King's Slasher|Mantis Blade|Sisyphean Gauntlet|Jade Dragon|The Baron's Tusk|Slime Slinging Slasher|Blade of Grass|Light's Bane|Enchanted Sword|Ice Blade",
-    1: "Razorleaf Staff|Flower of Fire|Death Sickle|Ghastly Glaive|Chlorophyte Partisan|Seedler|Firecracker|Amazon|Ice Sickle|Mace|Leash of Cthulhu|The Rotted Fork|Sunfury|Night's Edge|Vilethorn|Demon Scythe|Snapthorn|Spinal Tap|Drippler Crippler|True Excalibur|The Dicer|Solar Eruption|Cool Whip|Durendal|Morning Star|Dark Harvest|Kaleidoscope|Zenith|Dragon's Breath|Gemini Glaives|Styx Gazer|Eyeleash|Dragon's Demise|Ball O' Hurt|The Meatball|Flamarang|Blue Moon|Cascade|Dao of Pow|Amarok|Hel-Fire|Yelets|Excalibur|Medusa Head|Paladin's Hammer|Flower Pow|The Horseman's Blade|Christmas Tree Sword|Starlight|Magnet Sphere|Leather Whip|Desert Eagle|Nekhakha|Lightning Glaive|Silver Skewer|Vineslinger|Decrepit Airstrike Remote|Destroyer Gun|Voltaic Chain|Tail Whip|The Destroyer Whip|Enchanted Lifeblade|Prisma Regalia|Destruction Cannon|Umbra Regalia|Beenades|Golem Fist",
-    2: "The Blender|Chain Guillotines|Titanium Repeater|Magic Dagger|Flower of Frost|Tome of Infinite Wisdom|Venom Staff|Nail Gun|Resonance Scepter|Xenopopper|Staff of Earth|Stellar Tune|Crimson Rod|Weather Pain|Celebration|Wasp Gun|Spectre Staff|Rainbow Gun|Terrarian|Flamethrower|Ice Boomerang|Starfury|Platinum/Gold Bow|Demon/Tendon Bow|Boomstick|Minishark|Musket|The Bee's Knees|Molten Fury|Phoenix Blaster|Hellwing Bow|Star Cannon|Diamond Staff|Space Gun|Water Bolt|Shadowflame Knife|Bananarang|True Night's Edge|Terra Blade|Influx Waver|Vampire Knives|Daybreak|Dart Rifle|Dart Rifle/Pistol|Onyx Blaster|Daedalus Stormbow|Megashark|Super Star Shooter|Chlorophyte Shotbow|Snowman Cannon|Chain Gun|Tsunami|Eventide|Vortex Beater|Phantasm|Sky Fracture|Crystal Serpent|Meteor Staff|Refractor Blaster|Razorpine|Blizzard Staff|Laser Machinegun|Razorblade Typhoon|Nebula Blaze|Nebula Arcanum|Star Wrath|S.D.M.G.|Last Prism|Lunar Flare|Twinrangs|The Big Sting|Nuke Fishron|Diffractor Blaster|The Undertaker|Handgun|Quad-Barrel Shotgun|Blowgun|Sandgun|Blood Rain Bow|Pew-matic Horn|Thunder Zapper|Ruby Staff|Emerald Staff|Gray Zapinator|Bee Gun|Magic Missile|Aqua Scepter|Book of Skulls|Flamelash|Sergeant United Shield|Light Discs|Clockwork Assault Rifle|Uzi|Shotgun|Gatligator|Hallowed Repeater|Phantom Phoenix|Laser Rifle|Life Drain|Cursed Flames|Crystal Storm|Frost Staff|Unholy Trident|Rainbow Rod|Magical Harp|The Eye of Cthulhu|Kraken|Scourge of the Corruptor|North Pole|Possessed Hatchet|Flying Dragon|Flairon|Venus Magnum|Tactical Shotgun|Sniper Rifle|Rocket Launcher|Stake Launcher|Candy Corn Rifle|Piranha Gun|Pulse Bow|Stynger|Electrosphere Launcher|Aerial Bane|Nettle Burst|Leaf Blower|Shadowbeam Staff|Inferno Fork|Toxic Flask|Bat Scepter|Heat Ray|Charged Blaster Cannon|Bubble Gun|Nightglow|Meowmere|Celebration Mk2|Acorn Cannon|Boreal Staff|Ommatophore Staff|Gilded Sceptre|Spirit Longbow|The Blastbiter|Bursting Bulb|Rocksong|Rolling Cactus Staff|Mahoguny|The Small Sting|The Bone Zone|Dark Tome|Flesh Hand|Captain's Handcannon|The Pirate Canon|Naval Rustrifle|Rose Tinted Visor|Crystalline Congregation|Lightslinger|The Rockslide|Runeflame Staff|Fish Stick|Hell Zone|Rockeater Launcher|The Regurgitator|Twilight Compendium|The Landslide",
+    0: "Phantasmal Leash of Cthulhu|Obsidian Swordfish|Copper Shortsword|Platinum Broadsword|Volcano|Terragrim|Blood Butcherer|Bee Keeper|Muramasa|Lucy the Axe|Breaker Blade|Fetid Baghnakhs|Sky Dragon's Fury|Splintering Chainsaw|Slime King's Slasher|Mantis Blade|Sisyphean Gauntlet|Jade Dragon|The Baron's Tusk|Slime Slinging Slasher|Blade of Grass|Light's Bane|Enchanted Sword|Ice Blade",
+    1: "The Penetrator|Slime Rain|Sparkling Love|Acorn Hammer|Sparkthrower|Razorleaf Staff|Flower of Fire|Death Sickle|Ghastly Glaive|Chlorophyte Partisan|Seedler|Firecracker|Amazon|Ice Sickle|Mace|Leash of Cthulhu|The Rotted Fork|Sunfury|Night's Edge|Vilethorn|Demon Scythe|Snapthorn|Spinal Tap|Drippler Crippler|True Excalibur|The Dicer|Solar Eruption|Cool Whip|Durendal|Morning Star|Dark Harvest|Kaleidoscope|Zenith|Dragon's Breath|Gemini Glaives|Styx Gazer|Eyeleash|Dragon's Demise|Ball O' Hurt|The Meatball|Flamarang|Blue Moon|Cascade|Dao of Pow|Amarok|Hel-Fire|Yelets|Excalibur|Medusa Head|Paladin's Hammer|Flower Pow|The Horseman's Blade|Christmas Tree Sword|Starlight|Magnet Sphere|Leather Whip|Desert Eagle|Nekhakha|Lightning Glaive|Silver Skewer|Vineslinger|Decrepit Airstrike Remote|Destroyer Gun|Voltaic Chain|Tail Whip|The Destroyer Whip|Enchanted Lifeblade|Prisma Regalia|Destruction Cannon|Umbra Regalia|Beenades|Golem Fist",
+    2: "Sparkling Love - Summon|The Biggest Sting|The Guardian|Soulpiercer|Miss Drakovi's Fishing Pole - Melee|Miss Drakovi's Fishing Pole - Ranged|Miss Drakovi's Fishing Pole - Magic|The Blender|Chain Guillotines|Titanium Repeater|Magic Dagger|Flower of Frost|Tome of Infinite Wisdom|Venom Staff|Nail Gun|Resonance Scepter|Xenopopper|Staff of Earth|Stellar Tune|Crimson Rod|Weather Pain|Celebration|Wasp Gun|Spectre Staff|Rainbow Gun|Terrarian|Flamethrower|Ice Boomerang|Starfury|Platinum/Gold Bow|Demon/Tendon Bow|Boomstick|Minishark|Musket|The Bee's Knees|Molten Fury|Phoenix Blaster|Hellwing Bow|Star Cannon|Diamond Staff|Space Gun|Water Bolt|Shadowflame Knife|Bananarang|True Night's Edge|Terra Blade|Influx Waver|Vampire Knives|Daybreak|Dart Rifle|Dart Rifle/Pistol|Onyx Blaster|Daedalus Stormbow|Megashark|Super Star Shooter|Chlorophyte Shotbow|Snowman Cannon|Chain Gun|Tsunami|Eventide|Vortex Beater|Phantasm|Sky Fracture|Crystal Serpent|Meteor Staff|Refractor Blaster|Razorpine|Blizzard Staff|Laser Machinegun|Razorblade Typhoon|Nebula Blaze|Nebula Arcanum|Star Wrath|S.D.M.G.|Last Prism|Lunar Flare|Twinrangs|The Big Sting|Nuke Fishron|Diffractor Blaster|The Undertaker|Handgun|Quad-Barrel Shotgun|Blowgun|Sandgun|Blood Rain Bow|Pew-matic Horn|Thunder Zapper|Ruby Staff|Emerald Staff|Gray Zapinator|Bee Gun|Magic Missile|Aqua Scepter|Book of Skulls|Flamelash|Sergeant United Shield|Light Discs|Clockwork Assault Rifle|Uzi|Shotgun|Gatligator|Hallowed Repeater|Phantom Phoenix|Laser Rifle|Life Drain|Cursed Flames|Crystal Storm|Frost Staff|Unholy Trident|Rainbow Rod|Magical Harp|The Eye of Cthulhu|Kraken|Scourge of the Corruptor|North Pole|Possessed Hatchet|Flying Dragon|Flairon|Venus Magnum|Tactical Shotgun|Sniper Rifle|Rocket Launcher|Stake Launcher|Candy Corn Rifle|Piranha Gun|Pulse Bow|Stynger|Electrosphere Launcher|Aerial Bane|Nettle Burst|Leaf Blower|Shadowbeam Staff|Inferno Fork|Toxic Flask|Bat Scepter|Heat Ray|Charged Blaster Cannon|Bubble Gun|Nightglow|Meowmere|Celebration Mk2|Acorn Cannon|Boreal Staff|Ommatophore Staff|Gilded Sceptre|Spirit Longbow|The Blastbiter|Bursting Bulb|Rocksong|Rolling Cactus Staff|Mahoguny|The Small Sting|The Bone Zone|Dark Tome|Flesh Hand|Captain's Handcannon|The Pirate Canon|Naval Rustrifle|Rose Tinted Visor|Crystalline Congregation|Lightslinger|The Rockslide|Runeflame Staff|Fish Stick|Hell Zone|Rockeater Launcher|The Regurgitator|Twilight Compendium|The Landslide",
 }.items() for w in ws.split("|")}
 # ÖLÇÜM at 1.5x speed. Vanilla melee speed only speeds up the swing; the mod's own attack speed shortens the use time.
 # NO_SPEED: the weapon stays out and hits on its own timer, so neither helps. Fargo yoyos: TAHMİN, same as vanilla ones
-NO_SPEED = set("Cascade|Amarok|Hel-Fire|Yelets|Kraken|The Eye of Cthulhu|Terrarian|The Dicer|The Blender|Mace|Ball O' Hurt|The Meatball|Blue Moon|Sunfury|Dao of Pow|Flower Pow|Drippler Crippler|Solar Eruption|Flairon|Golem Fist|Terragrim|Starlight|Sky Dragon's Fury".split("|"))
+NO_SPEED = set("Phantasmal Leash of Cthulhu|Cascade|Amarok|Hel-Fire|Yelets|Kraken|The Eye of Cthulhu|Terrarian|The Dicer|The Blender|Mace|Ball O' Hurt|The Meatball|Blue Moon|Sunfury|Dao of Pow|Flower Pow|Drippler Crippler|Solar Eruption|Flairon|Golem Fist|Terragrim|Starlight|Sky Dragon's Fury|Miss Drakovi's Fishing Pole - Melee|Miss Drakovi's Fishing Pole - Magic".split("|"))  # the pole's hits share a 7 tick cooldown: 1.5x speed gave only 1.1x
 NO_MELEE_SPEED = set("Chain Guillotines|Death Sickle|Ice Sickle|Seedler|Ice Boomerang|Flamarang|Bananarang|Light Discs|Paladin's Hammer|Possessed Hatchet|Sergeant United Shield|Shadowflame Knife|Vampire Knives|Scourge of the Corruptor|Daybreak|Starfury|Influx Waver|Christmas Tree Sword|Flying Dragon|Star Wrath|Meowmere|Zenith".split("|"))
 # ÖLÇÜM: hits with Yoyo Glove / Yoyo Bag, average of five distances. Two yoyos share one hit cooldown, so the gain is
 # mostly fewer misses and a longer string. Fargo yoyos: TAHMİN, same as Terrarian
@@ -1009,6 +1040,7 @@ YOYO_GAIN: Dict[str, Tuple[float, float]] = {
     "Cascade": (1.17, 1.31), "Amarok": (1.24, 1.76), "Hel-Fire": (1.13, 1.54), "Yelets": (1.05, 1.08), "Kraken": (1.06, 1.10),
     "The Eye of Cthulhu": (1.07, 1.08), "Terrarian": (1.04, 1.10), "The Dicer": (1.04, 1.10), "The Blender": (1.04, 1.10),
 }
+NO_PREFIX = (1.15, 0.05)  # OYUN: damage and crit that Godly, Legendary, Unreal and Mythical all give (their extra speed is left out)
 REACH_RISK = (1.25, 1.10, 1.0)  # TAHMİN: the closer you fight, the more often you are hit
 
 
@@ -1018,18 +1050,20 @@ WEAPON_AMMO: Dict[str, str] = {w: ammo for ammo, ws in {
     "Musket Balls": "Minishark|Musket",
     "Wooden Arrows": "The Bee's Knees|Hellwing Bow",
     "Meteor Shot": "Phoenix Blaster|The Undertaker|Handgun|Quad-Barrel Shotgun|Pew-matic Horn|Desert Eagle",
-    "Fallen Stars": "Star Cannon",
+    "Fallen Stars": "Star Cannon|Super Star Shooter",
     "Ichor Darts": "Dart Rifle|Dart Rifle/Pistol|The Big Sting",
     "Nails": "Nail Gun",
     "Ichor Bullets": "Xenopopper|Onyx Blaster|Venus Magnum|Tactical Shotgun|Sniper Rifle|Naval Rustrifle|Lightslinger",
     "Holy Arrows": "Titanium Repeater|Daedalus Stormbow|Chlorophyte Shotbow|Tsunami|Eventide|Phantasm|Hallowed Repeater|Phantom Phoenix|Pulse Bow|Aerial Bane",
-    "Crystal Bullets": "Megashark|Clockwork Assault Rifle|Uzi|Shotgun|Gatligator|Captain's Handcannon",
+    "Crystal Bullets": "Miss Drakovi's Fishing Pole - Ranged|Megashark|Clockwork Assault Rifle|Uzi|Shotgun|Gatligator|Captain's Handcannon",
     "Rocket III": "Snowman Cannon|Nuke Fishron|Rocket Launcher|Celebration|Electrosphere Launcher|Celebration Mk2",
     "Chlorophyte Bullets": "Chain Gun|Vortex Beater",
     "Luminite Bullets": "S.D.M.G.",
     "Poison Darts": "Blowgun|The Small Sting",
     "Sand Blocks": "Sandgun",
-    "Gel": "Flamethrower",
+    "Gel": "Sparkthrower|Flamethrower|Dragon's Breath|Dragon's Demise|Jade Dragon",
+    "Acorn": "Mahoguny|Acorn Cannon",
+    "Rocket I": "Rockeater Launcher",  # KOD EaterLauncher.cs: fires its own damage, so the rocket's does not count and the cheapest will do
     "Stakes": "Stake Launcher",
     "Candy Corn": "Candy Corn Rifle",
     "Stynger Bolts": "Stynger",
@@ -1208,9 +1242,17 @@ ACCESSORY_DB: Dict[str, Dict[str, object]] = {
     "Supersonic Soul": {"mobility": 4.5, "active_dash": 1.2, "dodge": 0.167, "iframe": 1.0, "debuff_imm": 0.15},  # KOD: Accessories/Souls/SupersonicSoul.cs:96-99, same
     "Flight Mastery Soul":       {"mobility": 5.2},
     "Soul of the Universe": {"dmg": 0.50, "crit": 0.25, "atk_spd": 0.25, "minions": 3, "yoyo": 2},
-    "Soul of Dimensions": {"def": 12, "hp": 100, "dr": 0.2, "regen": 2.0, "heal_mult": 0.33, "mobility": 5.8, "active_dash": 1.5, "dodge": 0.167, "iframe": 1.0, "debuff_imm": 0.9, "effect_dps": 20},  # KOD: Accessories/Souls/DimensionSoul.cs; ortalamalar TAHMİN
-    "Soul of Terraria": {"dmg": 0.2, "dr": 0.18, "regen": 2.0, "revive": 300.0, "heal_mult": 0.15, "overheal": 150.0, "atk_spd": 0.08, "adam_spd": 0.15, "crit": 0.03, "effect_dps": 2000},  # KOD: Accessories/Souls/TerrariaSoul.cs; ortalamalar TAHMİN
-    "Soul of the Master": {"dmg": 0.12, "crit": 0.24, "dr": 0.07, "hp": 50, "regen": 2.5, "mobility": 3.0, "precision": 1.0, "active_dash": 1.5, "debuff_imm": 0.95, "effect_dps": 1500, "atk_spd": 0.2},  # KOD: Accessories/Souls/MasochistSoul.cs:93-94,; ortalamalar TAHMİN
+    # DimensionSoul.cs runs FlightMasterySoul.AddEffects: its 5.2 mobility + DASH_MOBILITY 2.5 for the dash
+    "Soul of Dimensions": {"def": 12, "hp": 100, "dr": 0.2, "regen": 2.0, "heal_mult": 0.33, "mobility": 7.7, "active_dash": 1.5, "dodge": 0.167, "iframe": 1.0, "debuff_imm": 0.9, "effect_dps": 20},  # KOD: Accessories/Souls/DimensionSoul.cs; ortalamalar TAHMİN
+    # TerrariaSoul.cs runs every Force's UpdateAccessory: Earth 0.12 + Ambrosia 0.08 + GladiatorSpirit 0.10 DR, the dash of Death, the speed of Cosmos and Will.
+    # It replaces the Force attacks with Terra Bolts (effect_dps) and gives no wings; Nature's +20% damage comes from an attack it turns off.
+    "Soul of Terraria": {"dmg": 0.2, "dr": 0.30, "regen": 2.5, "lifesteal": 2.5, "mobility": 4.7, "active_dash": 1.2, "revive": 300.0, "heal_mult": 0.15, "overheal": 150.0, "atk_spd": 0.08, "adam_spd": 0.15, "crit": 0.03, "effect_dps": 2000},  # KOD: Accessories/Souls/TerrariaSoul.cs; ortalamalar TAHMİN
+    # 0.05 DR of its own + Reinforced Plating 0.04 + Deerclawps 0.03; Pure Heart's armor penetration, Squeaky Toy's dodge, Nymph's Perfume's healing
+    "Soul of the Master": {"dmg": 0.12, "crit": 0.24, "dr": 0.12, "def": 7, "apen": 14, "dodge": 0.1, "lifesteal": 1.0, "hp": 50, "regen": 2.5, "mobility": 3.0, "precision": 1.0, "active_dash": 1.5, "debuff_imm": 0.95, "effect_dps": 1500, "atk_spd": 0.2},  # KOD: Accessories/Souls/MasochistSoul.cs:93-94,; ortalamalar TAHMİN
+    # EternitySoul.cs: its own 100 def, 250% damage, 100% crit and speed, 20 minion and 10 sentry slots, max HP x5, 0.4 DR and 8 life regen;
+    # the rest is the Terraria and Master rows above plus the movement of Dimensions, with one dash
+    "Soul of Eternity": {"def": 107, "hp_mult": 5.0, "hp": 50, "dr": 0.82, "regen": 9.0, "heal_mult": 0.48, "dmg": 2.82, "crit": 1.27, "atk_spd": 1.28, "adam_spd": 0.15, "apen": 14, "minions": 20, "sentries": 10, "yoyo": 2,
+                         "mobility": 10.4, "active_dash": 1.5, "dodge": 0.267, "iframe": 1.0, "lifesteal": 3.5, "revive": 300.0, "overheal": 150.0, "precision": 1.0, "debuff_imm": 1.0, "effect_dps": 3520},  # KOD: Accessories/Souls/EternitySoul.cs; ortalamalar TAHMİN
     "Verdant Doomsayer Mask": {"regen": 1.5, "debuff_imm": 0.35, "effect_dps": 125},  # KOD: Accessories/Eternity/VerdantDoomsayerMask.cs
     "Mark of the Master": {"dmg": 0.08, "crit": 0.08, "dr": 0.05, "precision": 1.0, "active_dash": 0.9, "mobility": 1.6, "debuff_imm": 0.65, "effect_dps": 340},  # KOD: Accessories/Eternity/MarkoftheMaster.cs; ortalamalar TAHMİN
     "Lithospheric Lantern": {"debuff_imm": 0.30, "effect_dps": 60},
@@ -1325,13 +1367,14 @@ _GATES: Dict[int, str] = {
     34: "Force of Cosmos|Eridanus Armor",
     35: """Burning Desire|Anabasis Cell|Soul of the Universe|Soul of Dimensions|Soul of Terraria|Soul of the Master|Styx Armor
         |The Blender|Gemini Glaives|Dragon's Demise|Nuke Fishron|Diffractor Blaster|Omniscience Staff|Staff of Unleashed Ocean""",
-    36: "Styx Gazer|Soul of Eternity",  # post-Mutant: never usable in this guide's 35 fights
+    # post-Mutant: never in the 35 fights' own builds, only in ease.END_GEAR
+    36: "Styx Gazer|Soul of Eternity|Eternal Armor|The Penetrator|Phantasmal Leash of Cthulhu|Slime Rain|Sparkling Love|Sparkling Love - Summon|The Biggest Sting|The Guardian",
 }
 ITEM_MIN_BOSS: Dict[str, int] = {
     name.strip(): idx for idx, names in _GATES.items() for name in names.split("|")
 }
 for _idx, _names in {  # v5 additions
-    1: "Razorleaf Staff|Ice Blade|Terragrim|Amazon|Sandgun|Blood Rain Bow|Thunder Zapper|Ruby Staff|Emerald Staff|Slime Staff|Leather Whip|Silver Skewer|Death Bloom|Rolling Cactus Staff|Tail Whip|Ancient Cobalt Enchantment|Ash Wood Enchantment|Ebonwood Enchantment|Snow Enchantment|Iron Enchantment|Lead Enchantment|Palm Wood Enchantment|Rich Mahogany Enchantment|Shadewood Enchantment|Rain Enchantment|Crystal Skull|Eurus Socks|Nymph's Perfume|Squeaky Toy|Explorer Armor|Squirreltech Armor",
+    1: "Acorn Hammer|Sparkthrower|Soulpiercer|Ghastlight|Razorleaf Staff|Ice Blade|Terragrim|Amazon|Sandgun|Blood Rain Bow|Thunder Zapper|Ruby Staff|Emerald Staff|Slime Staff|Leather Whip|Silver Skewer|Death Bloom|Rolling Cactus Staff|Tail Whip|Ancient Cobalt Enchantment|Ash Wood Enchantment|Ebonwood Enchantment|Snow Enchantment|Iron Enchantment|Lead Enchantment|Palm Wood Enchantment|Rich Mahogany Enchantment|Shadewood Enchantment|Rain Enchantment|Crystal Skull|Eurus Socks|Nymph's Perfume|Squeaky Toy|Explorer Armor|Squirreltech Armor",
     2: "Splintering Chainsaw|Acorn Cannon|Boreal Staff|Dynamite Squirrel Staff",
     3: "Slime King's Slasher",
     4: "Light's Bane|Blood Butcherer|Ball O' Hurt|The Undertaker|Crimson Rod|Gray Zapinator|Ommatophore Staff|Organ Pile|Desert Eagle|Mantis Blade|Rocksong|Ancient Shadow Enchantment|Freezing Lungs|Bramblemage Armor",
@@ -1354,7 +1397,7 @@ for _idx, _names in {  # v5 additions
     22: "Flairon|Bubble Gun|Tempest Staff|Fish Stick",
     23: "Starlight|Nightglow|Prisma Regalia",
     24: "Celestial Rune",
-    25: "Terrarian|Meowmere|Celebration Mk2|Lunar Portal Staff|Rainbow Crystal Staff|Hell Zone|Rockeater Launcher|Big Brain Buster|Slime Slinging Slasher|The Regurgitator|Twilight Compendium|Leash of Cthulhu|The Big Sting|Nebula Enchantment|Solar Enchantment|Stardust Enchantment|Vortex Enchantment",
+    25: "Miss Drakovi's Fishing Pole - Melee|Miss Drakovi's Fishing Pole - Ranged|Miss Drakovi's Fishing Pole - Magic|Miss Drakovi's Fishing Pole - Minion|Terrarian|Meowmere|Celebration Mk2|Lunar Portal Staff|Rainbow Crystal Staff|Hell Zone|Rockeater Launcher|Big Brain Buster|Slime Slinging Slasher|The Regurgitator|Twilight Compendium|Leash of Cthulhu|The Big Sting|Nebula Enchantment|Solar Enchantment|Stardust Enchantment|Vortex Enchantment",
     34: "Cosmic Core",
     35: "The Destroyer Whip|Destruction Cannon|The Landslide|Umbra Regalia|The Blender|Gemini Glaives|Dragon's Demise|Nuke Fishron|Diffractor Blaster|Omniscience Staff|Staff of Unleashed Ocean",
 }.items():
@@ -1619,13 +1662,34 @@ PAD_POOL_FARGO = [
 ]
 
 
+# Plain stats a Soul's ingredient still adds next to that Soul; its other effects do not repeat.
+# KOD: the Souls add them straight to the player (ColossusSoul.cs, Devilshield.cs, ArchWizardsSoul.cs, BerserkerSoul.cs, SnipersSoul.cs,
+# ConjuristsSoul.cs, MarkoftheMaster.cs, PureHeart.cs, SpiderEnchant.cs) and nothing refuses the pair; vanilla accessories: OYUN
+STACKING_STATS: Dict[str, Tuple[str, ...]] = {
+    "Colossus Soul": ("def", "hp", "dr", "regen"), "Devilshield": ("def", "dr"), "Frozen Shield": ("def", "dr"), "Hero Shield": ("def",), "Ankh Shield": ("def",),
+    "Worm Scarf": ("dr",), "Charm of Myths": ("regen",), "Mark of the Master": ("dmg", "crit", "dr"), "Pure Heart": ("hp",), "Spider Enchantment": ("crit",),
+    "Arch Wizard's Soul": ("dmg", "crit"), "Berserker's Soul": ("dmg", "crit", "atk_spd"), "Sniper's Soul": ("dmg", "crit", "apen"), "Conjurist's Soul": ("dmg",),
+    "Celestial Emblem": ("dmg",), "Fire Gauntlet": ("dmg", "atk_spd"), "Recon Scope": ("dmg", "crit"), "Papyrus Scarab": ("dmg", "minions"),
+    "Pygmy Necklace": ("minions",), "Shark Tooth Necklace": ("apen",), "Stinger Necklace": ("apen",),
+}
+
+
 def _conflicts_mega(item: str, current: Sequence[str]) -> bool:
+    """An ingredient of a worn accessory may not be worn with it, unless plain stats of it still add up."""
     for mega, children in MEGA_SOUL_CHILDREN.items():
-        if mega in current and item in children:
+        if mega in current and item in children and item not in STACKING_STATS:
             return True
-        if item == mega and any(c in current for c in children):
+        if item == mega and any(c in current and c not in STACKING_STATS for c in children):
             return True
     return False
+
+
+def _accessory_row(acc: str, worn: Sequence[str]) -> Dict[str, object]:
+    """What the accessory adds: only its plain stats when something else worn already contains it."""
+    row = ACCESSORY_DB.get(acc, {})
+    if acc in STACKING_STATS and any(m in worn and acc in parts for m, parts in MEGA_SOUL_CHILDREN.items()):
+        return {k: v for k, v in row.items() if k == "cls" or k in STACKING_STATS[acc]}
+    return row
 
 
 WHIP_ITEMS = {n for n, w in WEAPON_DB.items() if w.get("whip")}
@@ -2103,6 +2167,7 @@ def aggregate_equipment_stats(
         "ichor": 0.0,
         "dmg_ammo": 0.0, "dmg_arrow": 0.0,  # only for arrows/bullets/rockets, only for arrows
         "hp_bonus": 0.0,
+        "hp_mult": 1.0,
         "regen": 0.0,
         "regen_loss": 0.0,  # negative regen: debuffs that stop healing do not remove it
         "lifesteal": 0.0,
@@ -2155,6 +2220,7 @@ def aggregate_equipment_stats(
             adata = armor_row(arm_key, weapon_cls)
             add(adata, ("def", "dr", "dmg", "crit", "atk_spd", "minions", "sentries", "regen", "lifesteal", "dodge", "mobility", "graze", "effect_dps", "apen"))
             stats["hp_bonus"] += float(adata.get("hp", 0.0))  # type: ignore[arg-type]
+            stats["revive"] = max(stats["revive"], float(adata.get("revive", 0.0)))  # type: ignore[arg-type]
             for k, v in adata.get("rotation", {}).items():  # type: ignore[union-attr]
                 stats[f"rot_{k}"] += float(v)
 
@@ -2176,7 +2242,7 @@ def aggregate_equipment_stats(
             stats["has_wizard_pair"] = 1.0
 
     for acc in acc_list:
-        adata = ACCESSORY_DB.get(acc)
+        adata = _accessory_row(acc, acc_list)
         if not adata:
             continue
         add(adata, ("def", "dr", "dmg", "crit", "atk_spd", "apen", "minions", "sentries", "regen",
@@ -2184,6 +2250,7 @@ def aggregate_equipment_stats(
                     "iframe", "debuff_imm", "precision", "active_dash", "effect_dps"))
         if "hp" in adata:
             stats["hp_bonus"] += float(adata["hp"])  # type: ignore[arg-type]
+        stats["hp_mult"] = max(stats["hp_mult"], float(adata.get("hp_mult", 1.0)))  # type: ignore[arg-type]
         stats["yoyo"] = max(stats["yoyo"], float(adata.get("yoyo", 0.0)))  # type: ignore[arg-type]
         if "revive" in adata:
             stats["revive"] = max(stats["revive"], float(adata["revive"]))  # type: ignore[arg-type]
@@ -2205,12 +2272,12 @@ def aggregate_equipment_stats(
                 else:
                     stats[wk] += float(wv)
 
-        alow = acc.lower()
+        alow = acc.lower() + (" soul of the master" if acc == "Soul of Eternity" else "")  # EternitySoul.cs runs MasochistSoul
         if "chalice of the moon" in alow or "mark of the master" in alow or "soul of the master" in alow:
             stats["has_chalice"] = 1.0
         if acc == "Anabasis Cell":
             stats["has_cheat_death"] = 1.0
-            if armor_name.replace("`", "").strip() == "Styx Armor":
+            if armor_name.replace("`", "").strip() in ("Styx Armor", PIECE_JOIN.join(armor_pieces("Styx Armor", "Melee"))):  # the swap panel names the pieces
                 stats["dr"] += 0.12  # KOD: en çok +0.20 (jetona bağlı); ortalama TAHMİN
         if "magical bulb" in alow or "soul of the master" in alow:
             stats["ivy_immune"] = 1.0
@@ -2320,6 +2387,8 @@ def calc_weapon_dps(
         # +1 Summoning Potion, +1 Bewitching Table (Dungeon, so after Skeletron)
         count = eq["sentries"] if sentry else math.floor((eq["minions"] + 1.0 + (boss.index >= 9)) / float(m.get("slots", 1.0)))  # type: ignore[arg-type]
         dmg = float(m["dmg"]) * (1.0 + dmg_for("Summon")) * (float(m.get("et_dmg", 1.0)) if is_et else 1.0)  # type: ignore[arg-type]
+        if m.get("no_prefix"):
+            dmg /= NO_PREFIX[0]
         tag = float(whip.get("tag", 0.0)) if whip else 0.0  # type: ignore[arg-type]
         defense = max(0.0, boss_def - eq["apen"] - float(m.get("apen", 0.0)))  # type: ignore[arg-type]
         net = max(1.0, dmg + tag * float(m.get("tag_mult", 1.0)) - math.ceil(defense * 0.5))  # type: ignore[arg-type]
@@ -2393,7 +2462,9 @@ def calc_weapon_dps(
             w_apen += 15.0  # Ichor does not stack with Golden Shower
         if w_cls == "Melee" and hardmode:
             w_apen += 12.0  # Sharpening Station
-        w_crit = float(w.get("crit", 0.04))  # type: ignore[arg-type]
+        w_crit = float(w.get("crit", 0.04)) - (NO_PREFIX[1] if w.get("no_prefix") else 0.0)  # type: ignore[arg-type]
+        if w.get("no_prefix"):
+            base_dmg /= NO_PREFIX[0]
         adam_ex = bool(w.get("adam_ex", False))
 
         et_dmg = float(w.get("et_dmg", 1.0)) if is_et else 1.0  # type: ignore[arg-type]
@@ -2566,6 +2637,7 @@ def evaluate_v3(
         eff_hp = min(450.0, eff_hp)
     else:
         eff_hp += 0.20 * build.hp_base  # Lifeforce Potion: +20% base max HP, needs Hardmode Prismite
+    eff_hp *= eq["hp_mult"]
 
     eff_def = eq["def"] + rf["def"] + buff_def
     raw_dr = eq["dr"] + rf["dr"] + buff_dr
@@ -2972,6 +3044,15 @@ def _with_mount(build: CandidateBuild, boss: BossProfile, diff_key: str, foot: G
     return max(foot, _climb(build, boss, diff_key, mounted[1], mounted[2], None, thorough=thorough), key=_gear_value), mounted
 
 
+# Only one of Force of Life and Soul of Dimensions fits (both are wings), and single swaps do not get from one to the other
+MUTANT_STARTS = (
+    ("Force of Life", "Colossus Soul", "Supersonic Soul", "Soul of the Master", "Force of Earth", "Soul of the Universe", "Force of Spirit", "Solar Enchantment"),
+    ("Soul of Dimensions", "Soul of Terraria", "Mark of the Master", "Supreme Deathbringer Fairy", "Celestial Shell", "Soul of the Universe", "Verdant Doomsayer Mask"),
+    ("Soul of Dimensions", "Soul of Terraria", "Soul of the Master", "Celestial Shell", "Burning Desire", "Anabasis Cell", "Soul of the Universe"),
+    ("Soul of Dimensions", "Soul of Terraria", "Soul of the Master", "Colossus Soul", "Worm Scarf", "Celestial Shell", "Devilshield", "Soul of the Universe"),
+)
+
+
 def _find_gear(build: CandidateBuild, boss_index: int, diff_key: str) -> GearPair:
     """
     (best set on foot, best set on a mount or None when none can be used).
@@ -2981,6 +3062,8 @@ def _find_gear(build: CandidateBuild, boss_index: int, diff_key: str) -> GearPai
     boss = BOSSES[boss_index - 1]
     armor, accs = _seed_gear(build, boss_index, diff_key)
     starts = [(armor, accs), *(_climb(build, boss, diff_key, armor, accs, None, goal)[1:3] for goal in ("speed", "survival"))]
+    if boss_index == 35 and diff_key in ("eternity", "masochist"):
+        starts += [(armor, tuple(adapt_accessories_for_diff(x, boss_index, diff_key))) for x in MUTANT_STARTS]
     foot = max((_climb(build, boss, diff_key, a, x, None) for a, x in starts), key=_gear_value)
     return _with_mount(build, boss, diff_key, foot)
 
@@ -3240,12 +3323,12 @@ CLASS_KEY_MAP = {
 
 def _build_name(class_key: str, weapons: str, support: str) -> str:
     """Weapon-based name; armor is left out because it can differ between difficulties."""
-    primary, _ = parse_primary_weapons(weapons)
+    primary = [w.split(" - ")[0] for w in parse_primary_weapons(weapons)[0]]
     if len(primary) > 1:
         return "4 Sınıf Rotasyonu"
     if class_key in ("melee", "ranged", "magic"):
         return f"{primary[0]} {dict(melee='Melee', ranged='Ranger', magic='Mage')[class_key]}"
-    minion = next(x for x in parse_backtick_items(support) if WEAPON_DB.get(x, {}).get("cls") == "Summon")
+    minion = next(x for x in parse_backtick_items(support) if WEAPON_DB.get(x, {}).get("cls") == "Summon").split(" - ")[0]
     return f"{primary[0]} + {minion.removesuffix(' Staff')} {'Summoner' if class_key == 'summoner' else 'Hibrit'}"
 
 

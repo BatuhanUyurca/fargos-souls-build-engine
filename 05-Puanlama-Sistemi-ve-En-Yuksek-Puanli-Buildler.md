@@ -81,23 +81,23 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | 16 | The Twins | HM (Mech #3) | ≈ The Baron's Tusk Melee (`81.2` · `Menacing`) | ≈ The Baron's Tusk Melee (`80.8` · `Warding`) | ≈ The Baron's Tusk Melee (`78.7` · `Warding`) | ≈ The Baron's Tusk Melee (`77.7` · `Warding`) |
 | 17 | Lifelight | HM (Post-3-Mech) | ≈ The Baron's Tusk Melee (`75.1` · `Menacing`) | ≈ Chlorophyte Shotbow Ranger (`70.0` · `Warding/Menacing`) | ≈ Rainbow Rod Mage (`74.9` · `Armored`) | ≈ Rainbow Rod Mage (`71.1` · `Armored`) |
 | 18 | Plantera | HM (Mid-HM Gate) | ≈ Crystalline Congregation Mage (`79.5` · `Menacing`) | ≈ Crystalline Congregation Mage (`78.2` · `Menacing`) | ≈ Crystalline Congregation Mage (`65.4` · `Warding`) | ≈ Crystalline Congregation Mage (`61.1` · `Warding`) |
-| 19 | Golem | HM (Post-Plantera) | ≈ Terra Blade + Deadly Sphere Hibrit (`78.4` · `Menacing`) | ≈ Terra Blade + Deadly Sphere Hibrit (`76.5` · `Warding`) | ≈ Scourge of the Corruptor Melee (`73.0` · `Warding`) | ≈ Scourge of the Corruptor Melee (`73.6` · `Warding`) |
-| 20 | Betsy | HM (Post-Golem (OOA T3)) | ≈ Laser Machinegun Mage (`83.5` · `Menacing`) | ≈ Laser Machinegun Mage (`83.4` · `Warding`) | ≈ Laser Machinegun Mage (`85.1` · `Menacing`) | ≈ Laser Machinegun Mage (`84.4` · `Warding`) |
-| 21 | Duke Fishron | HM (Late HM) | ≈ Laser Machinegun Mage (`78.0` · `Menacing`) | ≈ Laser Machinegun Mage (`77.8` · `Menacing`) | ≈ Influx Waver Melee (`73.7` · `Armored`) | ≈ Influx Waver Melee (`70.8` · `Armored`) |
-| 22 | Empress of Light | HM (Late HM) | ≈ Bubble Gun Mage (`79.9` · `Menacing`) | ≈ Bubble Gun Mage (`79.5` · `Warding/Menacing`) | ≈ Bubble Gun Mage (`81.8` · `Armored`) | ≈ Bubble Gun Mage (`79.2` · `Armored`) |
-| 23 | Lunatic Cultist | HM (Pre-Pillars) | ≈ Bubble Gun Mage (`83.1` · `Menacing`) | ≈ Bubble Gun Mage (`81.7` · `Menacing`) | ≈ Bubble Gun Mage (`74.8` · `Armored`) | ≈ Bubble Gun Mage (`69.9` · `Armored`) |
-| 24 | Moon Lord | HM (HM Final (Post-Cultist)) | ≈ Phantasm Ranger (`79.8` · `Menacing`) | ≈ Phantasm Ranger (`74.5` · `Menacing`) | ≈ 4 Sınıf Rotasyonu (`63.1` · `Armored`) | ≈ 4 Sınıf Rotasyonu (`57.4` · `Armored`) |
-| 25 | Champion of Timber | Post-ML (Champion #1) | ≈ Last Prism Mage (`86.3` · `Menacing`) | ≈ Last Prism Mage (`88.1` · `Menacing`) | ≈ Terrarian Melee (`90.1` · `Lucky/Menacing`) | ≈ Terrarian Melee (`89.4` · `Lucky/Menacing`) |
-| 26 | Champion of Terra | Post-ML (Champion #2) | ≈ Terrarian Melee (`85.5` · `Menacing`) | ≈ Terrarian Melee (`90.4` · `Menacing`) | ≈ Terrarian Melee (`91.6` · `Menacing`) | ≈ Terrarian Melee (`91.1` · `Armored`) |
-| 27 | Champion of Earth | Post-ML (Champion #3) | ≈ Last Prism Mage (`77.8` · `Menacing`) | ≈ Terrarian Melee (`82.9` · `Menacing`) | ≈ Terrarian Melee (`85.1` · `Lucky/Menacing`) | ≈ Terrarian Melee (`83.9` · `Armored`) |
-| 28 | Champion of Nature | Post-ML (Champion #4) | ≈ Last Prism Mage (`78.4` · `Menacing`) | ≈ Last Prism Mage (`82.4` · `Menacing`) | ≈ Terrarian Melee (`85.1` · `Lucky/Menacing`) | ≈ Terrarian Melee (`84.7` · `Lucky/Menacing`) |
-| 29 | Champion of Life | Post-ML (Champion #5) | ≈ Last Prism Mage (`82.2` · `Warding`) | ≈ Terrarian Melee (`87.5` · `Menacing`) | ≈ Celebration Mk2 Ranger (`88.9` · `Armored`) | ≈ Terrarian Melee (`88.3` · `Armored`) |
-| 30 | Champion of Death | Post-ML (Champion #6) | ≈ Last Prism Mage (`82.4` · `Warding/Menacing`) | ≈ Terrarian Melee (`87.1` · `Menacing`) | ≈ Terrarian Melee (`88.9` · `Lucky/Menacing`) | ≈ Terrarian Melee (`87.9` · `Armored`) |
-| 31 | Champion of Spirit | Post-ML (Champion #7) | ≈ Last Prism Mage (`80.8` · `Warding`) | ≈ Terrarian Melee (`85.1` · `Menacing`) | ≈ Terrarian Melee (`87.2` · `Lucky/Menacing`) | ≈ Terrarian Melee (`86.2` · `Lucky/Menacing`) |
-| 32 | Champion of Will | Post-ML (Champion #8) | ≈ Last Prism Mage (`82.8` · `Menacing`) | ≈ Terrarian Melee (`87.3` · `Menacing`) | ≈ Terrarian Melee (`89.3` · `Lucky/Menacing`) | ≈ Terrarian Melee (`88.4` · `Lucky/Menacing`) |
-| 33 | Eridanus, Champion of Cosmos | Post-ML (Post-ML #9) | ≈ Last Prism Mage (`76.2` · `Warding`) | ≈ Last Prism Mage (`80.5` · `Menacing`) | ≈ Terrarian Melee (`81.7` · `Lucky/Menacing`) | ≈ Terrarian Melee (`81.0` · `Lucky/Menacing`) |
-| 34 | Abominationn | Post-ML (Post-ML #10) | ≈ Terrarian Melee (`61.3` · `Menacing`) | ≈ 4 Sınıf Rotasyonu (`76.0` · `Menacing`) | ≈ 4 Sınıf Rotasyonu (`75.2` · `Armored`) | ≈ 4 Sınıf Rotasyonu (`75.5` · `Armored`) |
-| 35 | Mutant | Post-ML (FINAL BOSS) | ≈ 4 Sınıf Rotasyonu (`30.2` · `Menacing`) | 4 Sınıf Rotasyonu (`58.8` · `Menacing`) | ≈ 4 Sınıf Rotasyonu (`60.4` · `Armored`) | ≈ 4 Sınıf Rotasyonu (`52.7` · `Armored`) |
+| 19 | Golem | HM (Post-Plantera) | ≈ Terra Blade Melee (`78.4` · `Menacing`) | ≈ Terra Blade Melee (`76.5` · `Warding`) | ≈ Scourge of the Corruptor Melee (`73.0` · `Warding`) | ≈ Scourge of the Corruptor Melee (`73.6` · `Warding`) |
+| 20 | Betsy | HM (Post-Golem (OOA T3)) | ≈ Laser Machinegun Mage (`83.5` · `Menacing`) | ≈ Laser Machinegun Mage (`83.4` · `Warding`) | ≈ Influx Waver Melee (`85.8` · `Menacing`) | ≈ Influx Waver Melee (`85.4` · `Warding`) |
+| 21 | Duke Fishron | HM (Late HM) | ≈ Laser Machinegun Mage (`78.0` · `Menacing`) | ≈ Laser Machinegun Mage (`77.8` · `Menacing`) | ≈ Influx Waver Melee (`74.4` · `Armored`) | ≈ Influx Waver Melee (`70.8` · `Armored`) |
+| 22 | Empress of Light | HM (Late HM) | ≈ Bubble Gun Mage (`79.9` · `Menacing`) | ≈ Bubble Gun Mage (`79.5` · `Warding/Menacing`) | ≈ Bubble Gun Mage (`81.9` · `Armored`) | ≈ Bubble Gun Mage (`79.2` · `Armored`) |
+| 23 | Lunatic Cultist | HM (Pre-Pillars) | ≈ Bubble Gun Mage (`83.1` · `Menacing`) | ≈ Bubble Gun Mage (`81.7` · `Menacing`) | ≈ Bubble Gun Mage (`75.5` · `Armored`) | ≈ Bubble Gun Mage (`70.7` · `Armored`) |
+| 24 | Moon Lord | HM (HM Final (Post-Cultist)) | ≈ Phantasm Ranger (`79.8` · `Menacing`) | ≈ Phantasm Ranger (`74.5` · `Menacing`) | ≈ 4 Sınıf Rotasyonu (`62.6` · `Armored`) | ≈ 4 Sınıf Rotasyonu (`57.4` · `Armored`) |
+| 25 | Champion of Timber | Post-ML (Champion #1) | ≈ Last Prism Mage (`86.3` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`89.6` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`90.4` · `Armored`) | ≈ Terrarian Melee (`89.4` · `Lucky/Menacing`) |
+| 26 | Champion of Terra | Post-ML (Champion #2) | ≈ Terrarian Melee (`85.9` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`91.6` · `Menacing`) | ≈ Terrarian Melee (`91.9` · `Lucky/Menacing`) | ≈ Terrarian Melee (`91.1` · `Armored`) |
+| 27 | Champion of Earth | Post-ML (Champion #3) | ≈ Miss Drakovi's Fishing Pole Ranger (`78.1` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`84.6` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`85.2` · `Armored`) | ≈ Terrarian Melee (`83.9` · `Armored`) |
+| 28 | Champion of Nature | Post-ML (Champion #4) | ≈ Terrarian Melee (`78.8` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`84.0` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`85.6` · `Lucky`) | ≈ Terrarian Melee (`84.7` · `Lucky/Menacing`) |
+| 29 | Champion of Life | Post-ML (Champion #5) | ≈ Terrarian Melee (`82.3` · `Menacing`) | ≈ Last Prism Mage (`89.3` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`89.4` · `Armored`) | ≈ Terrarian Melee (`88.3` · `Armored`) |
+| 30 | Champion of Death | Post-ML (Champion #6) | ≈ Miss Drakovi's Fishing Pole Ranger (`82.5` · `Warding/Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`88.7` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`89.0` · `Armored`) | ≈ Terrarian Melee (`87.9` · `Armored`) |
+| 31 | Champion of Spirit | Post-ML (Champion #7) | ≈ Last Prism Mage (`80.8` · `Warding`) | ≈ Last Prism Mage (`87.1` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`87.4` · `Armored`) | ≈ Terrarian Melee (`86.2` · `Lucky/Menacing`) |
+| 32 | Champion of Will | Post-ML (Champion #8) | ≈ Miss Drakovi's Fishing Pole Ranger (`83.0` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`88.7` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`89.4` · `Armored`) | ≈ Terrarian Melee (`88.4` · `Armored`) |
+| 33 | Eridanus, Champion of Cosmos | Post-ML (Post-ML #9) | ≈ Miss Drakovi's Fishing Pole Ranger (`76.4` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`82.4` · `Menacing`) | ≈ Miss Drakovi's Fishing Pole Ranger (`82.3` · `Armored`) | ≈ Terrarian Melee (`81.0` · `Lucky/Menacing`) |
+| 34 | Abominationn | Post-ML (Post-ML #10) | ≈ 4 Sınıf Rotasyonu (`62.4` · `Warding`) | ≈ 4 Sınıf Rotasyonu (`79.1` · `Menacing`) | ≈ 4 Sınıf Rotasyonu (`78.2` · `Armored`) | ≈ 4 Sınıf Rotasyonu (`78.0` · `Armored`) |
+| 35 | Mutant | Post-ML (FINAL BOSS) | ≈ 4 Sınıf Rotasyonu (`30.3` · `Menacing`) | ≈ 4 Sınıf Rotasyonu (`70.8` · `Menacing`) | ≈ 4 Sınıf Rotasyonu (`68.8` · `Armored`) | ≈ 4 Sınıf Rotasyonu (`64.0` · `Armored`) |
 <!-- /MOTOR -->
 
 ---
@@ -115,7 +115,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | 1 | Sandgun Ranger *(Ranged)* | `84.1` | `82.3` | `75.1` (Warding · 221 · 17 sn) | `69.9` (Warding · 221 · 25 sn) |
 | 2 | Blood Rain Bow + Vampire Frog Hibrit *(Karma)* | `83.6` | `81.8` | `74.6` (Warding · 210 · 18 sn) | `69.4` (Warding · 210 · 26 sn) |
 | 3 | Diamond Staff Mage *(Magic)* | `82.5` | `80.4` | `73.1` (Warding · 179 · 21 sn) | `67.9` (Warding · 179 · 31 sn) |
-| 4 | Amazon Melee *(Melee)* | `79.7` Starfury Melee | `77.3` Starfury Melee | `68.7` (Warding · 131 · 28 sn) | `63.2` Starfury Melee (Warding · 114 · 49 sn) |
+| 4 | Amazon Melee *(Melee)* | `80.3` | `77.3` | `68.7` (Warding · 131 · 28 sn) | `63.2` Starfury Melee (Warding · 114 · 49 sn) |
 | 5 | Snapthorn + Vampire Frog Summoner *(Summoner)* | `79.5` | `76.5` | `68.2` (Warding · 124 · 30 sn) | `62.2` (Warding · 124 · 45 sn) |
 
 **Eternity #1: Sandgun Ranger** (Ranged) · `75.1` puan · `Warding` · ~221 DPS · ~17 sn
@@ -197,7 +197,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | 1 | Sandgun Ranger *(Ranged)* | `85.3` | `84.9` | `68.1` (Warding · 172 · 21 sn) | `57.2` (Warding · 172 · 27 sn) |
 | 2 | Blood Rain Bow + Vampire Frog Hibrit *(Karma)* | `84.3` | `83.8` | `66.6` (Warding · 148 · 25 sn) | `55.7` (Warding · 148 · 31 sn) |
 | 3 | Diamond Staff Mage *(Magic)* | `83.8` Demon Scythe Mage | `83.3` Demon Scythe Mage | `64.3` (Warding · 118 · 31 sn) | `53.5` (Warding · 118 · 39 sn) |
-| 4 | Ice Boomerang Melee *(Melee)* | `80.4` Starfury Melee | `79.6` Starfury Melee | `59.5` (Warding · 76 · 48 sn) | `49.1` (Warding · 89 · 52 sn) |
+| 4 | Ice Boomerang Melee *(Melee)* | `81.2` Starfury Melee | `79.6` Starfury Melee | `59.5` (Warding · 76 · 48 sn) | `49.1` (Warding · 89 · 52 sn) |
 | 5 | Snapthorn + Vampire Frog Summoner *(Summoner)* | `81.8` Snapthorn + Dynamite Squirrel Summoner | `81.2` Snapthorn + Dynamite Squirrel Summoner | `58.9` (Warding · 87 · 42 sn) | `48.1` (Warding · 100 · 46 sn) |
 
 **Eternity #1: Sandgun Ranger** (Ranged) · `68.1` puan · `Warding` · ~172 DPS · ~21 sn
@@ -239,7 +239,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | 1 | Sandgun Ranger *(Ranged)* | `77.2` | `64.4` | `60.4` (Warding · 148 · 47 sn) | `48.9` (Warding · 152 · 69 sn) |
 | 2 | Gray Zapinator Mage *(Magic)* | `75.4` Demon Scythe Mage | `63.5` | `58.4` (Armored · 149 · 47 sn) | `46.5` (Warding · 149 · 70 sn) |
 | 3 | Blood Rain Bow + Organ Pile Hibrit *(Karma)* | `75.4` Blood Rain Bow + Vampire Frog Hibrit | `64.2` Blood Rain Bow + Vampire Frog Hibrit | `58.3` (Warding · 123 · 57 sn) | `46.9` (Warding · 127 · 82 sn) |
-| 4 | Ice Boomerang Melee *(Melee)* | `70.2` Starfury Melee | `56.8` Starfury Melee | `49.7` (Warding · 54 · 129 sn) | `38.8` (Warding · 67 · 156 sn) |
+| 4 | Ice Boomerang Melee *(Melee)* | `69.4` Starfury Melee | `56.8` Starfury Melee | `49.7` (Warding · 54 · 129 sn) | `38.8` (Warding · 67 · 156 sn) |
 | 5 | Snapthorn + Vampire Frog Summoner *(Summoner)* | `69.0` | `54.7` | `49.4` (Warding · 66 · 107 sn) | `38.2` (Warding · 79 · 134 sn) |
 
 **Eternity #1: Sandgun Ranger** (Ranged) · `60.4` puan · `Warding` · ~148 DPS · ~47 sn
@@ -280,7 +280,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | 1 | Demon Scythe Mage *(Magic)* | `75.2` | `72.3` | `53.8` (Warding · 244 · 62 sn) | `43.5` (Warding · 248 · 78 sn) |
 | 2 | Sandgun Ranger *(Ranged)* | `72.6` | `70.1` | `53.6` (Warding · 197 · 77 sn) | `43.4` (Warding · 201 · 96 sn) |
 | 3 | Ommatophore Staff + Vampire Frog Hibrit *(Karma)* | `72.1` Blood Rain Bow + Vampire Frog Hibrit | `69.6` Blood Rain Bow + Vampire Frog Hibrit | `53.4` (Warding · 193 · 78 sn) | `43.2` (Warding · 197 · 97 sn) |
-| 4 | Starfury Melee *(Melee)* | `67.0` | `64.6` | `46.3` (Warding · 93 · 162 sn) | `36.2` (Warding · 97 · 198 sn) |
+| 4 | Starfury Melee *(Melee)* | `67.2` Splintering Chainsaw Melee | `64.6` | `46.3` (Warding · 93 · 162 sn) | `36.2` (Warding · 97 · 198 sn) |
 | 5 | Snapthorn + Dynamite Squirrel Summoner *(Summoner)* | `68.0` | `63.9` | `44.8` (Warding · 102 · 148 sn) | `34.6` (Warding · 106 · 182 sn) |
 
 **Eternity #1: Demon Scythe Mage** (Magic) · `53.8` puan · `Warding` · ~244 DPS · ~62 sn
@@ -414,7 +414,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 - **Silah:** `The Bee's Knees` (`Wooden Arrows`) · **destek:** `Imp Staff`, `Hive Staff`
 - **Zırh:** `Crimson Armor`
 - **Aksesuarlar (5):** `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-14.2` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-12.6` puan).
 - Karma (`68.6` · kolaylık `4.5`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Magic (`65.1` · kolaylık `4.5`): `Gray Zapinator` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Melee (`64.0` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
@@ -444,7 +444,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | 1 | The Bee's Knees Ranger *(Ranged)* | `84.7` Star Cannon Ranger | `82.6` Star Cannon Ranger | `70.3` (Warding · 308 · 42 sn) | `65.2` (Warding · 308 · 54 sn) |
 | 2 | Quad-Barrel Shotgun + Imp Hibrit *(Karma)* | `81.9` The Bee's Knees + Imp Hibrit | `79.1` The Bee's Knees + Imp Hibrit | `69.3` (Warding · 280 · 47 sn) | `64.2` (Warding · 280 · 60 sn) |
 | 3 | Book of Skulls Mage *(Magic)* | `80.2` | `77.4` | `68.9` (Warding · 270 · 48 sn) | `63.8` (Warding · 270 · 62 sn) |
-| 4 | Flamarang Melee *(Melee)* | `78.2` | `76.5` | `65.3` (Warding · 236 · 55 sn) | `59.8` (Warding · 224 · 75 sn) |
+| 4 | Flamarang Melee *(Melee)* | `78.2` | `76.5` | `65.5` (Warding · 224 · 59 sn) | `59.8` (Warding · 224 · 75 sn) |
 | 5 | Spinal Tap + Dynamite Squirrel Summoner *(Summoner)* | `77.6` | `74.1` | `62.0` (Armored · 241 · 54 sn) | `56.2` (Warding · 163 · 102 sn) |
 
 **Eternity #1: The Bee's Knees Ranger** (Ranged) · `70.3` puan · `Warding` · ~308 DPS · ~42 sn
@@ -455,10 +455,10 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 - **Silah:** `The Bee's Knees` (`Wooden Arrows`) · **destek:** `Imp Staff`, `Hive Staff`
 - **Zırh:** `Crimson Armor`
 - **Aksesuarlar (5):** `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-17.4` puan). Bu bossa yakınken uçan binekten düşersin, yalnız yürüyen binek işe yarar.
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Fuzzy Carrot` (`-16.2` puan). Bu bossa yakınken uçan binekten düşersin, yalnız yürüyen binek işe yarar.
 - Karma (`69.3` · kolaylık `4.5`): `Quad-Barrel Shotgun` (`Meteor Shot`) + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Magic (`68.9` · kolaylık `5.0`): `Book of Skulls` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
-- Melee (`65.3` · kolaylık `3.5`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Molten Armor`
+- Melee (`65.5` · kolaylık `3.5`): `Flamarang` + `Imp Staff`, `Hive Staff` · `Crimson Armor`
 - Summoner (`62.0` · kolaylık `3.5`): `Spinal Tap` + `Dynamite Squirrel Staff`, `Hive Staff` · `Bee Armor`
 - **Masochist #1:** The Bee's Knees Ranger (`65.2` · `Warding`): `The Bee's Knees` (`Wooden Arrows`) + `Imp Staff`, `Hive Staff` · **`Crimson Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`, `Worm Scarf`
 - **Expert #1:** Star Cannon Ranger (`82.6` · `Warding`): `Star Cannon` (`Fallen Stars`) + `Imp Staff`, `Hive Staff` · **`Necro Armor`** · `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bezoar`, `Obsidian Shield`
@@ -498,7 +498,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 - **Silah:** `The Bee's Knees` (`Wooden Arrows`) · **destek:** `Imp Staff`, `Houndius Shootius`
 - **Zırh:** `Crimson Armor`
 - **Aksesuarlar (5):** `Shield of Cthulhu`, `Terraspark Boots`, `Bundle of Horseshoe Balloons`, `Bee Enchantment`, `Bezoar`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-15.0` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-13.3` puan).
 - Karma (`63.1` · kolaylık `4.5`): `Pew-matic Horn` (`Meteor Shot`) + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
 - Magic (`62.7` · kolaylık `5.0`): `Book of Skulls` + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
 - Melee (`58.3` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Houndius Shootius` · `Crimson Armor`
@@ -541,7 +541,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 - **Silah:** `The Bee's Knees` (`Wooden Arrows`) · **destek:** `Imp Staff`, `Houndius Shootius`
 - **Zırh:** `Nekomi Armor`
 - **Aksesuarlar (5):** `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Biotonic`, `Bee Enchantment`, `Jungle Enchantment`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-9.8` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Honeyed Goggles` (`-7.5` puan).
 - Karma (`56.9` · kolaylık `4.5`): `Quad-Barrel Shotgun` (`Meteor Shot`) + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`
 - Magic (`56.4` · kolaylık `5.0`): `Book of Skulls` + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`
 - Melee (`52.4` · kolaylık `4.0`): `Flamarang` + `Imp Staff`, `Houndius Shootius` · `Nekomi Armor`
@@ -572,22 +572,22 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
 | 1 | Cursed Flames Mage *(Magic)* | `82.0` | `78.4` | `80.7` (Warding · 870 · 38 sn) | `77.8` (Warding · 875 · 48 sn) |
-| 2 | Fetid Baghnakhs + Pirate Hibrit *(Karma)* | `80.1` Chain Guillotines + Pirate Hibrit | `76.4` Chain Guillotines + Pirate Hibrit | `80.3` (Warding · 1018 · 33 sn) | `76.7` Bananarang + Pirate Hibrit (Warding · 697 · 61 sn) |
-| 3 | Chain Guillotines Melee *(Melee)* | `82.9` Fetid Baghnakhs Melee | `78.7` Fetid Baghnakhs Melee | `78.9` (Warding · 734 · 45 sn) | `76.7` (Warding · 701 · 60 sn) |
+| 2 | Fetid Baghnakhs Melee *(Melee)* | `82.9` | `78.7` | `80.3` (Warding · 1018 · 33 sn) | `76.8` Chain Guillotines Melee (Warding · 721 · 59 sn) |
+| 3 | Chain Guillotines + Pirate Hibrit *(Karma)* | `81.0` Obsidian Swordfish + Pirate Hibrit | `76.8` Vineslinger + Pirate Hibrit | `78.9` (Warding · 734 · 45 sn) | `76.7` Bananarang + Pirate Hibrit (Warding · 717 · 59 sn) |
 | 4 | Titanium Repeater Ranger *(Ranged)* | `82.3` Daedalus Stormbow Ranger | `78.7` Daedalus Stormbow Ranger | `78.6` (Warding · 712 · 46 sn) | `76.6` (Warding · 708 · 60 sn) |
 | 5 | Firecracker + Overgrown Key Summoner *(Summoner)* | `78.7` | `73.5` | `75.6` (Warding · 603 · 55 sn) | `72.4` (Warding · 608 · 70 sn) |
 
 **Eternity #1: Cursed Flames Mage** (Magic) · `80.7` puan · `Warding` · ~870 DPS · ~38 sn
 
-≈ **Yakın seçenekler:** Karma, Melee, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.0/5` · uzaktan vurur · bu boss uzakta duranı zorlar, nişan ister
 - **Silah:** `Cursed Flames` · **destek:** `Pirate Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Adamantite Helmet` + `Adamantite Breastplate` + `Adamantite Leggings`
 - **Aksesuarlar (6):** `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Star Veil`, `Supreme Deathbringer Fairy`, `Bee Enchantment`, `Ankh Shield`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-5.8` puan).
-- Karma (`80.3` · kolaylık `3.5`): `Fetid Baghnakhs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
-- Melee (`78.9` · kolaylık `4.0`): `Chain Guillotines` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-4.9` puan).
+- Melee (`80.3` · kolaylık `3.5`): `Fetid Baghnakhs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
+- Karma (`78.9` · kolaylık `4.0`): `Chain Guillotines` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
 - Ranged (`78.6` · kolaylık `4.0`): `Titanium Repeater` (`Holy Arrows`) + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Helmet` + `Adamantite Breastplate` + `Adamantite Leggings`
 - Summoner (`75.6` · kolaylık `4.0`): `Firecracker` + `Overgrown Key`, `Queen Spider Staff`, `Golden Shower` · `Titanium Mask` + `Forbidden Robes` + `Frost Leggings`
 - **Masochist #1:** Cursed Flames Mage (`77.8` · `Warding`): `Cursed Flames` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · **`Adamantite Helmet` + `Adamantite Breastplate` + `Adamantite Leggings`** · `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Bee Enchantment`, `Biotonic`, `Ankh Shield`, `Star Veil`
@@ -613,23 +613,23 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
 | 1 | Cursed Flames Mage *(Magic)* | `79.8` | `76.1` | `74.5` (Armored · 996 · 50 sn) | `69.6` (Armored · 996 · 75 sn) |
-| 2 | Titanium Repeater Ranger *(Ranged)* | `80.2` Daedalus Stormbow Ranger | `76.5` Daedalus Stormbow Ranger | `72.4` (Armored · 819 · 61 sn) | `67.4` (Armored · 819 · 92 sn) |
-| 3 | Bananarang + Spider Hibrit *(Karma)* | `77.4` Chain Guillotines + Spider Hibrit | `73.0` Chain Guillotines + Spider Hibrit | `72.1` (Armored · 772 · 65 sn) | `68.0` Meteor Staff + Spider Hibrit (Armored · 861 · 87 sn) |
-| 4 | Chain Guillotines Melee *(Melee)* | `80.2` Fetid Baghnakhs Melee | `76.2` Fetid Baghnakhs Melee | `72.1` (Armored · 776 · 64 sn) | `66.4` (Armored · 740 · 101 sn) |
+| 2 | Fetid Baghnakhs Melee *(Melee)* | `80.2` | `76.2` | `72.9` (Armored · 1056 · 47 sn) | `66.4` Chain Guillotines Melee (Armored · 740 · 101 sn) |
+| 3 | Meteor Staff + Spider Hibrit *(Karma)* | `78.4` Obsidian Swordfish + Spider Hibrit | `74.4` | `72.9` (Armored · 861 · 58 sn) | `68.0` (Armored · 861 · 87 sn) |
+| 4 | Titanium Repeater Ranger *(Ranged)* | `80.2` Daedalus Stormbow Ranger | `76.5` Daedalus Stormbow Ranger | `72.4` (Armored · 819 · 61 sn) | `67.4` (Armored · 819 · 92 sn) |
 | 5 | Firecracker + Overgrown Key Summoner *(Summoner)* | `77.0` | `71.8` | `70.1` (Armored · 855 · 58 sn) | `63.2` (Armored · 849 · 88 sn) |
 
 **Eternity #1: Cursed Flames Mage** (Magic) · `74.5` puan · `Armored` · ~996 DPS · ~50 sn
 
-≈ **Yakın seçenekler:** Ranged, Karma, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `3.5/5` · uzaktan vurur · bu boss uzakta duranı zorlar, nişan ister
 - **Silah:** `Cursed Flames` · **destek:** `Spider Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Palladium Armor`
 - **Aksesuarlar (6):** `Gelic Wings`, `Zephyrus Boots`, `Star Veil`, `Supreme Deathbringer Fairy`, `Biotonic`, `Jungle Enchantment`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-8.5` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-7.7` puan).
+- Melee (`72.9` · kolaylık `3.0`): `Fetid Baghnakhs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
+- Karma (`72.9` · kolaylık `3.5`): `Meteor Staff` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Palladium Armor`
 - Ranged (`72.4` · kolaylık `3.5`): `Titanium Repeater` (`Holy Arrows`) + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Palladium Armor`
-- Karma (`72.1` · kolaylık `3.5`): `Bananarang` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
-- Melee (`72.1` · kolaylık `3.5`): `Chain Guillotines` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Adamantite Armor`
 - Summoner (`70.1` · kolaylık `3.5`): `Firecracker` + `Overgrown Key`, `Queen Spider Staff`, `Golden Shower` · `Spider Armor`
 - **Masochist #1:** Cursed Flames Mage (`69.6` · `Armored`): `Cursed Flames` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · **`Palladium Armor`** · `Gelic Wings`, `Zephyrus Boots`, `Jungle Enchantment`, `Biotonic`, `Supreme Deathbringer Fairy`, `Star Veil`, `Worm Scarf`
 - **Expert #1:** Daedalus Stormbow Ranger (`76.5` · `Warding`): `Daedalus Stormbow` (`Holy Arrows`) + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · **`Frost Armor`** · `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Shield of Cthulhu`, `Bee Enchantment`, `Star Veil`, `Ankh Shield`
@@ -656,21 +656,21 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | 1 | Naval Rustrifle Ranger *(Ranged)* | `71.9` Daedalus Stormbow Ranger | `68.5` Daedalus Stormbow Ranger | `62.8` (Armored · 678 · 177 sn) | `60.3` (Warding · 691 · 221 sn) |
 | 2 | Cursed Flames Mage *(Magic)* | `68.5` | `65.1` | `61.9` (Warding · 566 · 212 sn) | `58.7` (Warding · 635 · 241 sn) |
 | 3 | Daedalus Stormbow + Pirate Hibrit *(Karma)* | `69.5` Naval Rustrifle + Pirate Hibrit | `66.4` Naval Rustrifle + Pirate Hibrit | `61.1` (Armored · 568 · 211 sn) | `58.5` (Warding · 586 · 261 sn) |
-| 4 | Chain Guillotines Melee *(Melee)* | `70.4` The Baron's Tusk Melee | `67.0` The Baron's Tusk Melee | `59.9` (Warding · 461 · 260 sn) | `56.4` (Warding · 523 · 292 sn) |
+| 4 | Vineslinger Melee *(Melee)* | `70.4` The Baron's Tusk Melee | `67.0` The Baron's Tusk Melee | `61.0` (Warding · 569 · 211 sn) | `58.0` (Warding · 602 · 254 sn) |
 | 5 | Firecracker + Overgrown Key Summoner *(Summoner)* | `63.5` | `59.7` | `51.8` (Armored · 354 · 339 sn) | `43.8` (Armored · 400 · 382 sn) |
 
 **Eternity #1: Naval Rustrifle Ranger** (Ranged) · `62.8` puan · `Armored` · ~678 DPS · ~177 sn
 
-≈ **Yakın seçenekler:** Magic, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Magic, Karma, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
 - **Silah:** `Naval Rustrifle` (`Ichor Bullets`) · **destek:** `Pirate Staff`, `Queen Spider Staff`
 - **Zırh:** `Frost Armor`
 - **Aksesuarlar (6):** `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Ankh Shield`, `Bee Enchantment`, `Star Veil`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-6.5` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-5.2` puan).
 - Magic (`61.9` · kolaylık `4.5`): `Cursed Flames` + `Pirate Staff`, `Queen Spider Staff` · `Adamantite Helmet` + `Adamantite Breastplate` + `Adamantite Leggings`
 - Karma (`61.1` · kolaylık `4.5`): `Daedalus Stormbow` (`Holy Arrows`) + `Pirate Staff`, `Queen Spider Staff` · `Frost Armor`
-- Melee (`59.9` · kolaylık `4.5`): `Chain Guillotines` + `Pirate Staff`, `Queen Spider Staff` · `Adamantite Armor`
+- Melee (`61.0` · kolaylık `4.0`): `Vineslinger` + `Pirate Staff`, `Queen Spider Staff` · `Adamantite Armor`
 - Summoner (`51.8` · kolaylık `4.0`): `Firecracker` + `Overgrown Key`, `Queen Spider Staff` · `Spider Armor`
 - **Masochist #1:** Naval Rustrifle Ranger (`60.3` · `Warding`): `Naval Rustrifle` (`Ichor Bullets`) + `Pirate Staff`, `Queen Spider Staff` · **`Titanium Mask` + `Frost Breastplate` + `Orichalcum Leggings`** · `Gelic Wings`, `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Biotonic`, `Jungle Enchantment`, `Star Veil`, `Dread Shell`
 - **Expert #1:** Daedalus Stormbow Ranger (`68.5` · `Warding`): `Daedalus Stormbow` (`Holy Arrows`) + `Pirate Staff`, `Queen Spider Staff` · **`Frost Armor`** · `Bundle of Horseshoe Balloons`, `Zephyrus Boots`, `Shield of Cthulhu`, `Bee Enchantment`, `Star Veil`, `Ankh Shield`
@@ -698,7 +698,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | 1 | Naval Rustrifle Ranger *(Ranged)* | `80.2` | `80.2` | `77.3` (Armored · 1066 · 51 sn) | `73.0` (Armored · 1071 · 65 sn) |
 | 2 | Cursed Flames Mage *(Magic)* | `79.8` | `79.4` | `76.9` (Armored · 996 · 55 sn) | `72.6` (Armored · 1085 · 64 sn) |
 | 3 | Phantom Phoenix + Pirate Hibrit *(Karma)* | `79.6` Daedalus Stormbow + Pirate Hibrit | `79.8` Daedalus Stormbow + Pirate Hibrit | `76.6` (Menacing · 1085 · 50 sn) | `72.7` (Armored · 1050 · 66 sn) |
-| 4 | Light Discs Melee *(Melee)* | `78.1` | `78.3` | `76.1` (Warding · 877 · 62 sn) | `71.6` (Armored · 965 · 72 sn) |
+| 4 | Light Discs Melee *(Melee)* | `79.1` The Baron's Tusk Melee | `79.6` The Baron's Tusk Melee | `76.0` (Menacing · 1022 · 53 sn) | `71.6` (Armored · 965 · 72 sn) |
 | 5 | Voltaic Chain + Pirate Summoner *(Summoner)* | `77.8` Voltaic Chain + Overgrown Key Summoner | `77.1` Voltaic Chain + Overgrown Key Summoner | `74.0` (Armored · 780 · 70 sn) | `68.6` Voltaic Chain + Overgrown Key Summoner (Armored · 820 · 85 sn) |
 
 **Eternity #1: Naval Rustrifle Ranger** (Ranged) · `77.3` puan · `Armored` · ~1066 DPS · ~51 sn
@@ -709,10 +709,10 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 - **Silah:** `Naval Rustrifle` (`Ichor Bullets`) · **destek:** `Pirate Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Squire's Great Helm` + `Huntress's Jerkin` + `Squire's Greaves`
 - **Aksesuarlar (6):** `Gelic Wings`, `Zephyrus Boots`, `Supreme Deathbringer Fairy`, `Ankh Shield`, `Monk Enchantment`, `Star Veil`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-7.9` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-6.5` puan).
 - Magic (`76.9` · kolaylık `4.5`): `Cursed Flames` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire's Great Helm` + `Squire's Plating` + `Apprentice's Trousers`
 - Karma (`76.6` · kolaylık `4.5`): `Phantom Phoenix` (`Holy Arrows`) + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire Armor`
-- Melee (`76.1` · kolaylık `4.5`): `Light Discs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
+- Melee (`76.0` · kolaylık `4.5`): `Light Discs` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire Armor`
 - Summoner (`74.0` · kolaylık `4.0`): `Voltaic Chain` + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire Armor`
 - **Masochist #1:** Naval Rustrifle Ranger (`73.0` · `Armored`): `Naval Rustrifle` (`Ichor Bullets`) + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · **`Squire's Great Helm` + `Huntress's Jerkin` + `Squire's Greaves`** · `Gelic Wings`, `Zephyrus Boots`, `Monk Enchantment`, `Supreme Deathbringer Fairy`, `Biotonic`, `Star Veil`, `Worm Scarf`
 - **Expert #1:** Naval Rustrifle Ranger (`80.2` · `Menacing`): `Naval Rustrifle` (`Ichor Bullets`) + `Pirate Staff`, `Queen Spider Staff`, `Golden Shower` · **`Squire's Great Helm` + `Huntress's Jerkin` + `Squire's Greaves`** · `Frozen Wings`, `Zephyrus Boots`, `Adamantite Enchantment`, `Monk Enchantment`, `Star Veil`, `Ankh Shield`
@@ -741,7 +741,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 | 1 | The Baron's Tusk Melee *(Melee)* | `81.2` | `80.8` | `78.7` (Warding · 1104 · 54 sn) | `77.7` (Warding · 1108 · 69 sn) |
 | 2 | Naval Rustrifle Ranger *(Ranged)* | `79.0` Phantom Phoenix Ranger | `78.9` Phantom Phoenix Ranger | `77.7` (Menacing · 1152 · 52 sn) | `76.1` (Warding · 1002 · 76 sn) |
 | 3 | Tome of Infinite Wisdom Mage *(Magic)* | `79.2` Cursed Flames Mage | `78.7` Cursed Flames Mage | `77.6` (Menacing · 1131 · 53 sn) | `76.1` (Warding · 978 · 78 sn) |
-| 4 | Phantom Phoenix + Pirate Hibrit *(Karma)* | `80.2` Fetid Baghnakhs + Pirate Hibrit | `80.0` Fetid Baghnakhs + Pirate Hibrit | `77.4` (Menacing · 1050 · 57 sn) | `76.8` Fetid Baghnakhs + Pirate Hibrit (Warding · 1020 · 75 sn) |
+| 4 | Phantom Phoenix + Pirate Hibrit *(Karma)* | `80.2` Fetid Baghnakhs + Pirate Hibrit | `80.0` Fetid Baghnakhs + Pirate Hibrit | `77.4` (Menacing · 1050 · 57 sn) | `75.9` (Warding · 904 · 85 sn) |
 | 5 | Voltaic Chain + Pirate Summoner *(Summoner)* | `77.1` Voltaic Chain + Overgrown Key Summoner | `75.9` Voltaic Chain + Overgrown Key Summoner | `74.7` (Warding/Menacing · 807 · 74 sn) | `73.5` (Warding · 756 · 101 sn) |
 
 **Eternity #1: The Baron's Tusk Melee** (Melee) · `78.7` puan · `Warding` · ~1104 DPS · ~54 sn
@@ -796,7 +796,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 - **Silah:** `Rainbow Rod` · **destek:** `Spider Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Squire's Great Helm` + `Squire's Plating` + `Apprentice's Trousers`
 - **Aksesuarlar (6):** `Butterfly Wings`, `Aeolus Boots`, `Supreme Deathbringer Fairy`, `Star Veil`, `Pure Heart`, `Biotonic`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-10.3` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-8.3` puan).
 - Ranged (`74.8` · kolaylık `3.5`): `Chlorophyte Shotbow` (`Holy Arrows`) + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire's Great Helm` + `Huntress's Jerkin` + `Squire's Greaves`
 - Karma (`73.6` · kolaylık `3.5`): `Venom Staff` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Squire Armor`
 - Melee (`73.5` · kolaylık `3.5`): `The Baron's Tusk` + `Spider Staff`, `Queen Spider Staff`, `Golden Shower` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
@@ -837,7 +837,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 - **Silah:** `Crystalline Congregation` · **destek:** `Expixive Staff`, `Queen Spider Staff`, `Golden Shower`
 - **Zırh:** `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - **Aksesuarlar (6):** `Flame Wings`, `Aeolus Boots`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Biotonic`, `Star Veil`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-6.6` puan).
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Scaly Truffle` (`-5.4` puan).
 - Ranged (`65.1` · kolaylık `4.5`): `Chlorophyte Shotbow` (`Holy Arrows`) + `Expixive Staff`, `Queen Spider Staff`, `Golden Shower` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - Karma (`64.9` · kolaylık `4.5`): `Rainbow Rod` + `Expixive Staff`, `Queen Spider Staff`, `Golden Shower` · `Turtle Armor`
 - Melee (`64.4` · kolaylık `5.0`): `Twinrangs` + `Expixive Staff`, `Queen Spider Staff`, `Golden Shower` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
@@ -866,28 +866,28 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Scourge of the Corruptor Melee *(Melee)* | `76.8` | `74.0` | `73.0` (Warding · 1967 · 82 sn) | `73.6` (Warding · 1971 · 104 sn) |
-| 2 | Razorpine Mage *(Magic)* | `76.7` | `73.9` | `70.6` (Armored · 1800 · 89 sn) | `70.4` (Warding · 1570 · 131 sn) |
-| 3 | The Eye of Cthulhu + Deadly Sphere Hibrit *(Karma)* | `78.4` Terra Blade + Deadly Sphere Hibrit | `76.5` Terra Blade + Deadly Sphere Hibrit | `70.6` (Warding · 1585 · 102 sn) | `71.6` (Warding · 1639 · 125 sn) |
+| 1 | Scourge of the Corruptor Melee *(Melee)* | `78.4` Terra Blade Melee | `76.5` Terra Blade Melee | `73.0` (Warding · 1967 · 82 sn) | `73.6` (Warding · 1971 · 104 sn) |
+| 2 | Terra Blade + Deadly Sphere Hibrit *(Karma)* | `77.3` Scourge of the Corruptor + Deadly Sphere Hibrit | `75.1` Scourge of the Corruptor + Deadly Sphere Hibrit | `70.7` (Warding · 1601 · 100 sn) | `71.7` (Warding · 1656 · 124 sn) |
+| 3 | Razorpine Mage *(Magic)* | `76.7` | `73.9` | `70.6` (Armored · 1800 · 89 sn) | `70.4` (Warding · 1570 · 131 sn) |
 | 4 | Stake Launcher Ranger *(Ranged)* | `74.7` Snowman Cannon Ranger | `72.3` Snowman Cannon Ranger | `69.5` (Warding/Menacing · 1741 · 92 sn) | `70.4` (Warding · 1574 · 130 sn) |
 | 5 | Morning Star + Deadly Sphere Summoner *(Summoner)* | `74.1` | `70.2` | `67.1` (Armored · 1823 · 88 sn) | `66.2` (Armored · 1783 · 115 sn) |
 
 **Eternity #1: Scourge of the Corruptor Melee** (Melee) · `73.0` puan · `Warding` · ~1967 DPS · ~82 sn
 
-≈ **Yakın seçenekler:** Magic, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Karma, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `5.0/5` · uzaktan vurur
 - **Silah:** `Scourge of the Corruptor` · **destek:** `Deadly Sphere Staff`, `Queen Spider Staff`
 - **Zırh:** `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - **Aksesuarlar (6):** `Spooky Wings`, `Star Veil`, `Reinforced Plating`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Biotonic`
 - **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Ancient Horn` (`-4.3` puan). Bu bossa yakınken uçan binekten düşersin, yalnız yürüyen binek işe yarar.
+- Karma (`70.7` · kolaylık `4.5`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - Magic (`70.6` · kolaylık `4.5`): `Razorpine` + `Deadly Sphere Staff`, `Queen Spider Staff` · `Hallowed Hood` + `Hallowed Plate Mail` + `Hallowed Greaves`
-- Karma (`70.6` · kolaylık `4.5`): `The Eye of Cthulhu` + `Deadly Sphere Staff`, `Queen Spider Staff` · `Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`
 - Ranged (`69.5` · kolaylık `4.5`): `Stake Launcher` (`Stakes`) + `Deadly Sphere Staff`, `Queen Spider Staff` · `Squire's Great Helm` + `Shroomite Breastplate` + `Squire's Greaves`
 - Summoner (`67.1` · kolaylık `4.0`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff` · `Spooky Armor`
 - **Masochist #1:** Scourge of the Corruptor Melee (`73.6` · `Warding`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Queen Spider Staff` · **`Hallowed Mask` + `Squire's Plating` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Supreme Deathbringer Fairy`, `Reinforced Plating`, `Pure Heart`, `Biotonic`, `Star Veil`
-- **Expert #1:** Terra Blade + Deadly Sphere Hibrit (`76.5` · `Warding`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Hallowed Mask` + `Monk's Shirt` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Fire Gauntlet`, `Ankh Shield`, `Star Veil`, `Berserker's Glove`
-- **Classic #1:** Terra Blade + Deadly Sphere Hibrit (`78.4` · `Menacing`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Hallowed Mask` + `Monk's Shirt` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Fire Gauntlet`, `Ankh Shield`, `Star Veil`
+- **Expert #1:** Terra Blade Melee (`76.5` · `Warding`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Hallowed Mask` + `Monk's Shirt` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Fire Gauntlet`, `Ankh Shield`, `Star Veil`, `Berserker's Glove`
+- **Classic #1:** Terra Blade Melee (`78.4` · `Menacing`): `Terra Blade` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Hallowed Mask` + `Monk's Shirt` + `Squire's Greaves`** · `Spooky Wings`, `Master Ninja Gear`, `Fire Gauntlet`, `Ankh Shield`, `Star Veil`
 
 **Taktik (Eternity):**
 
@@ -910,26 +910,26 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Laser Machinegun Mage *(Magic)* | `83.5` | `83.4` | `85.1` (Menacing · 2768 · 27 sn) | `84.4` (Warding · 2734 · 35 sn) |
-| 2 | Influx Waver Melee *(Melee)* | `81.7` | `80.9` | `84.4` (Warding · 2307 · 32 sn) | `84.0` (Warding · 2431 · 39 sn) |
-| 3 | Scourge of the Corruptor + Deadly Sphere Hibrit *(Karma)* | `81.1` | `80.2` | `83.7` (Warding/Menacing · 2333 · 32 sn) | `83.3` (Warding · 2260 · 42 sn) |
+| 1 | Influx Waver Melee *(Melee)* | `82.3` | `82.4` | `85.8` (Menacing · 2828 · 26 sn) | `85.4` (Warding · 2788 · 34 sn) |
+| 2 | Laser Machinegun Mage *(Magic)* | `83.5` | `83.4` | `85.4` (Menacing · 2863 · 26 sn) | `84.4` (Warding · 2734 · 35 sn) |
+| 3 | Scourge of the Corruptor + Deadly Sphere Hibrit *(Karma)* | `81.9` Razorpine + Deadly Sphere Hibrit | `81.7` | `85.3` (Menacing · 2682 · 28 sn) | `84.8` (Warding · 2620 · 36 sn) |
 | 4 | Stynger Ranger *(Ranged)* | `79.8` Electrosphere Launcher Ranger | `79.9` Electrosphere Launcher Ranger | `83.5` (Menacing · 2305 · 32 sn) | `82.6` (Warding · 2233 · 43 sn) |
 | 5 | Morning Star + Deadly Sphere Summoner *(Summoner)* | `78.6` | `79.2` | `80.3` (Armored · 2002 · 38 sn) | `79.7` (Warding · 1746 · 55 sn) |
 
-**Eternity #1: Laser Machinegun Mage** (Magic) · `85.1` puan · `Menacing` · ~2768 DPS · ~27 sn
+**Eternity #1: Influx Waver Melee** (Melee) · `85.8` puan · `Menacing` · ~2828 DPS · ~26 sn
 
-≈ **Yakın seçenekler:** Melee, Karma, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Magic, Karma, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
-- **Silah:** `Laser Machinegun` · **destek:** `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower`
-- **Zırh:** `Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`
-- **Aksesuarlar (6):** `Spooky Wings`, `Biotonic`, `Supreme Deathbringer Fairy`, `Shinobi Infiltrator Enchantment`, `Pure Heart`, `Star Veil`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Witch's Broom` (`-1.0` puan).
-- Melee (`84.4` · kolaylık `4.5`): `Influx Waver` + `Deadly Sphere Staff`, `Flameburst Staff`, `Golden Shower` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
-- Karma (`83.7` · kolaylık `5.0`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Flameburst Staff`, `Golden Shower` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
+- **Silah:** `Influx Waver` · **destek:** `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower`
+- **Zırh:** `Valhalla Knight Armor`
+- **Aksesuarlar (6):** `Spooky Wings`, `Star Veil`, `Biotonic`, `Supreme Deathbringer Fairy`, `Shinobi Infiltrator Enchantment`, `Pure Heart`
+- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Witch's Broom` (`-0.4` puan).
+- Magic (`85.4` · kolaylık `4.5`): `Laser Machinegun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · `Dark Artist's Hat` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`
+- Karma (`85.3` · kolaylık `5.0`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · `Valhalla Knight Armor`
 - Ranged (`83.5` · kolaylık `4.5`): `Stynger` (`Stynger Bolts`) + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · `Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Red Riding Leggings`
 - Summoner (`80.3` · kolaylık `4.0`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · `Spooky Armor`
-- **Masochist #1:** Laser Machinegun Mage (`84.4` · `Warding`): `Laser Machinegun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Spooky Wings`, `Master Ninja Gear`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Biotonic`, `Star Veil`, `Sparkling Adoration`
+- **Masochist #1:** Influx Waver Melee (`85.4` · `Warding`): `Influx Waver` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Golden Shower` · **`Valhalla Knight Armor`** · `Spooky Wings`, `Master Ninja Gear`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Sparkling Adoration`, `Biotonic`, `Star Veil`
 - **Expert #1:** Laser Machinegun Mage (`83.4` · `Warding`): `Laser Machinegun` + `Deadly Sphere Staff`, `Flameburst Staff`, `Golden Shower` · **`Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Spooky Wings`, `Valhalla Knight Enchantment`, `Ankh Shield`, `Celestial Shell`, `Star Veil`, `Adamantite Enchantment` · binek `Witch's Broom`
 - **Classic #1:** Laser Machinegun Mage (`83.5` · `Menacing`): `Laser Machinegun` + `Deadly Sphere Staff`, `Flameburst Staff`, `Golden Shower` · **`Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Spooky Wings`, `Valhalla Knight Enchantment`, `Ankh Shield`, `Adamantite Enchantment`, `Star Veil` · binek `Cosmic Car Key`
 
@@ -952,22 +952,22 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Influx Waver Melee *(Melee)* | `75.9` | `74.8` | `73.7` (Armored · 2211 · 65 sn) | `70.8` (Armored · 1874 · 97 sn) |
-| 2 | Scourge of the Corruptor + Deadly Sphere Hibrit *(Karma)* | `75.4` | `74.1` | `73.0` (Armored · 2078 · 69 sn) | `70.1` (Armored · 1767 · 103 sn) |
+| 1 | Influx Waver Melee *(Melee)* | `76.5` | `75.8` | `74.4` (Armored · 2413 · 59 sn) | `70.8` (Armored · 1874 · 97 sn) |
+| 2 | Scourge of the Corruptor + Deadly Sphere Hibrit *(Karma)* | `76.9` Razorpine + Deadly Sphere Hibrit | `76.7` Razorpine + Deadly Sphere Hibrit | `73.7` (Armored · 2278 · 63 sn) | `70.1` (Armored · 1767 · 103 sn) |
 | 3 | Laser Machinegun Mage *(Magic)* | `78.0` | `77.8` | `72.0` (Armored · 2514 · 57 sn) | `67.4` (Armored · 1972 · 92 sn) |
 | 4 | Xenopopper Ranger *(Ranged)* | `75.7` Aerial Bane Ranger | `74.6` Aerial Bane Ranger | `71.7` (Armored · 1952 · 73 sn) | `66.4` (Armored · 2062 · 88 sn) |
 | 5 | Morning Star + Deadly Sphere Summoner *(Summoner)* | `73.0` Morning Star + Expixive Summoner | `71.8` Morning Star + Expixive Summoner | `66.5` (Armored · 1369 · 104 sn) | `60.8` (Armored · 1479 · 123 sn) |
 
-**Eternity #1: Influx Waver Melee** (Melee) · `73.7` puan · `Armored` · ~2211 DPS · ~65 sn
+**Eternity #1: Influx Waver Melee** (Melee) · `74.4` puan · `Armored` · ~2413 DPS · ~59 sn
 
 ≈ **Yakın seçenekler:** Karma, Magic, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
 - **Silah:** `Influx Waver` · **destek:** `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath`
-- **Zırh:** `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
+- **Zırh:** `Valhalla Knight's Helm` + `Squire's Plating` + `Valhalla Knight's Greaves`
 - **Aksesuarlar (6):** `Betsy's Wings`, `Master Ninja Gear`, `Supreme Deathbringer Fairy`, `Star Veil`, `Pure Heart`, `Biotonic`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Witch's Broom` (`-4.4` puan).
-- Karma (`73.0` · kolaylık `5.0`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Witch's Broom` (`-3.5` puan).
+- Karma (`73.7` · kolaylık `5.0`): `Scourge of the Corruptor` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight's Helm` + `Squire's Plating` + `Valhalla Knight's Greaves`
 - Magic (`72.0` · kolaylık `4.5`): `Laser Machinegun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Dark Artist Armor`
 - Ranged (`71.7` · kolaylık `4.5`): `Xenopopper` (`Ichor Bullets`) + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight's Helm` + `Red Riding Dress` + `Valhalla Knight's Greaves`
 - Summoner (`66.5` · kolaylık `3.5`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
@@ -993,25 +993,25 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Bubble Gun Mage *(Magic)* | `79.9` | `79.5` | `81.8` (Armored · 3103 · 41 sn) | `79.2` (Armored · 3002 · 54 sn) |
-| 2 | Tsunami Ranger *(Ranged)* | `77.6` | `76.9` | `79.5` (Armored · 2430 · 52 sn) | `77.0` (Armored · 2268 · 72 sn) |
-| 3 | Influx Waver Melee *(Melee)* | `77.0` Flairon Melee | `75.7` Flairon Melee | `79.2` (Armored · 2354 · 54 sn) | `76.5` (Warding · 2102 · 77 sn) |
-| 4 | Flairon + Tempest Hibrit *(Karma)* | `76.2` Influx Waver + Deadly Sphere Hibrit | `75.4` Influx Waver + Deadly Sphere Hibrit | `77.1` (Armored · 1931 · 66 sn) | `75.3` Flairon + Deadly Sphere Hibrit (Armored · 2080 · 78 sn) |
-| 5 | Morning Star + Deadly Sphere Summoner *(Summoner)* | `72.8` | `72.9` | `71.9` (Armored · 1523 · 84 sn) | `68.7` (Armored · 1155 · 141 sn) |
+| 1 | Bubble Gun Mage *(Magic)* | `79.9` | `79.5` | `81.9` (Armored · 3201 · 40 sn) | `79.2` (Armored · 3002 · 54 sn) |
+| 2 | Influx Waver Melee *(Melee)* | `77.9` Flairon Melee | `77.8` Flairon Melee | `79.7` (Armored · 2725 · 47 sn) | `77.2` (Armored · 2474 · 66 sn) |
+| 3 | Tsunami Ranger *(Ranged)* | `77.6` | `76.9` | `79.7` (Armored · 2892 · 44 sn) | `77.0` (Armored · 2540 · 64 sn) |
+| 4 | Flairon + Tempest Hibrit *(Karma)* | `78.7` Laser Machinegun + Deadly Sphere Hibrit | `78.4` Laser Machinegun + Deadly Sphere Hibrit | `77.9` (Armored · 2285 · 56 sn) | `75.1` (Armored · 2046 · 79 sn) |
+| 5 | Morning Star + Deadly Sphere Summoner *(Summoner)* | `72.8` | `72.9` | `72.9` (Armored · 1568 · 81 sn) | `69.6` (Armored · 1369 · 119 sn) |
 
-**Eternity #1: Bubble Gun Mage** (Magic) · `81.8` puan · `Armored` · ~3103 DPS · ~41 sn
+**Eternity #1: Bubble Gun Mage** (Magic) · `81.9` puan · `Armored` · ~3201 DPS · ~40 sn
 
-≈ **Yakın seçenekler:** Ranged, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
 - **Silah:** `Bubble Gun` · **destek:** `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath`
 - **Zırh:** `Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`
-- **Aksesuarlar (6):** `Mutant Antibodies`, `Devilshield`, `Supreme Deathbringer Fairy`, `Star Veil`, `Biotonic`, `Pure Heart`
-- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+1.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`79.5` · kolaylık `4.5`): `Tsunami` (`Holy Arrows`) + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Red Riding Leggings`
-- Melee (`79.2` · kolaylık `4.5`): `Influx Waver` + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Hallowed Mask` + `Valhalla Knight's Breastplate` + `Valhalla Knight's Greaves`
-- Karma (`77.1` · kolaylık `5.0`): `Flairon` + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Hallowed Mask` + `Valhalla Knight's Breastplate` + `Valhalla Knight's Greaves`
-- Summoner (`71.9` · kolaylık `4.0`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
+- **Aksesuarlar (6):** `Mutant Antibodies`, `Brain of Confusion`, `Supreme Deathbringer Fairy`, `Star Veil`, `Biotonic`, `Pure Heart`
+- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+2.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`79.7` · kolaylık `4.5`): `Influx Waver` + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
+- Ranged (`79.7` · kolaylık `4.5`): `Tsunami` (`Holy Arrows`) + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Red Riding Leggings`
+- Karma (`77.9` · kolaylık `5.0`): `Flairon` + `Tempest Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
+- Summoner (`72.9` · kolaylık `4.0`): `Morning Star` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
 - **Masochist #1:** Bubble Gun Mage (`79.2` · `Armored`): `Bubble Gun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Squire's Great Helm` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Mutant Antibodies`, `Pure Heart`, `Supreme Deathbringer Fairy`, `Star Veil`, `Biotonic`, `Brain of Confusion`, `Devilshield` · binek `Shrimpy Truffle`
 - **Expert #1:** Bubble Gun Mage (`79.5` · `Warding/Menacing`): `Bubble Gun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Fishron Wings`, `Valhalla Knight Enchantment`, `Star Veil`, `Ankh Shield`, `Devilshield`, `Celestial Shell` · binek `Witch's Broom`
 - **Classic #1:** Bubble Gun Mage (`79.9` · `Menacing`): `Bubble Gun` + `Deadly Sphere Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Spectre Mask` + `Valhalla Knight's Breastplate` + `Dark Artist's Leggings`** · `Fishron Wings`, `Master Ninja Gear`, `Ankh Shield`, `Star Veil`, `Adamantite Enchantment`
@@ -1035,26 +1035,26 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Bubble Gun Mage *(Magic)* | `83.1` | `81.7` | `74.8` (Armored · 3311 · 34 sn) | `69.9` (Armored · 3018 · 47 sn) |
-| 2 | Tsunami Ranger *(Ranged)* | `81.6` | `80.4` | `73.4` (Armored · 2814 · 40 sn) | `68.8` (Armored · 2470 · 58 sn) |
-| 3 | Influx Waver Melee *(Melee)* | `79.4` | `78.8` | `72.6` (Armored · 2520 · 44 sn) | `68.0` (Armored · 2189 · 65 sn) |
-| 4 | Starlight + Terraprisma Hibrit *(Karma)* | `82.1` Laser Machinegun + Terraprisma Hibrit | `78.1` | `71.3` (Armored · 2424 · 46 sn) | `69.1` Stellar Tune + Terraprisma Hibrit (Armored · 2095 · 68 sn) |
-| 5 | Kaleidoscope + Terraprisma Summoner *(Summoner)* | `80.9` | `79.1` | `68.9` (Armored · 2590 · 43 sn) | `64.1` (Armored · 1773 · 80 sn) |
+| 1 | Bubble Gun Mage *(Magic)* | `83.1` | `81.7` | `75.5` (Armored · 3564 · 31 sn) | `70.7` (Armored · 3330 · 43 sn) |
+| 2 | Influx Waver Melee *(Melee)* | `81.5` | `80.1` | `74.0` (Armored · 2700 · 42 sn) | `69.6` (Armored · 2271 · 63 sn) |
+| 3 | Tsunami Ranger *(Ranged)* | `81.6` | `80.4` | `73.9` (Armored · 3377 · 33 sn) | `69.6` (Armored · 3018 · 47 sn) |
+| 4 | Stellar Tune + Terraprisma Hibrit *(Karma)* | `82.1` Laser Machinegun + Terraprisma Hibrit | `80.6` Laser Machinegun + Terraprisma Hibrit | `73.4` (Armored · 2212 · 51 sn) | `69.7` (Armored · 2212 · 65 sn) |
+| 5 | Kaleidoscope + Terraprisma Summoner *(Summoner)* | `80.9` | `79.1` | `69.6` (Armored · 2825 · 40 sn) | `64.1` (Armored · 1773 · 80 sn) |
 
-**Eternity #1: Bubble Gun Mage** (Magic) · `74.8` puan · `Armored` · ~3311 DPS · ~34 sn
+**Eternity #1: Bubble Gun Mage** (Magic) · `75.5` puan · `Armored` · ~3564 DPS · ~31 sn
 
-≈ **Yakın seçenekler:** Ranged, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Ranged, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
 - **Silah:** `Bubble Gun` · **destek:** `Terraprisma`, `Flameburst Staff`
 - **Zırh:** `Spectre Mask` + `Beetle Shell` + `Dark Artist's Leggings`
-- **Aksesuarlar (6):** `Mutant Antibodies`, `Biotonic`, `Reinforced Plating`, `Pure Heart`, `Precision Seal`, `Star Veil`
-- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+3.2` puan). Sütun saldırısı değerse binekten düşersin. `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`73.4` · kolaylık `4.5`): `Tsunami` (`Holy Arrows`) + `Terraprisma`, `Flameburst Staff` · `Valhalla Knight's Helm` + `Red Riding Dress` + `Valhalla Knight's Greaves`
-- Melee (`72.6` · kolaylık `4.5`): `Influx Waver` + `Terraprisma`, `Flameburst Staff` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
-- Karma (`71.3` · kolaylık `4.0`): `Starlight` + `Terraprisma`, `Flameburst Staff` · `Hallowed Mask` + `Shinobi Infiltrator's Torso` + `Valhalla Knight's Greaves`
-- Summoner (`68.9` · kolaylık `4.0`): `Kaleidoscope` + `Terraprisma`, `Queen Spider Staff` · `Spooky Armor`
-- **Masochist #1:** Bubble Gun Mage (`69.9` · `Armored`): `Bubble Gun` + `Terraprisma`, `Flameburst Staff` · **`Spectre Mask` + `Dark Artist's Robes` + `Dark Artist's Leggings`** · `Empress Wings`, `Star Veil`, `Pure Heart`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Master Ninja Gear`
+- **Aksesuarlar (6):** `Mutant Antibodies`, `Biotonic`, `Supreme Deathbringer Fairy`, `Pure Heart`, `Precision Seal`, `Star Veil`
+- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+4.0` puan). Sütun saldırısı değerse binekten düşersin. `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`74.0` · kolaylık `4.5`): `Influx Waver` + `Terraprisma`, `Flameburst Staff` · `Hallowed Mask` + `Beetle Shell` + `Valhalla Knight's Greaves`
+- Ranged (`73.9` · kolaylık `4.5`): `Tsunami` (`Holy Arrows`) + `Terraprisma`, `Flameburst Staff` · `Red Riding Armor`
+- Karma (`73.4` · kolaylık `4.5`): `Stellar Tune` + `Terraprisma`, `Flameburst Staff` · `Beetle Armor`
+- Summoner (`69.6` · kolaylık `4.0`): `Kaleidoscope` + `Terraprisma`, `Queen Spider Staff` · `Spooky Armor`
+- **Masochist #1:** Bubble Gun Mage (`70.7` · `Armored`): `Bubble Gun` + `Terraprisma`, `Flameburst Staff` · **`Spectre Mask` + `Beetle Shell` + `Dark Artist's Leggings`** · `Mutant Antibodies`, `Star Veil`, `Reinforced Plating`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Devilshield` · binek `Shrimpy Truffle`
 - **Expert #1:** Bubble Gun Mage (`81.7` · `Menacing`): `Bubble Gun` + `Terraprisma`, `Flameburst Staff` · **`Dark Artist Armor`** · `Empress Wings`, `Master Ninja Gear`, `Ankh Shield`, `Star Veil`, `Devilshield`, `Adamantite Enchantment`
 - **Classic #1:** Bubble Gun Mage (`83.1` · `Menacing`): `Bubble Gun` + `Terraprisma`, `Flameburst Staff` · **`Dark Artist Armor`** · `Empress Wings`, `Shinobi Infiltrator Enchantment`, `Ankh Shield`, `Adamantite Enchantment`, `Star Veil`
 
@@ -1078,27 +1078,27 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | 4 Sınıf Rotasyonu *(Karma)* | `79.0` | `73.6` | `63.1` (Armored · 5874 · 80 sn) | `57.4` (Armored · 8588 · 70 sn) |
+| 1 | 4 Sınıf Rotasyonu *(Karma)* | `79.0` | `73.6` | `62.6` (Armored · 8588 · 54 sn) | `57.4` (Armored · 8588 · 70 sn) |
 | 2 | Phantasm Ranger *(Ranged)* | `79.8` | `74.5` | `62.5` (Armored · 8165 · 57 sn) | `56.5` (Armored · 8135 · 73 sn) |
 | 3 | Bubble Gun Mage *(Magic)* | `78.6` Nebula Arcanum Mage | `73.3` Nebula Arcanum Mage | `62.4` (Armored · 5392 · 87 sn) | `56.5` (Armored · 5359 · 111 sn) |
-| 4 | Flairon Melee *(Melee)* | `76.4` | `71.1` | `60.7` (Armored · 5299 · 88 sn) | `55.0` (Armored · 5299 · 113 sn) |
+| 4 | Influx Waver Melee *(Melee)* | `76.4` Flairon Melee | `72.1` Flairon Melee | `60.7` (Armored · 4622 · 101 sn) | `54.8` (Armored · 4592 · 130 sn) |
 | 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `78.4` | `72.2` | `55.1` (Armored · 3742 · 125 sn) | `49.1` (Armored · 3612 · 165 sn) |
 
-**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `63.1` puan · `Armored` · ~5874 DPS · ~80 sn
+**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `62.6` puan · `Armored` · ~8588 DPS · ~54 sn
 
 ≈ **Yakın seçenekler:** Ranged, Magic, Melee. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `3.0/5` · orta menzil · biraz yaklaşman gerekir, 4 silah arasında geçiş
-- **En rahat:** Flairon Melee (Melee) · kolaylık `5.0/5` · `60.7` puan
-- **Silah:** `Flairon` + `Phantasm` (`Holy Arrows`) + `Bubble Gun` + `Kaleidoscope` · **destek:** `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath`
-- **Zırh:** `Beetle Armor`
-- **Aksesuarlar (7):** `Mutant Antibodies`, `Pure Heart`, `Star Veil`, `Precision Seal`, `Sparkling Adoration`, `Supreme Deathbringer Fairy`, `Spectre Enchantment`
-- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+0.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- **Kolaylık:** `2.0/5` · orta menzil · biraz yaklaşman gerekir, 4 silah arasında geçiş, nişan ister, ~5 vuruşta ölürsün
+- **En rahat:** Bubble Gun Mage (Magic) · kolaylık `4.5/5` · `62.4` puan
+- **Silah:** `Influx Waver` + `Phantasm` (`Holy Arrows`) + `Bubble Gun` + `Kaleidoscope` · **destek:** `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath`
+- **Zırh:** `Gaia Offense Armor`
+- **Aksesuarlar (7):** `Empress Wings`, `Pure Heart`, `Star Veil`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Shinobi Infiltrator Enchantment`
+- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`+0.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
 - Ranged (`62.5` · kolaylık `4.0`): `Phantasm` (`Holy Arrows`) + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Magic (`62.4` · kolaylık `4.5`): `Bubble Gun` + `Stardust Dragon Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Spectre Mask` + `Gaia Plate` + `Dark Artist's Leggings`
-- Melee (`60.7` · kolaylık `5.0`): `Flairon` + `Stardust Dragon Staff`, `Flameburst Staff`, `Betsy's Wrath` · `Hallowed Mask` + `Gaia Plate` + `Valhalla Knight's Greaves`
+- Melee (`60.7` · kolaylık `4.5`): `Influx Waver` + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Shinobi Infiltrator's Helmet` + `Gaia Plate` + `Valhalla Knight's Greaves`
 - Summoner (`55.1` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · `Spooky Armor`
-- **Masochist #1:** 4 Sınıf Rotasyonu (`57.4` · `Armored`): `Flairon` + `Phantasm` (`Holy Arrows`) + `Bubble Gun` + `Kaleidoscope` + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Gaia Offense Armor`** · `Spooky Wings`, `Pure Heart`, `Star Veil`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Worm Scarf`, `Shinobi Infiltrator Enchantment` · **En rahat:** Flairon Melee
+- **Masochist #1:** 4 Sınıf Rotasyonu (`57.4` · `Armored`): `Influx Waver` + `Phantasm` (`Holy Arrows`) + `Bubble Gun` + `Kaleidoscope` + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Gaia Offense Armor`** · `Spooky Wings`, `Pure Heart`, `Star Veil`, `Precision Seal`, `Biotonic`, `Supreme Deathbringer Fairy`, `Worm Scarf`, `Shinobi Infiltrator Enchantment` · **En rahat:** Bubble Gun Mage
 - **Expert #1:** Phantasm Ranger (`74.5` · `Menacing`): `Phantasm` (`Holy Arrows`) + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Gaia Armor`** · `Empress Wings`, `Master Ninja Gear`, `Ankh Shield`, `Devilshield`, `Worm Scarf`, `Star Veil` · **En rahat:** Flairon Melee
 - **Classic #1:** Phantasm Ranger (`79.8` · `Menacing`): `Phantasm` (`Holy Arrows`) + `Stardust Dragon Staff`, `Queen Spider Staff`, `Betsy's Wrath` · **`Gaia Offense Armor`** · `Empress Wings`, `Master Ninja Gear`, `Ankh Shield`, `Star Veil`, `Adamantite Enchantment`
 
@@ -1112,6 +1112,7 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 - **Al:** `Chalice of the Moon` (envanterde de çalışır) ve 150 `Luminite`.
 - **İlk iş:** 25 `Luminite Bar` ile `Luminite Omniforge`. Force'lar ve sınıf Soul'ları burada yapılır.
 - **Yap:** kendi sınıfının Soul'u ve `Colossus Soul`; sütun zırhını da burada tamamla.
+- **Yap:** `Miss Drakovi's Fishing Pole` (Champion'ların çoğunda Ranger'ın en iyi silahı): `Golden Fishing Rod` + `Obsidian Swordfish` + `Toxikarp` + `Crystal Serpent` + `Zephyr Fish` + 200 `Bone` + 30 `Soul of Night` + 5 `Luminite Bar`, `Luminite Omniforge`'da. Malzemesi bol balık tutma ister; `Zephyr Fish` çıkmazsa `Celebration Mk2` yakın sonuç verir.
 - **Yap:** `Mark of the Master`. `Chalice of the Moon` tarifte harcanır ama etkisi kalır.
 - **Sıradaki, 8 Champion:** `Ancient Manipulator`'da `Sigil of Champions` yap. Hangi biyomda kullanırsan oranın Champion'ı gelir.
 
@@ -1122,27 +1123,27 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Terrarian Melee *(Melee)* | `84.7` | `88.1` | `90.1` (Lucky/Menacing · 14909 · 27 sn) | `89.4` (Lucky/Menacing · 15276 · 39 sn) |
-| 2 | Celebration Mk2 Ranger *(Ranged)* | `85.9` | `87.9` | `89.7` (Armored · 15535 · 26 sn) | `88.3` (Armored · 15493 · 39 sn) |
-| 3 | Last Prism Mage *(Magic)* | `86.3` | `88.1` | `88.6` (Armored · 13389 · 30 sn) | `87.9` (Armored · 13157 · 46 sn) |
-| 4 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `85.5` | `86.5` | `88.0` (Armored · 13216 · 30 sn) | `86.5` (Armored · 12227 · 49 sn) |
-| 5 | Meowmere + Stardust Dragon Hibrit *(Karma)* | `85.7` | `86.7` | `87.6` (Menacing · 10716 · 37 sn) | `87.9` (Lucky/Menacing · 12512 · 48 sn) |
+| 1 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `86.2` | `89.6` | `90.4` (Armored · 17177 · 23 sn) | `89.0` (Armored · 17129 · 35 sn) |
+| 2 | Terrarian Melee *(Melee)* | `86.0` | `88.4` | `90.1` (Lucky/Menacing · 14909 · 27 sn) | `89.4` (Lucky/Menacing · 15276 · 39 sn) |
+| 3 | Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit *(Karma)* | `85.8` | `88.0` | `89.4` (Menacing · 14804 · 27 sn) | `88.4` (Lucky/Menacing · 13399 · 45 sn) |
+| 4 | Last Prism Mage *(Magic)* | `86.3` | `89.5` | `88.6` (Armored · 13389 · 30 sn) | `87.9` (Armored · 13157 · 46 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `85.5` | `88.0` | `88.0` (Armored · 13216 · 30 sn) | `86.5` (Armored · 12227 · 49 sn) |
 
-**Eternity #1: Terrarian Melee** (Melee) · `90.1` puan · `Lucky/Menacing` · ~14909 DPS · ~27 sn
+**Eternity #1: Miss Drakovi's Fishing Pole Ranger** (Ranged) · `90.4` puan · `Armored` · ~17177 DPS · ~23 sn
 
-≈ **Yakın seçenekler:** Ranged, Magic, Summoner. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `5.0/5` · uzaktan vurur
-- **Silah:** `Terrarian` · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
-- **Zırh:** `Solar Flare Armor`
-- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
-- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.3` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`89.7` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
+- **Silah:** `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Zırh:** `Gaia Offense Armor`
+- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Force of Earth`, `Supersonic Soul`, `Sparkling Adoration`, `Force of Nature`
+- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`90.1` · kolaylık `4.5`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- Karma (`89.4` · kolaylık `4.5`): `Miss Drakovi's Fishing Pole - Melee` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
 - Magic (`88.6` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Summoner (`88.0` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- Karma (`87.6` · kolaylık `4.5`): `Meowmere` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - **Masochist #1:** Terrarian Melee (`89.4` · `Lucky/Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
-- **Expert #1:** Last Prism Mage (`88.1` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Shinobi Infiltrator's Helmet` + `Gaia Plate` + `Stardust Leggings`** · `Force of Life`, `Solar Enchantment`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Star Veil` · binek `Witch's Broom`
+- **Expert #1:** Miss Drakovi's Fishing Pole Ranger (`89.6` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Force of Earth`, `Worm Scarf`, `Solar Enchantment` · binek `Witch's Broom`
 - **Classic #1:** Last Prism Mage (`86.3` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Dark Artist's Hat` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Spirit`, `Star Veil`, `Conjurist's Soul` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
@@ -1163,28 +1164,28 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Terrarian Melee *(Melee)* | `85.5` | `90.4` | `91.6` (Menacing · 12558 · 18 sn) | `91.1` (Armored · 12630 · 27 sn) |
-| 2 | Celebration Mk2 Ranger *(Ranged)* | `85.1` The Big Sting Ranger | `88.7` | `90.9` (Armored · 14057 · 16 sn) | `89.2` (Armored · 11226 · 31 sn) |
-| 3 | Meowmere + Big Brain Buster Hibrit *(Karma)* | `84.0` Meowmere + Stardust Dragon Hibrit | `89.3` Meowmere + Stardust Dragon Hibrit | `90.2` (Lucky/Menacing · 10180 · 23 sn) | `89.8` (Armored · 10344 · 33 sn) |
-| 4 | Last Prism Mage *(Magic)* | `85.4` | `89.0` | `89.8` (Armored · 10746 · 21 sn) | `89.2` Twilight Compendium Mage (Armored · 10000 · 34 sn) |
-| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `83.7` | `87.4` | `88.9` (Armored · 9566 · 24 sn) | `88.0` (Armored · 9484 · 36 sn) |
+| 1 | Terrarian Melee *(Melee)* | `85.9` | `91.1` | `91.9` (Lucky/Menacing · 14212 · 16 sn) | `91.1` (Armored · 12630 · 27 sn) |
+| 2 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `85.6` | `91.6` | `91.6` (Armored · 15968 · 14 sn) | `90.1` (Armored · 11919 · 29 sn) |
+| 3 | Miss Drakovi's Fishing Pole + Big Brain Buster Hibrit *(Karma)* | `85.5` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `90.7` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `91.2` (Lucky/Menacing · 11880 · 19 sn) | `90.4` (Armored · 11264 · 31 sn) |
+| 4 | Last Prism Mage *(Magic)* | `85.4` | `91.5` | `89.8` (Armored · 10746 · 21 sn) | `89.2` Twilight Compendium Mage (Armored · 10000 · 34 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `83.7` | `90.4` | `88.9` (Armored · 9566 · 24 sn) | `88.0` (Armored · 9484 · 36 sn) |
 
-**Eternity #1: Terrarian Melee** (Melee) · `91.6` puan · `Menacing` · ~12558 DPS · ~18 sn
+**Eternity #1: Terrarian Melee** (Melee) · `91.9` puan · `Lucky/Menacing` · ~14212 DPS · ~16 sn
 
-≈ **Yakın seçenekler:** Ranged, Karma, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Ranged, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `5.0/5` · uzaktan vurur
+- **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
 - **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
 - **Zırh:** `Solar Flare Armor`
-- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`
-- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`90.9` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
-- Karma (`90.2` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Force of Nature`, `Berserker's Soul`
+- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.2` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Ranged (`91.6` · kolaylık `4.5`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- Karma (`91.2` · kolaylık `4.5`): `Miss Drakovi's Fishing Pole - Melee` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`89.8` · kolaylık `4.5`): `Last Prism` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Summoner (`88.9` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`91.1` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`90.4` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
-- **Classic #1:** Terrarian Melee (`85.5` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Berserker's Soul`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Will` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`91.1` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
+- **Expert #1:** Miss Drakovi's Fishing Pole Ranger (`91.6` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Force of Earth`, `Worm Scarf`, `Devilshield` · binek `Witch's Broom`
+- **Classic #1:** Terrarian Melee (`85.9` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Nature`, `Ankh Shield`, `Force of Will`, `Star Veil`, `Solar Enchantment` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -1204,28 +1205,28 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Terrarian Melee *(Melee)* | `77.1` | `82.9` | `85.1` (Lucky/Menacing · 14212 · 45 sn) | `83.9` (Armored · 13430 · 72 sn) |
-| 2 | Celebration Mk2 Ranger *(Ranged)* | `77.4` | `81.7` | `84.1` (Armored · 14057 · 46 sn) | `81.9` (Armored · 14020 · 68 sn) |
-| 3 | Last Prism Mage *(Magic)* | `77.8` | `82.1` | `82.2` (Armored · 11646 · 55 sn) | `81.2` Twilight Compendium Mage (Armored · 10678 · 90 sn) |
-| 4 | Meowmere + Big Brain Buster Hibrit *(Karma)* | `75.0` Meowmere + Stardust Dragon Hibrit | `81.2` Meowmere + Stardust Dragon Hibrit | `82.1` (Lucky/Menacing · 10180 · 63 sn) | `81.9` (Lucky/Menacing · 11921 · 80 sn) |
-| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `76.5` | `79.7` | `80.7` (Armored · 10316 · 62 sn) | `79.8` (Armored · 9800 · 98 sn) |
+| 1 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `78.1` | `84.6` | `85.2` (Armored · 15968 · 40 sn) | `83.0` (Armored · 15723 · 61 sn) |
+| 2 | Terrarian Melee *(Melee)* | `77.7` | `83.4` | `85.1` (Lucky/Menacing · 14212 · 45 sn) | `83.9` (Armored · 13430 · 72 sn) |
+| 3 | Miss Drakovi's Fishing Pole + Big Brain Buster Hibrit *(Karma)* | `77.4` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `82.7` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `83.8` (Lucky · 12455 · 51 sn) | `82.8` (Lucky/Menacing · 12208 · 79 sn) |
+| 4 | Last Prism Mage *(Magic)* | `77.8` | `84.4` | `82.2` (Armored · 11646 · 55 sn) | `81.2` Twilight Compendium Mage (Armored · 10678 · 90 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `76.5` | `82.4` | `80.7` (Armored · 10316 · 62 sn) | `79.8` (Armored · 9800 · 98 sn) |
 
-**Eternity #1: Terrarian Melee** (Melee) · `85.1` puan · `Lucky/Menacing` · ~14212 DPS · ~45 sn
+**Eternity #1: Miss Drakovi's Fishing Pole Ranger** (Ranged) · `85.2` puan · `Armored` · ~15968 DPS · ~40 sn
 
-≈ **Yakın seçenekler:** Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `5.0/5` · uzaktan vurur
-- **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
-- **Zırh:** `Solar Flare Armor`
-- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`84.1` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
+- **Silah:** `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Zırh:** `Gaia Offense Armor`
+- **Aksesuarlar (7):** `Mark of the Master`, `Force of Life`, `Colossus Soul`, `Force of Earth`, `Supersonic Soul`, `Sparkling Adoration`, `Force of Nature`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.7` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`85.1` · kolaylık `4.5`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- Karma (`83.8` · kolaylık `4.5`): `Miss Drakovi's Fishing Pole - Melee` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`82.2` · kolaylık `4.5`): `Last Prism` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
-- Karma (`82.1` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Summoner (`80.7` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
 - **Masochist #1:** Terrarian Melee (`83.9` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Solar Enchantment`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`82.9` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Solar Enchantment`, `Force of Will` · binek `Witch's Broom`
-- **Classic #1:** Last Prism Mage (`77.8` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
+- **Expert #1:** Miss Drakovi's Fishing Pole Ranger (`84.6` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Force of Earth`, `Worm Scarf`, `Solar Enchantment` · binek `Witch's Broom`
+- **Classic #1:** Miss Drakovi's Fishing Pole Ranger (`78.1` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -1245,28 +1246,28 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Terrarian Melee *(Melee)* | `77.9` | `82.4` | `85.1` (Lucky/Menacing · 13839 · 58 sn) | `84.7` (Lucky/Menacing · 14994 · 80 sn) |
-| 2 | Celebration Mk2 Ranger *(Ranged)* | `77.8` The Big Sting Ranger | `81.9` The Big Sting Ranger | `84.2` (Lucky/Menacing · 15062 · 53 sn) | `82.9` (Armored · 14241 · 84 sn) |
-| 3 | Twilight Compendium Mage *(Magic)* | `78.4` Last Prism Mage | `82.4` Last Prism Mage | `82.7` (Menacing · 11663 · 69 sn) | `81.8` (Armored · 11259 · 107 sn) |
-| 4 | Meowmere + Big Brain Buster Hibrit *(Karma)* | `77.5` Meowmere + Stardust Dragon Hibrit | `80.6` Meowmere + Stardust Dragon Hibrit | `81.8` (Menacing · 9889 · 81 sn) | `82.6` (Lucky/Menacing · 11618 · 103 sn) |
-| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `77.5` | `80.1` | `80.3` (Armored · 9742 · 82 sn) | `79.7` (Armored · 9472 · 127 sn) |
+| 1 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `78.6` | `84.0` | `85.6` (Lucky · 17541 · 46 sn) | `84.2` (Armored · 16326 · 74 sn) |
+| 2 | Terrarian Melee *(Melee)* | `78.8` | `82.6` | `85.1` (Lucky/Menacing · 13839 · 58 sn) | `84.7` (Lucky/Menacing · 14994 · 80 sn) |
+| 3 | Miss Drakovi's Fishing Pole + Big Brain Buster Hibrit *(Karma)* | `78.5` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `81.8` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `83.9` (Menacing · 12988 · 62 sn) | `83.5` (Lucky/Menacing · 13300 · 90 sn) |
+| 4 | Twilight Compendium Mage *(Magic)* | `78.4` Last Prism Mage | `83.7` Last Prism Mage | `82.7` (Menacing · 11663 · 69 sn) | `81.8` (Armored · 11259 · 107 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `77.5` | `81.8` | `80.1` (Menacing · 10178 · 79 sn) | `79.7` (Armored · 9472 · 127 sn) |
 
-**Eternity #1: Terrarian Melee** (Melee) · `85.1` puan · `Lucky/Menacing` · ~13839 DPS · ~58 sn
+**Eternity #1: Miss Drakovi's Fishing Pole Ranger** (Ranged) · `85.6` puan · `Lucky` · ~17541 DPS · ~46 sn
 
-≈ **Yakın seçenekler:** Ranged, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `4.5/5` · uzaktan vurur · bu boss uzakta duranı zorlar
-- **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
-- **Zırh:** `Solar Flare Armor`
-- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
-- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.2` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`84.2` · kolaylık `4.0`): `Celebration Mk2` (`Rocket III`) + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- **Kolaylık:** `4.0/5` · uzaktan vurur · bu boss uzakta duranı zorlar, nişan ister
+- **Silah:** `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Zırh:** `Gaia Offense Armor`
+- **Aksesuarlar (7):** `Colossus Soul`, `Force of Life`, `Mark of the Master`, `Force of Earth`, `Supersonic Soul`, `Sparkling Adoration`, `Force of Nature`
+- **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`85.1` · kolaylık `4.0`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- Karma (`83.9` · kolaylık `4.0`): `Miss Drakovi's Fishing Pole - Melee` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
 - Magic (`82.7` · kolaylık `4.5`): `Twilight Compendium` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Dark Artist's Hat` + `Gaia Plate` + `Dark Artist's Leggings`
-- Karma (`81.8` · kolaylık `4.0`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
-- Summoner (`80.3` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
+- Summoner (`80.1` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
 - **Masochist #1:** Terrarian Melee (`84.7` · `Lucky/Menacing`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Solar Enchantment`, `Force of Life`
-- **Expert #1:** Last Prism Mage (`82.4` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Dark Artist's Hat` + `Gaia Plate` + `Dark Artist's Leggings`** · `Force of Life`, `Solar Enchantment`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Star Veil` · binek `Witch's Broom`
-- **Classic #1:** Last Prism Mage (`78.4` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Nature`, `Star Veil`, `Conjurist's Soul` · binek `Cosmic Car Key`
+- **Expert #1:** Miss Drakovi's Fishing Pole Ranger (`84.0` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Force of Earth`, `Worm Scarf`, `Solar Enchantment` · binek `Witch's Broom`
+- **Classic #1:** Terrarian Melee (`78.8` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight Armor`** · `Conjurist's Soul`, `Ankh Shield`, `Force of Nature`, `Star Veil`, `Force of Will` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -1286,28 +1287,28 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Celebration Mk2 Ranger *(Ranged)* | `81.9` | `86.0` | `88.9` (Armored · 14766 · 28 sn) | `87.4` (Armored · 14320 · 44 sn) |
-| 2 | Terrarian Melee *(Melee)* | `81.9` | `87.5` | `88.8` (Lucky/Menacing · 13872 · 30 sn) | `88.3` (Armored · 13916 · 45 sn) |
-| 3 | Last Prism Mage *(Magic)* | `82.2` | `86.2` | `88.3` (Armored · 14645 · 29 sn) | `86.8` (Armored · 13011 · 48 sn) |
-| 4 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `80.7` | `84.3` | `87.1` (Armored · 12759 · 33 sn) | `85.6` (Armored · 12398 · 51 sn) |
-| 5 | Meowmere + Stardust Dragon Hibrit *(Karma)* | `81.3` | `86.1` | `87.1` (Lucky/Menacing · 10870 · 39 sn) | `86.7` (Armored · 11476 · 55 sn) |
+| 1 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `82.2` | `89.3` | `89.4` (Armored · 15831 · 26 sn) | `87.9` (Armored · 14315 · 44 sn) |
+| 2 | Terrarian Melee *(Melee)* | `82.3` | `88.4` | `89.1` (Lucky/Menacing · 15587 · 27 sn) | `88.3` (Armored · 13916 · 45 sn) |
+| 3 | Celebration Mk2 + Stardust Dragon Hibrit *(Karma)* | `81.8` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `88.0` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `88.9` (Armored · 14766 · 28 sn) | `87.4` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit (Armored · 12478 · 50 sn) |
+| 4 | Last Prism Mage *(Magic)* | `82.2` | `89.3` | `88.3` (Armored · 14645 · 29 sn) | `86.8` (Armored · 13011 · 48 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `80.7` | `88.0` | `87.1` (Armored · 12759 · 33 sn) | `85.6` (Armored · 12398 · 51 sn) |
 
-**Eternity #1: Celebration Mk2 Ranger** (Ranged) · `88.9` puan · `Armored` · ~14766 DPS · ~28 sn
+**Eternity #1: Miss Drakovi's Fishing Pole Ranger** (Ranged) · `89.4` puan · `Armored` · ~15831 DPS · ~26 sn
 
-≈ **Yakın seçenekler:** Melee, Magic, Summoner, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
-- **Silah:** `Celebration Mk2` (`Rocket III`) · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Silah:** `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
 - **Zırh:** `Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`
 - **Aksesuarlar (7):** `Colossus Soul`, `Force of Life`, `Mark of the Master`, `Force of Earth`, `Supersonic Soul`, `Sparkling Adoration`, `Force of Nature`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.7` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Melee (`88.8` · kolaylık `5.0`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.5` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`89.1` · kolaylık `4.5`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- Karma (`88.9` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`
 - Magic (`88.3` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Dark Artist's Hat` + `Valhalla Knight's Breastplate` + `Stardust Leggings`
 - Summoner (`87.1` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- Karma (`87.1` · kolaylık `4.5`): `Meowmere` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
-- **Masochist #1:** Terrarian Melee (`88.3` · `Armored`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`87.5` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
-- **Classic #1:** Last Prism Mage (`82.2` · `Warding`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`88.3` · `Armored`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
+- **Expert #1:** Last Prism Mage (`89.3` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Dark Artist's Hat` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Solar Enchantment`, `Colossus Soul`, `Force of Earth`, `Worm Scarf`, `Frozen Shield` · binek `Witch's Broom`
+- **Classic #1:** Terrarian Melee (`82.3` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Nature`, `Ankh Shield`, `Solar Enchantment`, `Star Veil`, `Force of Will` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -1327,28 +1328,28 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Terrarian Melee *(Melee)* | `81.9` | `87.1` | `88.9` (Lucky/Menacing · 14585 · 29 sn) | `87.9` (Armored · 12983 · 48 sn) |
-| 2 | Celebration Mk2 Ranger *(Ranged)* | `82.0` | `86.0` | `88.2` (Armored · 15042 · 28 sn) | `86.6` (Armored · 12418 · 51 sn) |
-| 3 | Last Prism Mage *(Magic)* | `82.4` | `86.2` | `87.0` (Armored · 12876 · 33 sn) | `85.9` (Armored · 11453 · 55 sn) |
-| 4 | Meowmere + Big Brain Buster Hibrit *(Karma)* | `80.1` Meowmere + Stardust Dragon Hibrit | `85.7` Meowmere + Stardust Dragon Hibrit | `86.4` (Lucky/Menacing · 10123 · 42 sn) | `86.2` (Armored · 10628 · 59 sn) |
-| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `81.2` | `84.2` | `85.9` (Armored · 12522 · 34 sn) | `84.9` (Armored · 10728 · 59 sn) |
+| 1 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `82.5` | `88.7` | `89.0` (Armored · 16774 · 25 sn) | `87.0` (Armored · 13995 · 45 sn) |
+| 2 | Terrarian Melee *(Melee)* | `82.2` | `87.7` | `88.9` (Lucky/Menacing · 14585 · 29 sn) | `87.9` (Armored · 12983 · 48 sn) |
+| 3 | Miss Drakovi's Fishing Pole + Big Brain Buster Hibrit *(Karma)* | `81.8` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `87.3` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `87.8` (Lucky · 12748 · 33 sn) | `86.9` (Lucky/Menacing · 12477 · 50 sn) |
+| 4 | Last Prism Mage *(Magic)* | `82.4` | `88.6` | `87.0` (Armored · 12876 · 33 sn) | `85.9` (Armored · 11453 · 55 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `81.2` | `87.1` | `85.9` (Armored · 10706 · 39 sn) | `84.9` (Armored · 10728 · 59 sn) |
 
-**Eternity #1: Terrarian Melee** (Melee) · `88.9` puan · `Lucky/Menacing` · ~14585 DPS · ~29 sn
+**Eternity #1: Miss Drakovi's Fishing Pole Ranger** (Ranged) · `89.0` puan · `Armored` · ~16774 DPS · ~25 sn
 
-≈ **Yakın seçenekler:** Ranged, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `5.0/5` · uzaktan vurur
-- **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
-- **Zırh:** `Solar Flare Armor`
-- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`88.2` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
+- **Silah:** `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Zırh:** `Gaia Offense Armor`
+- **Aksesuarlar (7):** `Colossus Soul`, `Force of Life`, `Mark of the Master`, `Force of Earth`, `Supersonic Soul`, `Sparkling Adoration`, `Force of Nature`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.8` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`88.9` · kolaylık `4.5`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- Karma (`87.8` · kolaylık `4.5`): `Miss Drakovi's Fishing Pole - Melee` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`87.0` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
-- Karma (`86.4` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Summoner (`85.9` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`87.9` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`87.1` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
-- **Classic #1:** Last Prism Mage (`82.4` · `Warding/Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`87.9` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
+- **Expert #1:** Miss Drakovi's Fishing Pole Ranger (`88.7` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Force of Earth`, `Worm Scarf`, `Frozen Shield` · binek `Witch's Broom`
+- **Classic #1:** Miss Drakovi's Fishing Pole Ranger (`82.5` · `Warding/Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -1368,27 +1369,27 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Terrarian Melee *(Melee)* | `79.7` | `85.1` | `87.2` (Lucky/Menacing · 15234 · 39 sn) | `86.2` (Lucky/Menacing · 15603 · 58 sn) |
-| 2 | Celebration Mk2 Ranger *(Ranged)* | `80.4` | `84.6` | `86.7` (Armored · 15831 · 38 sn) | `85.4` (Armored · 14806 · 61 sn) |
-| 3 | Last Prism Mage *(Magic)* | `80.8` | `84.9` | `85.4` (Armored · 13697 · 44 sn) | `84.8` (Armored · 13840 · 65 sn) |
-| 4 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `79.7` | `82.7` | `84.7` (Armored · 13911 · 43 sn) | `83.5` (Armored · 12307 · 73 sn) |
-| 5 | Meowmere + Stardust Dragon Hibrit *(Karma)* | `77.9` | `83.6` | `84.4` (Lucky/Menacing · 10594 · 57 sn) | `84.5` (Lucky/Menacing · 12801 · 70 sn) |
+| 1 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `80.8` | `87.1` | `87.4` (Armored · 17418 · 34 sn) | `86.0` (Armored · 15874 · 57 sn) |
+| 2 | Terrarian Melee *(Melee)* | `80.6` | `85.9` | `87.2` (Lucky/Menacing · 15234 · 39 sn) | `86.2` (Lucky/Menacing · 15603 · 58 sn) |
+| 3 | Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit *(Karma)* | `80.3` | `85.4` | `86.3` (Menacing · 15285 · 39 sn) | `85.4` Celebration Mk2 + Stardust Dragon Hibrit (Armored · 14806 · 61 sn) |
+| 4 | Last Prism Mage *(Magic)* | `80.8` | `87.1` | `85.4` (Armored · 13697 · 44 sn) | `84.8` (Armored · 13840 · 65 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `79.7` | `85.4` | `84.7` (Armored · 13911 · 43 sn) | `83.5` (Armored · 12307 · 73 sn) |
 
-**Eternity #1: Terrarian Melee** (Melee) · `87.2` puan · `Lucky/Menacing` · ~15234 DPS · ~39 sn
+**Eternity #1: Miss Drakovi's Fishing Pole Ranger** (Ranged) · `87.4` puan · `Armored` · ~17418 DPS · ~34 sn
 
-≈ **Yakın seçenekler:** Ranged, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `5.0/5` · uzaktan vurur
-- **Silah:** `Terrarian` · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
-- **Zırh:** `Solar Flare Armor`
-- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.5` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`86.7` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
+- **Silah:** `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Zırh:** `Gaia Offense Armor`
+- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Force of Earth`, `Supersonic Soul`, `Sparkling Adoration`, `Force of Nature`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.7` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`87.2` · kolaylık `4.5`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- Karma (`86.3` · kolaylık `4.5`): `Miss Drakovi's Fishing Pole - Melee` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Valhalla Knight Armor`
 - Magic (`85.4` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
 - Summoner (`84.7` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- Karma (`84.4` · kolaylık `4.5`): `Meowmere` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - **Masochist #1:** Terrarian Melee (`86.2` · `Lucky/Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`85.1` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Solar Enchantment` · binek `Witch's Broom`
+- **Expert #1:** Last Prism Mage (`87.1` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Dark Artist's Hat` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Force of Earth`, `Worm Scarf`, `Devilshield` · binek `Witch's Broom`
 - **Classic #1:** Last Prism Mage (`80.8` · `Warding`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
@@ -1409,28 +1410,28 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Terrarian Melee *(Melee)* | `82.7` | `87.3` | `89.3` (Lucky/Menacing · 14072 · 30 sn) | `88.4` (Lucky/Menacing · 14430 · 44 sn) |
-| 2 | Celebration Mk2 Ranger *(Ranged)* | `82.5` | `86.3` | `88.4` (Armored · 13926 · 30 sn) | `86.6` (Armored · 12233 · 52 sn) |
-| 3 | Last Prism Mage *(Magic)* | `82.8` | `86.6` | `86.9` (Armored · 11542 · 36 sn) | `86.2` Twilight Compendium Mage (Armored · 10614 · 59 sn) |
-| 4 | Meowmere + Big Brain Buster Hibrit *(Karma)* | `80.2` Meowmere + Stardust Dragon Hibrit | `85.9` Meowmere + Stardust Dragon Hibrit | `86.8` (Lucky/Menacing · 10068 · 42 sn) | `86.8` (Lucky/Menacing · 11796 · 53 sn) |
-| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `81.1` | `84.8` | `85.7` (Armored · 10307 · 41 sn) | `85.0` (Armored · 9790 · 64 sn) |
+| 1 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `83.0` | `88.7` | `89.4` (Armored · 15807 · 27 sn) | `87.6` (Armored · 13866 · 45 sn) |
+| 2 | Terrarian Melee *(Melee)* | `82.9` | `87.7` | `89.3` (Lucky/Menacing · 14072 · 30 sn) | `88.4` (Armored · 13309 · 47 sn) |
+| 3 | Miss Drakovi's Fishing Pole + Big Brain Buster Hibrit *(Karma)* | `82.6` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `87.2` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `88.3` (Lucky · 12318 · 34 sn) | `87.5` (Lucky/Menacing · 12092 · 52 sn) |
+| 4 | Last Prism Mage *(Magic)* | `82.8` | `88.5` | `86.9` (Armored · 11542 · 36 sn) | `86.2` Twilight Compendium Mage (Armored · 10614 · 59 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `81.1` | `87.0` | `85.7` (Armored · 10307 · 41 sn) | `85.0` (Armored · 9790 · 64 sn) |
 
-**Eternity #1: Terrarian Melee** (Melee) · `89.3` puan · `Lucky/Menacing` · ~14072 DPS · ~30 sn
+**Eternity #1: Miss Drakovi's Fishing Pole Ranger** (Ranged) · `89.4` puan · `Armored` · ~15807 DPS · ~27 sn
 
-≈ **Yakın seçenekler:** Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `5.0/5` · uzaktan vurur
-- **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
-- **Zırh:** `Solar Flare Armor`
-- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.5` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`88.4` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
+- **Silah:** `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Zırh:** `Gaia Offense Armor`
+- **Aksesuarlar (7):** `Colossus Soul`, `Force of Life`, `Mark of the Master`, `Force of Earth`, `Supersonic Soul`, `Sparkling Adoration`, `Force of Nature`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-0.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Melee (`89.3` · kolaylık `4.5`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- Karma (`88.3` · kolaylık `4.5`): `Miss Drakovi's Fishing Pole - Melee` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`86.9` · kolaylık `4.5`): `Last Prism` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
-- Karma (`86.8` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Summoner (`85.7` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`88.4` · `Lucky/Menacing`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Terrarian Melee (`87.3` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Life`, `Berserker's Soul`, `Colossus Soul`, `Force of Earth`, `Solar Enchantment`, `Force of Will` · binek `Witch's Broom`
-- **Classic #1:** Last Prism Mage (`82.8` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`88.4` · `Armored`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Solar Enchantment`, `Force of Life`
+- **Expert #1:** Miss Drakovi's Fishing Pole Ranger (`88.7` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Force of Earth`, `Worm Scarf`, `Devilshield` · binek `Witch's Broom`
+- **Classic #1:** Miss Drakovi's Fishing Pole Ranger (`83.0` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -1450,28 +1451,28 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | Terrarian Melee *(Melee)* | `75.6` | `80.4` | `81.7` (Lucky/Menacing · 12831 · 78 sn) | `81.0` (Lucky/Menacing · 13156 · 114 sn) |
-| 2 | Celebration Mk2 Ranger *(Ranged)* | `75.7` | `80.0` | `81.1` (Armored · 12974 · 77 sn) | `79.1` (Armored · 13402 · 112 sn) |
-| 3 | Last Prism Mage *(Magic)* | `76.2` | `80.5` | `79.3` (Armored · 11029 · 91 sn) | `78.2` (Armored · 10656 · 141 sn) |
-| 4 | Meowmere + Big Brain Buster Hibrit *(Karma)* | `75.2` Meowmere + Stardust Dragon Hibrit | `78.6` Meowmere + Stardust Dragon Hibrit | `78.3` (Lucky/Menacing · 9194 · 109 sn) | `78.9` (Lucky/Menacing · 10751 · 140 sn) |
-| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `75.1` | `77.8` | `78.2` (Armored · 10634 · 94 sn) | `77.1` (Armored · 9889 · 152 sn) |
+| 1 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `76.4` | `82.4` | `82.3` (Armored · 14588 · 69 sn) | `80.6` (Armored · 14548 · 103 sn) |
+| 2 | Terrarian Melee *(Melee)* | `76.3` | `80.8` | `81.7` (Lucky/Menacing · 12831 · 78 sn) | `81.0` (Lucky/Menacing · 13156 · 114 sn) |
+| 3 | Miss Drakovi's Fishing Pole + Big Brain Buster Hibrit *(Karma)* | `76.0` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `80.2` Miss Drakovi's Fishing Pole + Stardust Dragon Hibrit | `80.3` (Lucky · 11217 · 89 sn) | `79.6` (Lucky · 12233 · 123 sn) |
+| 4 | Last Prism Mage *(Magic)* | `76.2` | `82.2` | `79.3` (Armored · 11029 · 91 sn) | `78.2` (Armored · 10656 · 141 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `75.1` | `80.2` | `78.2` (Armored · 10634 · 94 sn) | `77.1` (Armored · 9889 · 152 sn) |
 
-**Eternity #1: Terrarian Melee** (Melee) · `81.7` puan · `Lucky/Menacing` · ~12831 DPS · ~78 sn
+**Eternity #1: Miss Drakovi's Fishing Pole Ranger** (Ranged) · `82.3` puan · `Armored` · ~14588 DPS · ~69 sn
 
-≈ **Yakın seçenekler:** Ranged, Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Melee, Karma. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `5.0/5` · uzaktan vurur
-- **Silah:** `Terrarian` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
-- **Zırh:** `Solar Flare Armor`
-- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Sparkling Adoration`, `Supersonic Soul`, `Berserker's Soul`, `Force of Nature`
+- **Kolaylık:** `4.5/5` · uzaktan vurur · nişan ister
+- **Silah:** `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) · **destek:** `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Zırh:** `Gaia Offense Armor`
+- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Colossus Soul`, `Force of Earth`, `Supersonic Soul`, `Sparkling Adoration`, `Force of Nature`
 - **Binek:** fark hata payı içinde, hangisi rahatsa. En iyi binek: `Shrimpy Truffle` (`-0.4` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Ranged (`81.1` · kolaylık `4.5`): `Celebration Mk2` (`Rocket III`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
+- Melee (`81.7` · kolaylık `4.5`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
+- Karma (`80.3` · kolaylık `4.5`): `Miss Drakovi's Fishing Pole - Melee` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Magic (`79.3` · kolaylık `4.5`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Gaia Offense Armor`
-- Karma (`78.3` · kolaylık `4.5`): `Meowmere` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Solar Flare Armor`
 - Summoner (`78.2` · kolaylık `4.0`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** Terrarian Melee (`81.0` · `Lucky/Menacing`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Force of Earth`, `Sparkling Adoration`, `Force of Life`
-- **Expert #1:** Last Prism Mage (`80.5` · `Menacing`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Dark Artist's Hat` + `Gaia Plate` + `Dark Artist's Leggings`** · `Force of Life`, `Solar Enchantment`, `Colossus Soul`, `Force of Earth`, `Force of Will`, `Star Veil` · binek `Witch's Broom`
-- **Classic #1:** Last Prism Mage (`76.2` · `Warding`): `Last Prism` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Valhalla Knight's Breastplate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Nature`, `Star Veil`, `Conjurist's Soul` · binek `Cosmic Car Key`
+- **Masochist #1:** Terrarian Melee (`81.0` · `Lucky/Menacing`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Mark of the Master`, `Colossus Soul`, `Force of Nature`, `Supersonic Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`, `Force of Life`
+- **Expert #1:** Miss Drakovi's Fishing Pole Ranger (`82.4` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Red Riding Hood` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Force of Earth`, `Worm Scarf`, `Solar Enchantment` · binek `Witch's Broom`
+- **Classic #1:** Miss Drakovi's Fishing Pole Ranger (`76.4` · `Menacing`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Valhalla Knight's Helm` + `Gaia Plate` + `Stardust Leggings`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Star Veil`, `Force of Nature` · binek `Cosmic Car Key`
 
 **Taktik (Eternity):**
 
@@ -1491,29 +1492,29 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | 4 Sınıf Rotasyonu *(Karma)* | `60.2` | `76.0` | `75.2` (Armored · 16919 · 130 sn) | `75.5` (Armored · 17730 · 186 sn) |
-| 2 | Terrarian Melee *(Melee)* | `61.3` | `72.8` | `73.7` (Armored · 14561 · 151 sn) | `74.1` (Armored · 15353 · 215 sn) |
-| 3 | Celebration Mk2 Ranger *(Ranged)* | `58.5` | `73.4` | `73.5` (Armored · 12953 · 170 sn) | `74.2` (Armored · 15408 · 214 sn) |
-| 4 | Last Prism Mage *(Magic)* | `58.8` | `73.6` | `71.9` (Armored · 11203 · 196 sn) | `72.3` (Armored · 12184 · 271 sn) |
-| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `54.0` | `69.5` | `70.1` (Armored · 9880 · 223 sn) | `69.2` (Armored · 9383 · 352 sn) |
+| 1 | 4 Sınıf Rotasyonu *(Karma)* | `62.4` | `79.1` | `78.2` (Armored · 20823 · 106 sn) | `78.0` (Armored · 20906 · 158 sn) |
+| 2 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `59.7` | `76.2` | `75.9` (Armored · 17773 · 124 sn) | `75.7` (Armored · 17629 · 187 sn) |
+| 3 | Terrarian Melee *(Melee)* | `61.3` | `73.3` | `73.8` (Armored · 13982 · 157 sn) | `74.2` (Armored · 15510 · 213 sn) |
+| 4 | Last Prism Mage *(Magic)* | `58.8` | `75.4` | `71.9` (Armored · 11203 · 196 sn) | `72.3` (Armored · 12184 · 271 sn) |
+| 5 | Kaleidoscope + Stardust Dragon Summoner *(Summoner)* | `54.0` | `72.3` | `70.1` (Armored · 9880 · 223 sn) | `69.2` (Armored · 9383 · 352 sn) |
 
-**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `75.2` puan · `Armored` · ~16919 DPS · ~130 sn
+**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `78.2` puan · `Armored` · ~20823 DPS · ~106 sn
 
-≈ **Yakın seçenekler:** Melee, Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
+≈ **Yakın seçenekler:** Ranged. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
-- **Kolaylık:** `2.0/5` · orta menzil · biraz yaklaşman gerekir, 4 silah arasında geçiş, zırhın yeteneğini yönetmen gerekir
-- **En rahat:** Terrarian Melee (Melee) · kolaylık `4.0/5` · `73.7` puan
-- **Silah:** `Terrarian` + `Celebration Mk2` (`Rocket III`) + `Last Prism` + `Kaleidoscope` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
+- **Kolaylık:** `1.5/5` · orta menzil · biraz yaklaşman gerekir, 4 silah arasında geçiş, nişan ister, zırhın yeteneğini yönetmen gerekir
+- **En rahat:** Miss Drakovi's Fishing Pole Ranger (Ranged) · kolaylık `3.5/5` · `75.9` puan
+- **Silah:** `Terrarian` + `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Last Prism` + `Kaleidoscope` · **destek:** `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath`
 - **Zırh:** `Eridanus Armor`
-- **Aksesuarlar (7):** `Force of Will`, `Mark of the Master`, `Star Veil`, `Colossus Soul`, `Berserker's Soul`, `Sparkling Adoration`, `Force of Earth`
-- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+0.8` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Melee (`73.7` · kolaylık `4.0`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Eridanus Armor`
-- Ranged (`73.5` · kolaylık `3.5`): `Celebration Mk2` (`Rocket III`) + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Eridanus Armor`
+- **Aksesuarlar (7):** `Force of Life`, `Mark of the Master`, `Star Veil`, `Colossus Soul`, `Sparkling Adoration`, `Force of Earth`, `Solar Enchantment`
+- **Binek:** bin, yayadan iyi: `Shrimpy Truffle` (`+0.6` puan). `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Ranged (`75.9` · kolaylık `3.5`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Eridanus Armor`
+- Melee (`73.8` · kolaylık `3.5`): `Terrarian` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Eridanus Armor`
 - Magic (`71.9` · kolaylık `3.5`): `Last Prism` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · `Eridanus Armor`
 - Summoner (`70.1` · kolaylık `3.5`): `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · `Stardust Armor`
-- **Masochist #1:** 4 Sınıf Rotasyonu (`75.5` · `Armored`): `Terrarian` + `Celebration Mk2` (`Rocket III`) + `Last Prism` + `Kaleidoscope` + `Big Brain Buster`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Eridanus Armor`** · `Supersonic Soul`, `Colossus Soul`, `Mark of the Master`, `Force of Earth`, `Berserker's Soul`, `Sparkling Adoration`, `Celestial Shell`, `Force of Life` · **En rahat:** Terrarian Melee
-- **Expert #1:** 4 Sınıf Rotasyonu (`76.0` · `Menacing`): `Terrarian` + `Celebration Mk2` (`Rocket III`) + `Last Prism` + `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Eridanus Armor`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Star Veil`, `Solar Enchantment`, `Force of Earth` · binek `Witch's Broom` · **En rahat:** Terrarian Melee
-- **Classic #1:** Terrarian Melee (`61.3` · `Menacing`): `Terrarian` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Solar Flare Armor`** · `Force of Will`, `Force of Earth`, `Ankh Shield`, `Solar Enchantment`, `Star Veil` · binek `Cosmic Car Key`
+- **Masochist #1:** 4 Sınıf Rotasyonu (`78.0` · `Armored`): `Terrarian` + `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Last Prism` + `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Eridanus Armor`** · `Supersonic Soul`, `Colossus Soul`, `Mark of the Master`, `Sparkling Adoration`, `Force of Earth`, `Worm Scarf`, `Sniper's Soul`, `Force of Life` · **En rahat:** Miss Drakovi's Fishing Pole Ranger
+- **Expert #1:** 4 Sınıf Rotasyonu (`79.1` · `Menacing`): `Terrarian` + `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Last Prism` + `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Eridanus Armor`** · `Force of Will`, `Force of Life`, `Colossus Soul`, `Devilshield`, `Worm Scarf`, `Force of Earth` · binek `Witch's Broom` · **En rahat:** Miss Drakovi's Fishing Pole Ranger
+- **Classic #1:** 4 Sınıf Rotasyonu (`62.4` · `Warding`): `Terrarian` + `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Last Prism` + `Kaleidoscope` + `Stardust Dragon Staff`, `Lunar Portal Staff`, `Betsy's Wrath` · **`Eridanus Armor`** · `Force of Will`, `Ankh Shield`, `Force of Earth`, `Force of Spirit`, `Star Veil` · binek `Cosmic Car Key` · **En rahat:** Terrarian Melee
 
 **Taktik (Eternity):**
 
@@ -1536,29 +1537,29 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 | Sıra | Build | Classic | Expert | Eternity (reforge · DPS · süre) | Masochist (reforge · DPS · süre) |
 | :-: | :--- | :-: | :-: | :--- | :--- |
-| 1 | 4 Sınıf Rotasyonu *(Karma)* | `30.2` | `58.8` | `60.4` (Armored · 38908 · 257 sn) | `52.7` (Armored · 39858 · 376 sn) |
-| 2 | The Landslide Mage *(Magic)* | `28.3` | `52.2` | `59.5` (Armored · 33913 · 295 sn) | `52.5` (Armored · 25465 · 589 sn) |
-| 3 | The Destroyer Whip + Omniscience Summoner *(Summoner)* | `25.4` | `49.6` | `56.1` (Armored · 24479 · 408 sn) | `49.3` (Armored · 23821 · 630 sn) |
-| 4 | Terrarian Melee *(Melee)* | `25.2` | `56.8` | `56.0` (Armored · 14912 · 671 sn) | `50.0` (Armored · 16312 · 920 sn) |
-| 5 | Nuke Fishron Ranger *(Ranged)* | `24.8` | `49.6` | `55.8` (Armored · 23487 · 426 sn) | `49.3` (Armored · 18026 · 832 sn) |
+| 1 | 4 Sınıf Rotasyonu *(Karma)* | `30.3` | `70.8` | `68.8` (Armored · 45206 · 221 sn) | `64.0` (Armored · 41869 · 358 sn) |
+| 2 | The Landslide Mage *(Magic)* | `28.3` | `68.6` | `67.7` (Armored · 38390 · 260 sn) | `63.4` (Armored · 33229 · 451 sn) |
+| 3 | Miss Drakovi's Fishing Pole Ranger *(Ranged)* | `26.1` | `66.7` | `65.7` (Armored · 30061 · 333 sn) | `61.4` (Armored · 27369 · 548 sn) |
+| 4 | Gemini Glaives Melee *(Melee)* | `25.3` | `66.8` | `64.6` (Armored · 26943 · 371 sn) | `60.7` (Armored · 26943 · 557 sn) |
+| 5 | The Destroyer Whip + Omniscience Summoner *(Summoner)* | `25.4` | `66.7` | `64.3` (Armored · 26486 · 378 sn) | `59.9` (Armored · 26486 · 566 sn) |
 
-**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `60.4` puan · `Armored` · ~38908 DPS · ~257 sn
+**Eternity #1: 4 Sınıf Rotasyonu** (Karma) · `68.8` puan · `Armored` · ~45206 DPS · ~221 sn
 
 ≈ **Yakın seçenekler:** Magic. Puan farkı tahminlerin hata payı içinde; aşağıdaki kolaylık notu yüksek olanı seç.
 
 - **Kolaylık:** `2.5/5` · orta menzil · biraz yaklaşman gerekir, 4 silah arasında geçiş, zırhın yeteneğini yönetmen gerekir
-- **En rahat:** Terrarian Melee (Melee) · kolaylık `4.5/5` · `56.0` puan
-- **Silah:** `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` · **destek:** `Omniscience Staff`, `Lunar Portal Staff`
+- **En rahat:** Gemini Glaives Melee (Melee) · kolaylık `4.5/5` · `64.6` puan
+- **Silah:** `Gemini Glaives` + `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `The Landslide` + `The Destroyer Whip` · **destek:** `Omniscience Staff`, `Lunar Portal Staff`
 - **Zırh:** `Eridanus Armor`
-- **Aksesuarlar (7):** `Soul of Dimensions`, `Force of Life`, `Soul of the Master`, `Force of Earth`, `Force of Spirit`, `Celestial Shell`, `Soul of the Universe`
-- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-5.3` puan). Sütun saldırısı değerse binekten düşersin. `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
-- Magic (`59.5` · kolaylık `4.0`): `The Landslide` + `Omniscience Staff`, `Lunar Portal Staff` · `Eridanus Armor`
-- Summoner (`56.1` · kolaylık `4.0`): `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · `Styx Crown` + `Valhalla Knight's Breastplate` + `Stardust Leggings`
-- Melee (`56.0` · kolaylık `4.5`): `Terrarian` + `Omniscience Staff`, `Ballista Staff` · `Solar Flare Armor`
-- Ranged (`55.8` · kolaylık `3.5`): `Nuke Fishron` (`Rocket III`) + `Omniscience Staff`, `Lunar Portal Staff` · `Eridanus Armor`
-- **Masochist #1:** 4 Sınıf Rotasyonu (`52.7` · `Armored`): `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Eridanus Armor`** · `Soul of Dimensions`, `Force of Life`, `Soul of the Master`, `Force of Earth`, `Force of Spirit`, `Solar Enchantment`, `Celestial Shell`, `Soul of the Universe` · **En rahat:** The Landslide Mage
-- **Expert #1:** 4 Sınıf Rotasyonu (`58.8` · `Menacing`): `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Beetle Armor`** · `Solar Enchantment`, `Soul of Dimensions`, `Force of Life`, `Force of Earth`, `Force of Will`, `Soul of the Universe` · **En rahat:** Terrarian Melee
-- **Classic #1:** 4 Sınıf Rotasyonu (`30.2` · `Menacing`): `Terrarian` + `Nuke Fishron` (`Rocket III`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Eridanus Armor`** · `Ankh Shield`, `Soul of the Universe`, `Force of Will`, `Force of Nature`, `Star Veil` · binek `Cosmic Car Key` · **En rahat:** The Landslide Mage
+- **Aksesuarlar (7):** `Soul of Dimensions`, `Soul of Terraria`, `Soul of the Master`, `Colossus Soul`, `Worm Scarf`, `Burning Desire`, `Soul of the Universe`
+- **Binek:** yaya kal, kanat ve dash daha iyi. Binmek istersen en iyisi: `Shrimpy Truffle` (`-3.3` puan). Sütun saldırısı değerse binekten düşersin. `Mutant Antibodies` (veya onu içeren `Mark of the Master` / `Soul of the Master`) takılıyken hep tam hızdadır (~79 mph) ve +%15 hasar verir.
+- Magic (`67.7` · kolaylık `4.0`): `The Landslide` + `Omniscience Staff`, `Lunar Portal Staff` · `Eridanus Armor`
+- Ranged (`65.7` · kolaylık `3.5`): `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `Omniscience Staff`, `Lunar Portal Staff` · `Eridanus Armor`
+- Melee (`64.6` · kolaylık `4.5`): `Gemini Glaives` + `Omniscience Staff`, `Ballista Staff` · `Solar Flare Armor`
+- Summoner (`64.3` · kolaylık `4.0`): `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · `Styx Crown` + `Valhalla Knight's Breastplate` + `Stardust Leggings`
+- **Masochist #1:** 4 Sınıf Rotasyonu (`64.0` · `Armored`): `Gemini Glaives` + `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Eridanus Armor`** · `Soul of the Universe`, `Soul of Dimensions`, `Soul of Terraria`, `Soul of the Master`, `Worm Scarf`, `Devilshield`, `Celestial Shell`, `Colossus Soul` · **En rahat:** Gemini Glaives Melee
+- **Expert #1:** 4 Sınıf Rotasyonu (`70.8` · `Menacing`): `Gemini Glaives` + `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Eridanus Armor`** · `Soul of the Universe`, `Soul of Dimensions`, `Soul of Terraria`, `Frozen Shield`, `Cosmic Core`, `Colossus Soul` · **En rahat:** The Landslide Mage
+- **Classic #1:** 4 Sınıf Rotasyonu (`30.3` · `Menacing`): `Gemini Glaives` + `Miss Drakovi's Fishing Pole - Ranged` (`Crystal Bullets`) + `The Landslide` + `The Destroyer Whip` + `Omniscience Staff`, `Lunar Portal Staff` · **`Eridanus Armor`** · `Ankh Shield`, `Soul of the Universe`, `Force of Will`, `Force of Nature`, `Star Veil` · binek `Cosmic Car Key` · **En rahat:** The Landslide Mage
 
 **Taktik (Eternity):**
 
@@ -1567,8 +1568,9 @@ Güç puanı ne kadar rahat oynadığını söylemez. Bu yüzden her build'in **
 
 **Kestikten sonra (Eternity):**
 
-- **Al:** `Eternal Energy`. İki son tarif de 30'ar tane ister.
+- **Al:** `Eternal Energy`. `Soul of Eternity` 30, `Eternal Armor` 36, son silahlar 15 ya da 30 tane ister.
 - **Yap:** `Soul of Eternity`: `Soul of the Universe` + `Soul of Dimensions` + `Soul of Terraria` + `Soul of the Master` + 30 `Eternal Energy`, `Crucible of the Cosmos`'ta.
+- **Yap:** `Eternal Armor`: `Nekomi`, `Gaia` ve `Styx` zırhlarının karşılık gelen parçaları + 36 `Eternal Energy`. Ölünce 2 dakikada bir tam canla diriltir.
 - **Yap:** istersen `Styx Gazer`: 30 `Eternal Energy` + 30 `Abominable Energy` + 30 `Deviating Energy` + `Broken Hilt` + `Anabasis Cell`.
 - **Sonra:** oyun bitti. Eternity'de bitirdiysen sıradaki hedef Masochist.
 <!-- /MOTOR -->

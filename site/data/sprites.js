@@ -575,11 +575,6 @@ window.SPRITES = {
     "source": "fargo",
     "category": "boss"
   },
-  "Charm of Myths": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Charm_of_Myths.png",
-    "source": "terraria",
-    "category": "accessory"
-  },
   "Chlorophyte Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_armor.png",
     "source": "terraria",
@@ -612,6 +607,11 @@ window.SPRITES = {
   },
   "Chlorophyte Shotbow": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Chlorophyte_Shotbow.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Christmas Tree Sword": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Christmas_Tree_Sword.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -685,6 +685,11 @@ window.SPRITES = {
     "source": "terraria",
     "category": "mount"
   },
+  "Cosmic Core": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Cosmic_Core.png",
+    "source": "fargo",
+    "category": "accessory"
+  },
   "Crate Potion": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Crate_Potion.png",
     "source": "terraria",
@@ -734,6 +739,11 @@ window.SPRITES = {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Crystal_Ball.png",
     "source": "terraria",
     "category": "accessory"
+  },
+  "Crystal Bullets": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Crystal_Bullets.png",
+    "source": "terraria",
+    "category": "weapon"
   },
   "Crystal Serpent": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Crystal_Serpent.png",
@@ -918,7 +928,7 @@ window.SPRITES = {
   "Dragon's Demise": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Dragon%27s_Demise.png",
     "source": "fargo",
-    "category": "accessory"
+    "category": "weapon"
   },
   "Dread Shell": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Dread_Shell.png",
@@ -998,6 +1008,11 @@ window.SPRITES = {
   "Enchanted Lifeblade": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Enchanted_Lifeblade.png",
     "source": "fargo",
+    "category": "weapon"
+  },
+  "Enchanted Sword": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Enchanted_Sword_(item).png",
+    "source": "terraria",
     "category": "weapon"
   },
   "Endurance Potion": {
@@ -1385,6 +1400,11 @@ window.SPRITES = {
     "source": "fargo",
     "category": "weapon"
   },
+  "Ghastlight": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Ghastlight.png",
+    "source": "fargo",
+    "category": "weapon"
+  },
   "Gi": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Gi.png",
     "source": "terraria",
@@ -1620,18 +1640,8 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
-  "Ice Queen's Tiara": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Ice_Queen%27s_Tiara.png",
-    "source": "fargo",
-    "category": "accessory"
-  },
   "Ichor Bullets": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ichor_Bullets.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
-  "Ichor Darts": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Ichor_Darts.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -1664,6 +1674,11 @@ window.SPRITES = {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Instahouse.png",
     "source": "fargo",
     "category": "accessory"
+  },
+  "Iron Enchantment": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Iron_Enchantment.png",
+    "source": "fargo",
+    "category": "enchantment"
   },
   "Jester's Arrow": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Jester%27s_Arrow.png",
@@ -1910,6 +1925,26 @@ window.SPRITES = {
     "source": "terraria",
     "category": "weapon"
   },
+  "Minishark": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Minishark.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Miss Drakovi's Fishing Pole - Melee": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Miss_Drakovi%27s_Fishing_Pole.png",
+    "source": "fargo",
+    "category": "weapon"
+  },
+  "Miss Drakovi's Fishing Pole - Minion": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Miss_Drakovi%27s_Fishing_Pole.png",
+    "source": "fargo",
+    "category": "weapon"
+  },
+  "Miss Drakovi's Fishing Pole - Ranged": {
+    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Miss_Drakovi%27s_Fishing_Pole.png",
+    "source": "fargo",
+    "category": "weapon"
+  },
   "Molten Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Molten_armor.png",
     "source": "terraria",
@@ -2015,11 +2050,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "summon"
   },
-  "Mythril Armor": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Mythril_armor.png",
-    "source": "terraria",
-    "category": "armor"
-  },
   "Mythril Greaves": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Mythril_Greaves.png",
     "source": "terraria",
@@ -2092,6 +2122,11 @@ window.SPRITES = {
   },
   "Night's Edge": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Night%27s_Edge.png",
+    "source": "terraria",
+    "category": "weapon"
+  },
+  "Nightglow": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Nightglow.png",
     "source": "terraria",
     "category": "weapon"
   },
@@ -2460,11 +2495,6 @@ window.SPRITES = {
     "source": "fargo",
     "category": "enchantment"
   },
-  "Rockeater Launcher": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Rockeater_Launcher.png",
-    "source": "fargo",
-    "category": "weapon"
-  },
   "Rocket III": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Rocket_III.png",
     "source": "terraria",
@@ -2735,11 +2765,6 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
-  "Solar Flare Helmet": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Flare_Helmet.png",
-    "source": "terraria",
-    "category": "armor"
-  },
   "Solar Flare Leggings": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Solar_Flare_Leggings.png",
     "source": "terraria",
@@ -2860,6 +2885,11 @@ window.SPRITES = {
     "source": "terraria",
     "category": "armor"
   },
+  "Spooky Helmet": {
+    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spooky_Helmet.png",
+    "source": "terraria",
+    "category": "armor"
+  },
   "Spooky Leggings": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Spooky_Leggings.png",
     "source": "terraria",
@@ -2935,20 +2965,10 @@ window.SPRITES = {
     "source": "terraria",
     "category": "accessory"
   },
-  "Star Wrath": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Star_Wrath.png",
-    "source": "terraria",
-    "category": "weapon"
-  },
   "Stardust Armor": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Stardust_armor.png",
     "source": "terraria",
     "category": "armor"
-  },
-  "Stardust Cell Staff": {
-    "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Stardust_Cell_Staff.png",
-    "source": "terraria",
-    "category": "weapon"
   },
   "Stardust Dragon Staff": {
     "url": "https://terraria.wiki.gg/wiki/Special:FilePath/Stardust_Dragon_Staff.png",
@@ -3017,11 +3037,6 @@ window.SPRITES = {
   },
   "Styx Crown": {
     "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Styx_Crown.png",
-    "source": "fargo",
-    "category": "armor"
-  },
-  "Styx Leggings": {
-    "url": "https://fargosmods.wiki.gg/wiki/Special:FilePath/Styx_Leggings.png",
     "source": "fargo",
     "category": "armor"
   },

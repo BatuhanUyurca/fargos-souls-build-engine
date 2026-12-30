@@ -153,7 +153,18 @@ def render(kind: str, arg: str) -> str:
     if kind == "build":
         ids = [int(x) for x in arg.split(",")]
         return "\n".join(recipe(i, f"{BOSS[i].name}: " if len(ids) > 1 else "") for i in ids)
-    return {"leaders": leaders, "details": details, "weights": weights, "vanilla": vanilla, "permanent": permanents}[kind]()
+    return {"leaders": leaders, "details": details, "weights": weights, "vanilla": vanilla, "permanent": permanents, "endgame": endgame}[kind]()
+
+
+def endgame() -> str:
+    out = []
+    for dk in ("eternity", "masochist"):
+        e = ease.endgame(BOSS[35], dk)
+        assert e
+        out += [f"**{DIFF[dk]}:** `{e['armor']}` + {ticks(e['accessories'])}", "",
+                "| Sınıf | Silah | Nasıl | Reforge | Puan |", "| :--- | :--- | :--- | :--- | ---: |"]
+        out += [f"| {CLASS_TR[k]} | `{r['weapon']}` | {r['how']} | {r['reforge']} | {r['score']:.1f} |" for k, rows in e["classes"].items() if k != "mixed" for r in rows] + [""]
+    return "\n".join(out)
 
 
 def catalog() -> str:

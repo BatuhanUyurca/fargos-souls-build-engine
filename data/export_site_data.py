@@ -750,6 +750,8 @@ def describe(name: str, weapon_cls: Optional[str] = None) -> str:
             parts.append(f"hasar/kritik/hız yalnız {str(row['cls']).replace('+', ' ve ')}")
         if "rotation" in row:
             parts.append("aktif sınıfa ek +%55 hasar, +%20 kritik, +%30 hız")
+        if name == "Styx Armor":
+            parts.append("can için bar dolmadan set tuşuna bas: her jeton 12 can verir, dolu barda ise can yerine büyük saldırı yapar")
         text = ", ".join(parts) or "bu dövüşte sayısal katkısı yok"
         return re.sub(r"([+-]?[0-9.]+)%", lambda m: ("-%" + m[1][1:]) if m[1][0] == "-" else ("+%" + m[1][1:]) if m[1][0] == "+" else "%" + m[1], text)
     m = sb.MOUNT_DB.get(name)
@@ -1049,6 +1051,7 @@ FARGO_ITEMS = {
     "The Dicer", "The Blender", "Dragon's Breath", "Slime Rain", "The Big Sting",
     "Styx Gazer", "Gemini Glaives", "Sparkling Love", "The Penetrator",
     "Remote Control",
+    "Acorn Hammer", "Sparkthrower", "Soulpiercer", "Ghastlight", "Vagrant Curse",
     "Force of Timber", "Force of Terra", "Force of Earth",
     "Force of Nature", "Force of Life", "Force of Spirit", "Force of Death",
     "Force of Will", "Force of Cosmos",
@@ -1123,6 +1126,7 @@ EXACT_SPRITE_OVERRIDES: Dict[str, Tuple[str, str, str]] = {
     "Ground Stick": ("fargo", "Remote_Control.png", "accessory"),
     "S.D.M.G.": ("terraria", "S.D.M.G..png", "weapon"),
     "Flinx Fur Coat": ("terraria", "Flinx_Fur_Coat.png", "armor"),
+    **{f"Miss Drakovi's Fishing Pole - {m}": ("fargo", "Miss_Drakovi%27s_Fishing_Pole.png", "weapon") for m in ("Melee", "Ranged", "Magic", "Minion")},
     "Platinum/Gold Bow": ("terraria", "Platinum_Bow.png", "weapon"),
     "Demon/Tendon Bow": ("terraria", "Tendon_Bow.png", "weapon"),
     "Tendon/Demon Bow": ("terraria", "Tendon_Bow.png", "weapon"),
@@ -2480,6 +2484,8 @@ def export_all() -> None:
             "closeOptions": close,
             "tactics": [t.replace("[G]", "").replace("[K]", "").strip() for t in ease.BOSS_PLAY[boss.index][2]],
             "easiest": easiest,
+            **({"tank": tanks} if (tanks := {dk: t for dk in sb.DIFFICULTY_KEYS if (t := ease.tank(boss, dk))}) else {}),
+            **({"endgame": ends} if (ends := {dk: e for dk in sb.DIFFICULTY_KEYS if (e := ease.endgame(boss, dk))}) else {}),
             "after": {dk: ease.after(boss.index, dk) for dk in sb.DIFFICULTY_KEYS},
             "builds": builds_out,
         })
@@ -2567,6 +2573,7 @@ def export_all() -> None:
                 "debuff": "Debuff Immunity",
             },
         },
+        "weaponAmmo": sb.WEAPON_AMMO,
         "bosses": bosses_out,
         "mechanics": mechanics,
         "farmingArcs": farming_arcs,

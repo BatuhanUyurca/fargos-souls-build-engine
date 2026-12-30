@@ -280,7 +280,7 @@ Kaynak: kurulu Souls 2.0.0.8 DLL'i ve `2.0` dalı.
 - `Desert Tiger Staff` ve OOA `Lightning Aura` ekransız ölçümde hiç vurmadı; değerleri **DOĞRULANMADI**. Öbür OOA nöbetçileri eklenmedi.
 - Fargo aksesuarlarının `effect_dps` ve ortalama süre değerleri TAHMİN'dir. Dash bilgisi `active_dash: 0.9` ile işaretlenir.
 - Modellenmeyenler: Queen Slime'ın hizmetkâr fazı, Betsy'nin 50 ordu öldürme fazı, Lifelight ve The Twins DR süresi, `Decrepit Airstrike Remote`'un kendi minyonlarını öldürmesi.
-- Eklenmeyen Fargo silahları: `Scientific Railgun`, `Vortex Magnet Ritual`, `Miss Drakovi's Fishing Pole`, `Devious Aestheticus`. İsabetleri koddan çıkarılamadı.
+- Eklenmeyen Fargo silahları: `Scientific Railgun`, `Vortex Magnet Ritual`, `Devious Aestheticus`. İsabetleri koddan çıkarılamadı.
 
 - Kolaylık notundaki tehlike dereceleri, silah menzil sınıfları ve kesintiler TAHMİN'dir.
 
@@ -446,12 +446,7 @@ Kapsam: boss 19-35, yalnız Masochist (`counts_flight`). Diğer build'ler eski h
 - `The Queen's Stinger`, `Supreme Deathbringer Fairy`, `Betsy's Heart`, `Mark of the Master` ve `Soul of the Master`'ın dash'i yetenek tuşuyla yapılır ve kodda binek kontrolü yoktur (KOD [AccessoryEffectsPlayer.cs#L120](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Core/ModPlayers/AccessoryEffectsPlayer.cs#L120)). Motor binekteyken bunu sıfırlıyordu; artık yayadaki gibi sayar (`ABILITY_DASHES`).
 - Moon Lord Eternity ve Masochist yeniden hesaplandı. `Shrimpy Truffle`: Melee (iki zorluk) ve Karma (Eternity) öne geçti, Summoner'da kanat önde, kalanlarda fark 0.5'ten küçük.
 
-**Yapılacaklar:** Diğer bossların Eternity ve Masochist eşya araması bu düzeltmeyle henüz yeniden çalıştırılmadı. Önerilen eşyaları ve "Binek" satırındaki fark eski hesaptan; yalnız puanları yeni motorla yazıldı. `test_score_builds.py` eşyaları kendisi hesapladığı için bundan etkilenmez.
-
-- [ ] Boss 22-23: Empress of Light, Lunatic Cultist
-- [ ] Boss 25-35: Champion'lar, Eridanus, Abominationn, Mutant (binek puanı en çok burada değişebilir)
-- [ ] Boss 8-21: binek genelde çok geride, değişme olasılığı düşük
-- [ ] Hepsi bitince siteyi ve rehberleri yeniden üret, 36 testi ve site testini çalıştır
+Bütün bosslar bölüm 35'teki tam aramayla yeniden hesaplandı.
 
 ## 28. Melee saldırı hızı ve yoyolar
 
@@ -469,9 +464,98 @@ Yoyolar:
 
 Boss 25-29 Masochist Melee yeniden arandı: silah değişmedi (`Terrarian`), puanlar 1.3-2.2 düştü.
 
-**Yapılacaklar:** Diğer build'lerin yalnız puanı yeni motorla yazıldı; silah ve ekipmanları eski aramadan.
+Bütün build'ler bölüm 35'teki tam aramayla yeniden hesaplandı.
 
-- [ ] Boss 30-35 Masochist Melee. Mutant'ta `Gemini Glaives` veya `The Blender` öne geçebilir
-- [ ] Boss 1-24 Masochist Melee. Queen Slime, The Destroyer ve Lunatic Cultist'te ana silah değişebilir
-- [ ] Bütün bossların Karma build'i ile Melee'nin Classic, Expert ve Eternity build'leri
+**Yapılacaklar:**
+
 - [ ] Fargo melee silahları ile Ranged, Magic ve Summoner silahlarının saldırı hızına tepkisi ölçülmedi
+
+## 29. `Miss Drakovi's Fishing Pole`
+
+Tek eşya, sağ tıkla değişen dört mod; motorda her mod ayrı satır (`… - Melee / Ranged / Magic / Minion`). Moon Lord'dan sonra yapılır (`Luminite Bar`). KOD [MissDrakovisFishingPole.cs](https://github.com/Fargowilta/FargowiltasSouls/blob/dev/Content/Patreon/Sasha/MissDrakovisFishingPole.cs), [Wiki](https://fargosmods.wiki.gg/wiki/Miss_Drakovi%27s_Fishing_Pole).
+
+- İsabetler **ÖLÇÜM**: mermi kodları ekransız ölçüm programına aktarıldı; duran ve hareketli hedef, beş durumun ortalaması. İmleç hep bossun üstünde varsayıldı.
+- Melee ve Magic isabetleri 7 tick'lik ortak bekleme paylaşır; 1.5x hız yalnız 1.1x isabet verdiği için `NO_SPEED`.
+- Reforge alamaz. Motor hiçbir silahın kendi reforge'unu saymadığından, oltanın hasarı 1.15'e bölünür ve kritiği %5 düşer (`NO_PREFIX`).
+- Bölüm 35'ten beri Moon Lord sonrası bütün bosslarda (25-35) önerilir. Tarif, modun `PatreonFishingRod` ayarı açıkken vardır (varsayılan: açık).
+
+## 30. `Force of Life` ve `Soul of Dimensions` birlikte takılmaz
+
+İkisi de kanat sayılır ve oyun iki kanadı reddeder (KOD [LifeForce.cs `CanAccessoryBeEquippedWith`](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Forces/LifeForce.cs), [DimensionSoul.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Souls/DimensionSoul.cs)). `WINGS_SET`'te `Soul of Dimensions` eksikti; Expert, Eternity ve Masochist'teki 15 Mutant build'i bu ikiliyi öneriyordu.
+
+- `Soul of Dimensions` artık `WINGS_SET`'te.
+- Düz botlar (`Hermes Boots`, `Frostspark Boots`…) `Supersonic Soul` ve onu içeren `Soul of Dimensions` ile birlikte önerilmez: Soul koşu hızını kendi belirler, hızlar toplanmaz (KOD [SupersonicSoul.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Souls/SupersonicSoul.cs)).
+- `MUTANT_STARTS`: iki kanat seçeneği arasında tek tek eşya değiştirerek geçilemediği için arama Mutant'ta ikisinden de başlar.
+- Yalnız Mutant dört zorlukta yeniden arandı. Olta da açık (bölüm 29).
+- Kaçmakta zorlananlar için beş sınıfın `Solar Flare Armor`'lu hâli Masochist sayfasında (`ease.py` `TANK_GEAR`). Zırh ve aksesuarlar elle yazıldı, silahlar sınıfın build'inden gelir, puanı motor hesaplar.
+- Mutant'ın kolaylık notunda yoyolar "nişan ister" sayılır: yoyo imleci izler, bossu kendisi bulmaz. Puanlar değişmedi.
+
+### Büyük Soul'ların eksik değerleri
+
+Motor üç Soul'u parçalarından zayıf sayıyordu. Üçü de yalnız Mutant'ta açık, o yüzden yalnız Mutant değişti.
+
+| Soul | Düzeltme | Kaynak |
+|---|---|---|
+| `Soul of Terraria` | DR 0.18 → 0.30, regen 2 → 2.5, lifesteal 2.5, hareket 4.7 ve atılma eklendi. `effect_dps` 2000 kaldı (TAHMİN) | KOD [TerrariaSoul.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Souls/TerrariaSoul.cs) dokuz Force'u da çalıştırır; AmbrosiaBuff 0.08, GladiatorSpiritBuff 0.10 DR. Force saldırılarının bir kısmını kapatıp yerine Terra Bolt atar |
+| `Soul of the Master` | DR 0.07 → 0.12, savunma 7, zırh delme 14, kaçınma 0.1, lifesteal 1 | KOD [MasochistSoul.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Souls/MasochistSoul.cs), ReinforcedPlating.cs, Deerclawps.cs; ortalamalar TAHMİN |
+| `Soul of Dimensions` | hareket 5.8 → 7.7 | KOD [DimensionSoul.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Souls/DimensionSoul.cs) `Flight Mastery Soul`'un etkisini de çalıştırır (5.2) + atılma payı 2.5 (TAHMİN) |
+
+- `Soul of Terraria` kanat değildir; `Force of Life`'ın yerine geçince kanadı `Soul of Dimensions` ya da `Flight Mastery Soul` verir.
+- Şişe ve balonlar (`Cloud in a Bottle`…) `Supersonic Soul` ve `Soul of Dimensions` ile birlikte önerilmez, aynı zıplamalar içlerinde var.
+
+Yoyo kuralı bölüm 35'ten beri bütün bosslarda geçerli.
+
+## 31. Souls 2.0.0.16 ve eksik eşyalar
+
+Kurulu mod dosyası (29 Aralık 2026) 2.0.0.16. Eşya listesi 2.0.0.15 ile aynı: yeni eşya yok. Eşya, buff ve set bonusu açıklamaları karşılaştırıldı; motoru etkileyebilecek tek fark parry tutarken savunmanın +20 yerine +10 olması. Açıklamada yazmayan kod farkları bakılmadı: DOĞRULANMADI (GitHub hâlâ 2.0.0.15).
+
+Modda olup motorda olmayanlardan eklenenler (isabet sayıları TAHMİN, kaynak [FargosSoulsMod `dev`](https://github.com/Fargo-Team/FargosSoulsMod/tree/dev/Content)):
+
+| Eşya | Nereden | Kaynak |
+|---|---|---|
+| `Acorn Hammer`, `Sparkthrower` | Squirrel Workshop sandığı | `SquirrelWorkshop/SquirrelWorkshopGenSystem.cs` |
+| `Soulpiercer`, `Ghastlight`, `Vagrant Curse` | Underground Desert'teki Cursed Urn | `Bosses/CursedCoffin/SummoningMethod/CursedUrn.cs` |
+
+- Hiçbiri önerilen build'i geçmedi (en iyi build'lerde silah tek tek değiştirilerek denendi, tam arama yapılmadı). `Ghastlight` bazı alternatif listelerine girdi.
+- `Crescent Moon`, `Top Hat Squirrel` ve `Cracked Baseball Bat` da eklenmişti; modda kapalı oldukları için çıkarıldı (bölüm 35).
+- Eklenmeyenler: `Terrorclaw` ve `Eater of Worlds Staff` (düşüşü yok), `Prime Staff` (Patreon ayarına bağlı), Mutant'tan sonra yapılan silahlar, `Wendidog Skull` (düşman sayısını ikiye katlar), balıkçılık ve madencilik eşyaları.
+- Panel `Styx Armor` + `Anabasis Cell` bonusunu parça adlarıyla da tanıyor.
+
+## 32. Büyük Soul'un parçası yanında ne zaman takılır
+
+Motor, bir Soul'un tarifindeki eşyayı o Soul ile birlikte hiç önermiyordu. Etkiler (`AddEffect` ve bayraklar) tekrar etmez, ama düz can, hasar, kritik ve hasar azaltma oyunda toplanır ve mod bu çiftleri reddetmez.
+
+- `STACKING_STATS`: hangi eşyanın hangi değerinin toplandığı. Yalnız bu değerler sayılır; örneğin `Soul of Dimensions` yanındaki `Colossus Soul` +10 savunma, +50 can, +0.20 DR ve can yenileme verir, iksir ve bağışıklık etkisi sayılmaz (KOD [ColossusSoul.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Souls/ColossusSoul.cs), [Devilshield.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Devilshield.cs)).
+- Kural bölüm 35'ten beri küçük Soul'larda ve öbür birleşik eşyalarda da geçerli.
+- `Devilshield` ve `Frozen Shield`'ın DR'si can yarının altındayken gelir (`Devilshield` tam canda da); motordaki 0.12 ortalaması TAHMİN.
+- Force ve Enchantment'lar `Soul of Terraria` yanında hâlâ önerilmez. Tek istisna `Spider Enchantment`'ın düz +%8 kritiği.
+
+## 33. `Styx Armor`'un can yenilemesi
+
+Motor yalnız dolu barın büyük saldırısını (~800 DPS) sayıyordu. Oyunda set tuşu, bar dolmadan basılınca biriken her jeton için 12 can verir; bar dolunca aynı tuş can yerine büyük saldırıyı yapar, ikisi birden olmaz (KOD [StyxCrown.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Armor/Styx/StyxCrown.cs)).
+
+- Bir jeton 125 bin hasarda dolar; DPS 37500'ün altındaysa bar ek olarak yavaşça dolar. 24-34 bin DPS'te bütün jetonlar ~3.0-3.4 can/sn eder.
+- Yediğin her vuruş en çok 4 jeton yakar. Bu yüzden yarısı sayıldı: 1.6 can/sn, TAHMİN.
+- Mutant Masochist'te Magic ve Ranged `Eridanus Armor`'dan `Styx Armor`'a geçti; fark 0.1-0.3 puan, yani ikisi pratikte eşit.
+
+## 34. Mutant sonrası build'ler
+
+`ease.END_GEAR` ve `ease.END_WEAPONS`: Mutant kesildikten sonra açılan eşyalarla Mutant'ı tekrar kesmek. Mutant sayfasında ve 04'te gösterilir; 35 bossun kendi build'lerine girmez (`ITEM_MIN_BOSS` 36).
+
+- `Soul of Eternity` (KOD [EternitySoul.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Souls/EternitySoul.cs)): 100 savunma, +%250 hasar, +%100 kritik ve hız, 20 minyon, 10 nöbetçi, maks. can x5 (motorda `hp_mult`). Bileşenlerin ortalamaları TAHMİN.
+- `Eternal Armor` (KOD [EternalFlame.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Armor/Eternal/EternalFlame.cs)): ölünce 120 saniyede bir tam canla diriltir. İki minyonunun DPS'i TAHMİN.
+- `Phantasmal Leash of Cthulhu` çevirirken x50 vurur (KOD `PhantasmalFlail.cs`). Bütün son silahların isabet sayısı TAHMİN, ölçülmedi.
+
+## 35. Souls 2.0.0.17 ve bütün bosslarda tam arama
+
+Kurulu mod dosyasının kodu (30 Aralık 2026: Souls 2.0.0.17, Mutant Mod 3.4.0.7) 2.0.0.16 ile metot metot karşılaştırıldı. GitHub hâlâ 2.0.0.15, bu yüzden değerler DLL'den okundu.
+
+- **`Molten Fury`** Eternity'de -%25 → **-%15** hasar, **`Boomstick`** Eternity'de **-%20** hız (OYUN `EmodeItemBalance.EmodeBalancePerID`). Tablodaki öbür çarpanlar motorla aynı.
+- Motoru etkilemeyenler: Moon Lord mermi görseli, `Jungle` / `Chlorophyte Enchantment` ot toplaması artık envanterde de çalışır.
+- **Oyunda olmayan üç silah çıkarıldı:** `Crescent Moon`, `Top Hat Squirrel`, `Cracked Baseball Bat`. Kodları duruyor ama `IsLoadingEnabled` `false` (KOD [MoonBow.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Weapons/BossDrops/MoonBow.cs), DLL'de de aynı). Yeni Fargo eşyası eklerken önce buna bak.
+- `STACKING_STATS` artık her birleşik eşyada geçerli (`Colossus Soul` + `Worm Scarf` gibi); `Devilshield` DR'yi buff ile değil doğrudan verdiği için `Frozen Shield` ile toplanır (KOD [Devilshield.cs](https://github.com/Fargo-Team/FargosSoulsMod/blob/dev/Content/Items/Accessories/Devilshield.cs)).
+- Olta (bölüm 29) bütün Moon Lord sonrası bosslarda, "yoyo nişan ister" kuralı bütün bosslarda açıldı.
+
+**Sonuç:** 700 build'in hepsi yeniden arandı. Eski öneriler yeni motorla puanlandığında 166'sı iyileşti (en çok 3.7 puan), 524'ü aynı kaldı, 26 boss/zorlukta birinci değişti. Champion'larda (25-32) Expert ve Eternity birincisi çoğunlukla olta oldu, Betsy'de `Influx Waver` öne geçti.
+
+**Kalanlar:** 5 build eski önerisinden 0.1-0.7 puan geride (en çok Cursed Coffin Classic Melee): arama en çok iki eşyayı birlikte değiştirdiği için takılıyor. 5 Karma build'i de 0.4-1.4 puan düştü, çünkü en iyi silahını artık başka bir sınıf kullanıyor.
