@@ -93,7 +93,7 @@ def main() -> int:
             console_errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
             page.on("console", lambda m: console_errors.append(m.text) if m.type == "error" and not m.text.startswith("Failed to load resource:") else None)
-            page.route(re.compile(r"^https?://"), lambda r: r.abort())  # images and fonts are optional
+            page.route(re.compile(r"^https?://"), lambda r: r.abort())  # fonts are optional
             page.goto(INDEX)
             res = page.evaluate(CHECK, lang)
             other = "en" if lang == "tr" else "tr"

@@ -106,14 +106,6 @@ body[data-difficulty="masochist"] .cosmic-bg {
   position: relative;
 }
 
-.sprite-img {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
-}
-
 .sprite-fallback {
   display: inline-flex;
   align-items: center;

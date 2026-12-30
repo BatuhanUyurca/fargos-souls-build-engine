@@ -263,13 +263,36 @@
   // WIKI LINKS & SPRITE RENDERING
   // =========================================================================
 
+  // Items whose wiki page has another name: [wiki, page]
+  const WIKI_PAGES = {
+    'Platinum/Gold Bow': ['terraria', 'Platinum Bow'],
+    'Dart Rifle/Pistol': ['terraria', 'Dart Rifle'],
+    'Wooden Arrows': ['terraria', 'Wooden Arrow'],
+    'Ichor Bullets': ['terraria', 'Ichor Bullet'],
+    'Stakes': ['terraria', 'Stake'],
+    'Tail Whip': ['fargo', 'Tail Whip'],
+    'Champion of Death': ['fargo', 'Champion of Death'],
+    'Deviantt (2.0)': ['fargo', 'Deviantt (boss)'],
+    'The Destroyer Whip': ['fargo', 'The Destroyer (weapon)'],
+    'Double Obsidian Instabridge': ['fargo', 'Obsidian Instabridge'],
+    'Gaia Offense Armor': ['fargo', 'Gaia armor'],
+    'Explorer Hat': ['fargo', 'Explorer armor'],
+    'Explorer Vest': ['fargo', 'Explorer armor'],
+    'Bramblemage Hat': ['fargo', 'Bramblemage armor'],
+    'Bramblemage Robe': ['fargo', 'Bramblemage armor'],
+    'Bramblemage Leggings': ['fargo', 'Bramblemage armor'],
+    'Adept Robe': ['fargo', 'Adept armor'],
+    'Adept Leggings': ['fargo', 'Adept armor']
+  };
+  // No page of their own yet: the 2.0 changelog lists them
+  ['Death Bloom', 'The Squirrel Workshop', 'Cursed Urn', 'Slime Queen\'s Scepter', 'Hallowed Pendant', 'Rolling Cactus Staff', 'Organ Pile', 'Ommatophore Staff']
+    .forEach((n) => { WIKI_PAGES[n] = ['fargo', '2.0 (Souls)']; });
+
   function getWikiUrl(name, forceSource) {
-    const src = forceSource || (SPRITES[name] && SPRITES[name].source) || 'terraria';
-    const slug = encodeURIComponent(String(name || '').split(' - ')[0].replace(/ /g, '_')); // "Item - Mode" shares one page
-    if (src === 'fargo') {
-      return 'https://fargosmods.wiki.gg/wiki/' + slug;
-    }
-    return 'https://terraria.wiki.gg/wiki/' + slug;
+    // "Item - Mode" shares one page; the wikis write armor sets as "Platinum armor"
+    const [src, page] = WIKI_PAGES[name] ||
+      [forceSource || (SPRITES[name] && SPRITES[name].source) || 'terraria', String(name || '').split(' - ')[0].replace(/ Armor$/, ' armor')];
+    return 'https://' + (src === 'fargo' ? 'fargosmods' : 'terraria') + '.wiki.gg/wiki/' + encodeURIComponent(page.replace(/ /g, '_'));
   }
 
   function renderWikiLink(name, forceSource, labelText) {
@@ -321,29 +344,11 @@
     );
   }
 
-  window.handleSpriteError = function (imgEl, category, size) {
-    if (!imgEl || !imgEl.parentNode) return;
-    const wrapper = document.createElement('span');
-    wrapper.innerHTML = getFallbackSvg(category, size);
-    imgEl.parentNode.replaceChild(wrapper.firstChild, imgEl);
-  };
-
-  function renderSprite(name, category, size, customUrl) {
+  // Icons only: the wikis block their images on other sites, and the Terraria sprites are not ours to host
+  function renderSprite(name, category, size) {
     const sz = size || 32;
-    const entry = SPRITES[name];
-    const url = customUrl || (entry && entry.url);
-    const cat = category || (entry && entry.category) || 'accessory';
-    if (!url) {
-      return '<span class="sprite-box" style="width:' + sz + 'px;height:' + sz + 'px;">' + getFallbackSvg(cat, sz) + '</span>';
-    }
-    return (
-      '<span class="sprite-box" style="width:' + sz + 'px;height:' + sz + 'px;">' +
-      '<img class="sprite-img" src="' + escHtml(url) + '" alt="' + escHtml(name) + '" ' +
-      'loading="lazy" width="' + sz + '" height="' + sz + '" ' +
-      'style="max-width:' + sz + 'px;max-height:' + sz + 'px;" ' +
-      'onerror="window.handleSpriteError(this,\'' + escHtml(cat) + '\',' + sz + ')" />' +
-      '</span>'
-    );
+    const cat = category || (SPRITES[name] && SPRITES[name].category) || 'accessory';
+    return '<span class="sprite-box" style="width:' + sz + 'px;height:' + sz + 'px;">' + getFallbackSvg(cat, sz) + '</span>';
   }
 
   // =========================================================================
@@ -2271,10 +2276,9 @@
     html += '<div class="potions-grid">';
     INFINITE_POTIONS.forEach((name) => {
       const isChecked = state.potions.has(name);
-      const spriteUrl = 'https://terraria.wiki.gg/wiki/Special:FilePath/' + encodeURIComponent(name.replace(/ /g, '_')) + '.png';
       html +=
         '<button type="button" class="potion-card' + (isChecked ? ' checked' : '') + '" data-toggle-potion="' + escHtml(name) + '">' +
-        renderSprite(name, 'potion', 28, spriteUrl) +
+        renderSprite(name, 'potion', 28) +
         '<span class="potion-name" title="' + escHtml(name) + '">' + escHtml(name) + '</span>' +
         '<span class="potion-stack-tag">30×</span>' +
         renderWikiLink(name, 'terraria') +

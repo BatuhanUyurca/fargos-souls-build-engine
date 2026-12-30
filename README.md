@@ -40,7 +40,7 @@ Main technical decisions:
 
 ## Running it
 
-To see the site, open `site/index.html` in a browser. Item images, fonts and the Swap Items panel need internet access.
+To see the site, open `site/index.html` in a browser. Fonts and the Swap Items panel need internet access.
 
 The engine uses only the Python standard library (tested with Python 3.13):
 
@@ -74,4 +74,4 @@ The Markdown guides are in Turkish. The site has the boss tactics, builds and me
 
 ---
 
-This is an unofficial fan project, not affiliated with Re-Logic or the Fargo team. Item images are loaded from [terraria.wiki.gg](https://terraria.wiki.gg) and [fargosmods.wiki.gg](https://fargosmods.wiki.gg). Licensed under the [MIT License](LICENSE).
+This is an unofficial fan project, not affiliated with Re-Logic or the Fargo team. Items link to their pages on [terraria.wiki.gg](https://terraria.wiki.gg) and [fargosmods.wiki.gg](https://fargosmods.wiki.gg). Licensed under the [MIT License](LICENSE).
