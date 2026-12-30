@@ -1,77 +1,77 @@
-# Fargo's Souls 2.0 Build Rehberi ve Puanlama Motoru
+# Fargo's Souls 2.0 Build Guide and Scoring Engine
 
 [![CI](https://github.com/BatuhanUyurca/fargos-souls-build-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/BatuhanUyurca/fargos-souls-build-engine/actions/workflows/ci.yml)
 
-**Canlı rehber (GitHub Pages):** [batuhanuyurca.github.io/fargos-souls-build-engine](https://batuhanuyurca.github.io/fargos-souls-build-engine/) — repoyu klonlamadan doğrudan tarayıcıda çalışır.
+**Live guide (GitHub Pages):** [batuhanuyurca.github.io/fargos-souls-build-engine](https://batuhanuyurca.github.io/fargos-souls-build-engine/) — runs in the browser, no need to clone the repo. Available in English and Turkish.
 
-Terraria'nın Fargo's Souls 2.0 (*Returnal*) modu için, her boss öncesi en güçlü ekipmanı **hesaplayan** bir Python motoru ve onun sonuçlarını gösteren sunucusuz bir web rehberi.
+A Python engine that **computes** the strongest gear before each boss in Terraria's Fargo's Souls 2.0 (*Returnal*) mod, and a serverless web guide that shows the results.
 
-> **English:** A Python engine that searches for the strongest gear before each of 35 bosses in Terraria's Fargo's Souls 2.0 mod, at 4 difficulties and for 5 class setups (700 builds). Scores come from a damage and survival model, not from hand-written tier lists. The static site runs the same engine in the browser through Pyodide, so you can swap an item and see the score change. The site and guides are in Turkish.
+![Score comparison of the five classes for Moon Lord](docs/build-karsilastirma.png)
 
-![Moon Lord için beş sınıfın puan karşılaştırması](docs/build-karsilastirma.png)
+## What it does
 
-## Ne yapıyor
+- **700 builds:** 35 bosses × 5 class setups × 4 difficulties. Weapons, armor, accessories and reforges are searched separately for each difficulty.
+- **Swap Items panel:** change an item and DPS, survival chance and score are recomputed. The engine runs in your browser.
+- **Guide:** boss tactics, an ease rating, changes from vanilla, a defense calculator and an item tree.
 
-- **700 build:** 35 boss × 5 sınıf × 4 zorluk. Silah, zırh, aksesuar ve reforge her zorluk için ayrı aranır.
-- **Eşya Değiştir paneli:** Bir eşyayı değiştirince DPS, dayanma olasılığı ve puan yeniden hesaplanır. Motor tarayıcıda çalışır.
-- **Rehber:** Boss taktikleri, kolaylık notu, vanilla farkları, savunma hesaplayıcısı ve eşya ağacı.
+![Swap Items panel](docs/esya-degistir.png)
 
-![Eşya Değiştir paneli](docs/esya-degistir.png)
-
-## Nasıl çalışıyor
+## How it works
 
 ```
 data/score_builds.py ──► export_site_data.py ──► site/data/*.js ──► site/index.html
-   (motor + veri)    └─► export_docs.py ───────► Markdown rehberler
+   (engine + data)   └─► export_docs.py ───────► Markdown guides
 ```
 
-Puan 100 üzerindendir:
+The score is out of 100:
 
-| Bileşen | Ağırlık |
+| Part | Weight |
 |---|---:|
-| Öldürme hızı | 45 |
-| Dayanma olasılığı | 45 |
-| Debuff bağışıklığı | 10 |
+| Kill speed | 45 |
+| Survival chance | 45 |
+| Debuff immunity | 10 |
 
-Öne çıkan teknik kararlar:
+Main technical decisions:
 
-- **Elle verilmiş puan yok.** DPS ve dayanıklılık, kuşanılan eşyaların statlarından çıkar. Bir öneri yanlışsa puan değil, kaynak veri düzeltilir.
-- **Tek motor, iki ortam.** Komut satırındaki Python dosyasının aynısı tarayıcıda Pyodide ile çalışır. Site testi, kopyanın güncel olduğunu ve 700 build'in aynı puanı verdiğini denetler.
-- **Üretilen belgeler.** Site verisi ve rehberlerdeki tablolar motordan yazılır, elle güncellenmez.
-- **Sunucu yok.** Site düz HTML, CSS ve JavaScript'tir; dosyadan açılır.
+- **No hand-written scores.** DPS and survivability come from the stats of the equipped items. If a suggestion is wrong, the source data gets fixed, not the score.
+- **One engine, two environments.** The same Python file that runs on the command line runs in the browser through Pyodide. The site test checks that the copy is current and that all 700 builds get the same score.
+- **Generated documents.** The site data and the tables in the guides are written by the engine, never by hand.
+- **No server.** The site is plain HTML, CSS and JavaScript, and opens straight from disk.
 
-## Çalıştırma
+## Running it
 
-Siteyi görmek için `site/index.html` dosyasını tarayıcıda aç. Eşya görselleri, yazı tipleri ve Eşya Değiştir paneli internet ister.
+To see the site, open `site/index.html` in a browser. Item images, fonts and the Swap Items panel need internet access.
 
-Motor yalnız Python standart kütüphanesini kullanır (Python 3.13 ile denendi):
+The engine uses only the Python standard library (tested with Python 3.13):
 
 ```powershell
-python data/score_builds.py             # özet tablo; 700 build'i arar, 15 dakikayı bulabilir
-python data/score_builds.py --boss 35   # aynı hesap, tek bossun ayrıntısı
-python data/export_site_data.py         # site verisini yeniden üret
-python data/export_docs.py              # rehberleri yeniden üret
+python data/score_builds.py             # summary table; searches 700 builds, can take 15 minutes
+python data/score_builds.py --boss 35   # same calculation, details for one boss
+python data/export_site_data.py         # regenerate the site data
+python data/export_docs.py              # regenerate the guides
 ```
 
-Testler:
+Tests:
 
 ```powershell
-python data/test_score_builds.py        # 36 motor testi
+python data/test_score_builds.py        # 36 engine tests
 pip install playwright
 playwright install chromium
-python data/test_site.py                # tarayıcıda site testi
+python data/test_site.py                # site test in a browser, in both languages
 ```
 
-## Verinin güvenilirliği
+## How reliable is the data?
 
-Değerler mod kaynak kodundan, oyun dosyalarından ve wiki'lerden alınır; Souls 2.0.0.17 sürümüne göredir. Koddan okunamayan girdiler (örneğin bazı silahların isabet sayısı) `TAHMİN`, kaynağı bulunamayanlar `DOĞRULANMADI` diye işaretlidir. Puanlar karşılaştırma içindir, oyun içi ölçüm değildir. Motor, bir isabet tahmini %25 şaşsa öne geçebilecek sınıfları "Yakın seçenek" olarak gösterir.
+Values come from the mod's source code, the game files and the wikis, and match Souls 2.0.0.17. Inputs that can't be read from code (such as how many hits some weapons land) are marked `TAHMİN` (estimate), and values without a source `DOĞRULANMADI` (unverified). Scores are for comparison; they are not in-game measurements. Where a 25% error in a hit estimate could change the winner, the engine lists the other classes as "Close options".
 
-Formüller: [mechanics-and-formulas.md](data/mechanics-and-formulas.md) · Değişiklikler ve kaynaklar: [v4-degisiklikler.md](data/v4-degisiklikler.md)
+Formulas: [mechanics-and-formulas.md](data/mechanics-and-formulas.md) · Changes and sources: [v4-degisiklikler.md](data/v4-degisiklikler.md) (both in Turkish)
 
-## Rehberler
+## Guides
 
-[İçindekiler](00-INDEX.md) · [Sistemler ve zorluklar](01-Sistemler-ve-Zorluklar.md) · [Pre-Hardmode](02-Pre-Hardmode-Buildler.md) · [Hardmode](03-Hardmode-Buildler.md) · [Post-Moon Lord](04-Post-Moon-Lord-Buildler.md) · [Puanlama](05-Puanlama-Sistemi-ve-En-Yuksek-Puanli-Buildler.md)
+The Markdown guides are in Turkish. The site has the boss tactics, builds and mechanics in English too.
+
+[Contents](00-INDEX.md) · [Systems and difficulties](01-Sistemler-ve-Zorluklar.md) · [Pre-Hardmode](02-Pre-Hardmode-Buildler.md) · [Hardmode](03-Hardmode-Buildler.md) · [Post-Moon Lord](04-Post-Moon-Lord-Buildler.md) · [Scoring](05-Puanlama-Sistemi-ve-En-Yuksek-Puanli-Buildler.md)
 
 ---
 
-Resmî olmayan bir hayran projesidir; Re-Logic veya Fargo ekibiyle bağlantısı yoktur. Eşya görselleri [terraria.wiki.gg](https://terraria.wiki.gg) ve [fargosmods.wiki.gg](https://fargosmods.wiki.gg) üzerinden yüklenir. [MIT Lisansı](LICENSE) ile lisanslanmıştır.
+This is an unofficial fan project, not affiliated with Re-Logic or the Fargo team. Item images are loaded from [terraria.wiki.gg](https://terraria.wiki.gg) and [fargosmods.wiki.gg](https://fargosmods.wiki.gg). Licensed under the [MIT License](LICENSE).

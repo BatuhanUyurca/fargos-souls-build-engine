@@ -1,6 +1,7 @@
 (function () {
   'use strict';
 
+  const { EN, T, translateData } = window.I18N; // T: Turkish source text -> the reader's language, see i18n.js
   const DATA = window.GUIDE_DATA;
   const SPRITES = window.SPRITES || {};
   const WEAPON_AMMO = (DATA && DATA.weaponAmmo) || {}; // weapon -> the ammo its score assumes
@@ -8,11 +9,15 @@
   if (!DATA || !Array.isArray(DATA.bosses)) {
     document.body.innerHTML =
       '<div style="padding:40px;color:#fda4af;font-family:sans-serif;text-align:center;">' +
-      '<h2>Veri dosyası yüklenemedi</h2>' +
-      '<p><code>site/data/guide-data.js</code> ve <code>site/data/sprites.js</code> dosyalarının mevcut olduğundan emin olun.</p>' +
+      T('<h2>Veri dosyası yüklenemedi</h2>') +
+      T('<p><code>site/data/guide-data.js</code> ve <code>site/data/sprites.js</code> dosyalarının mevcut olduğundan emin olun.</p>') +
       '</div>';
     return;
   }
+
+  if (EN) translateData(DATA);
+  const LOCALE = EN ? 'en-US' : 'tr-TR';
+  const percent = (n) => (EN ? n + '%' : '%' + n);
 
   // =========================================================================
   // CONSTANTS & STATE
@@ -27,7 +32,7 @@
   const STORAGE_CLASS = 'fargo2_class_v1';
 
   const CLASS_META = {
-    all: { label: 'Tümü (En OP)', icon: '👑' },
+    all: { label: T('Tümü (En OP)'), icon: '👑' },
     melee: { label: 'Melee', icon: '⚔️' },
     ranged: { label: 'Ranged', icon: '🏹' },
     magic: { label: 'Magic', icon: '🔮' },
@@ -75,14 +80,14 @@
 
   const CAT_LABELS = {
     boss: 'Boss',
-    weapon: 'Silah',
-    armor: 'Zırh',
-    accessory: 'Aksesuar',
-    mount: 'Binek',
+    weapon: T('Silah'),
+    armor: T('Zırh'),
+    accessory: T('Aksesuar'),
+    mount: T('Binek'),
     enchantment: 'Enchantment',
     soul: 'Force / Soul',
     summon: 'Summon',
-    potion: 'İksir'
+    potion: T('İksir')
   };
 
   const state = {
@@ -189,10 +194,10 @@
   function renderV2RegimeBadge(sc) {
     if (!sc) return '';
     if (sc.isImmortal || sc.regime === 'immortal') {
-      return '<span class="v2-badge v2-badge-immortal" title="1.15x tavan zarda bile Net Regen >= Gelen DPS (Ölümsüz Facetank)">🛡️ Ölümsüz Facetank</span>';
+      return T('<span class="v2-badge v2-badge-immortal" title="1.15x tavan zarda bile Net Regen >= Gelen DPS (Ölümsüz Facetank)">🛡️ Ölümsüz Facetank</span>');
     }
     if (sc.hardFail || sc.regime === 'hard_fail') {
-      return '<span class="v2-badge v2-badge-fail" title="' + escHtml(sc.hardFailReason || 'Katman 1 Hard Gate İhlali') + '">⛔ HARD FAIL</span>';
+      return '<span class="v2-badge v2-badge-fail" title="' + escHtml(sc.hardFailReason || T('Katman 1 Hard Gate İhlali')) + '">⛔ HARD FAIL</span>';
     }
     return '<span class="v2-badge v2-badge-physics">⚡ Normal</span>';
   }
@@ -208,42 +213,42 @@
 
   function renderTactics(boss, diff, classKey) {
     const easy = boss.easiest && boss.easiest[diff] && boss.builds.find((b) => b.name === boss.easiest[diff]);
-    let html = '<section class="glass-card card-tactics"><h3 class="card-title">🧭 Nasıl Oynanır</h3><ul class="sw-list">';
+    let html = T('<section class="glass-card card-tactics"><h3 class="card-title">🧭 Nasıl Oynanır</h3><ul class="sw-list">');
     (boss.tactics || []).forEach((t) => {
       html += '<li>' + formatRichText(t) + '</li>';
     });
     html += '</ul>';
     if (easy) {
       html +=
-        '<p class="easy-pick"><strong>🌿 En rahat build:</strong> ' + escHtml(easy.name) +
-        ' (' + easy.scores[diff].total.toFixed(1) + ' puan, kolaylık ' + easy.ease[diff].score.toFixed(1) + '/5)</p>';
+        T('<p class="easy-pick"><strong>🌿 En rahat build:</strong> ') + escHtml(easy.name) +
+        ' (' + easy.scores[diff].total.toFixed(1) + T(' puan, kolaylık ') + easy.ease[diff].score.toFixed(1) + '/5)</p>';
     }
     const tank = boss.tank && boss.tank[diff];
     if (tank) {
       const own = tank.classes[classKey];
-      html += '<div class="easy-pick"><strong>🛡️ Kaçmakta zorlanıyorsan (' + escHtml(CLASS_META[classKey].label) + '):</strong> ' +
-        formatRichText(own.weapons + ', `' + tank.armor + '`, yanında ' + own.support + '. Zırhın hasar bonusu yalnız Melee silahlara işler, dayanıklılık için giyilir.') +
+      html += T('<div class="easy-pick"><strong>🛡️ Kaçmakta zorlanıyorsan (') + escHtml(CLASS_META[classKey].label) + '):</strong> ' +
+        formatRichText(own.weapons + ', `' + tank.armor + T('`, yanında ') + own.support + T('. Zırhın hasar bonusu yalnız Melee silahlara işler, dayanıklılık için giyilir.')) +
         '<ul class="sw-list">' + tank.sets.map((s, i) => {
           const r = own.results[i];
           return '<li>' + formatRichText('**' + s.label + '** (' + r.reforge + '): ' + s.accessories.map((n) => '`' + n + '`').join(', ')) +
-            '<br>' + r.score.toFixed(1) + ' puan · vuruş başına ' + r.dmgTaken + ' hasar · ' + r.dps.toLocaleString('tr-TR') + ' DPS</li>';
+            '<br>' + r.score.toFixed(1) + T(' puan · vuruş başına ') + r.dmgTaken + T(' hasar · ') + r.dps.toLocaleString(LOCALE) + ' DPS</li>';
         }).join('') + '</ul></div>';
     }
     const end = boss.endgame && boss.endgame[diff];
     if (end) {
-      html += '<div class="easy-pick"><strong>🏆 Mutant’ı kestikten sonra (' + escHtml(CLASS_META[classKey].label) + '):</strong> ' +
+      html += T('<div class="easy-pick"><strong>🏆 Mutant’ı kestikten sonra (') + escHtml(CLASS_META[classKey].label) + '):</strong> ' +
         formatRichText('`' + end.armor + '` + ' + end.accessories.map((n) => '`' + n + '`').join(', ') + '. ' +
-          (classKey === 'mixed' ? 'Silahlar: her sınıfın en iyisi.' : 'Silahlar, puan sırasıyla:')) +
+          (classKey === 'mixed' ? T('Silahlar: her sınıfın en iyisi.') : T('Silahlar, puan sırasıyla:'))) +
         '<ul class="sw-list">' + end.classes[classKey].map((r) =>
           '<li>' + formatRichText('`' + r.weapon + '` (' + r.reforge + '): ' + r.how) +
-          '<br>' + r.score.toFixed(1) + ' puan · vuruş başına ' + r.dmgTaken + ' hasar · ~' + r.dps.toLocaleString('tr-TR') + ' DPS (tahmin)</li>'
+          '<br>' + r.score.toFixed(1) + T(' puan · vuruş başına ') + r.dmgTaken + T(' hasar · ~') + r.dps.toLocaleString(LOCALE) + T(' DPS (tahmin)</li>')
         ).join('') + '</ul></div>';
     }
     return html + '</section>';
   }
 
   function renderAfter(boss, diff) {
-    return '<section class="glass-card card-after"><h3 class="card-title">🏁 Kestikten Sonra</h3><ul class="sw-list">' +
+    return T('<section class="glass-card card-after"><h3 class="card-title">🏁 Kestikten Sonra</h3><ul class="sw-list">') +
       boss.after[diff].map((t) => '<li>' + formatRichText(t) + '</li>').join('') + '</ul></section>';
   }
 
@@ -273,7 +278,7 @@
     const inner = labelText ? escHtml(labelText) + ' ↗' : '↗';
     return (
       '<a class="' + cls + '" href="' + escHtml(url) + '" target="_blank" rel="noopener noreferrer" ' +
-      'title="Wiki\'de aç: ' + escHtml(name) + '" onclick="event.stopPropagation()">' +
+      T('title="Wiki\'de aç: ') + escHtml(name) + '" onclick="event.stopPropagation()">' +
       inner +
       '</a>'
     );
@@ -393,7 +398,7 @@
     return {
       slots,
       hasPact,
-      text: hasPact ? slots + ' Slot (Mutant\'s Pact +1 Fargo)' : slots + ' Aksesuar Slotu'
+      text: hasPact ? slots + ' Slot (Mutant\'s Pact +1 Fargo)' : slots + T(' Aksesuar Slotu')
     };
   }
 
@@ -406,7 +411,7 @@
   }
 
   function formatNumber(n) {
-    return Number(n || 0).toLocaleString('tr-TR');
+    return Number(n || 0).toLocaleString(LOCALE);
   }
 
   function getBarColor(val, max) {
@@ -456,13 +461,13 @@
   }
 
   function mountVerdict(m) {
-    const pts = (m.delta >= 0 ? '+' : '') + m.delta.toFixed(1) + ' puan';
+    const pts = (m.delta >= 0 ? '+' : '') + m.delta.toFixed(1) + T(' puan');
     return (
       (m.used
-        ? '**Bin.** Yayadan daha iyi (' + pts + ').'
+        ? T('**Bin.** Yayadan daha iyi (') + pts + ').'
         : m.tie
-        ? '**Fark hata payı içinde** (' + pts + '), hangisi rahatsa. Bu puan yaya hesaplandı.'
-        : '**Yaya kal.** Kanat ve dash daha iyi; binmek istersen en iyisi bu (' + pts + ').') +
+        ? T('**Fark hata payı içinde** (') + pts + T('), hangisi rahatsa. Bu puan yaya hesaplandı.')
+        : T('**Yaya kal.** Kanat ve dash daha iyi; binmek istersen en iyisi bu (') + pts + ').') +
       (m.warn ? ' ' + m.warn : '')
     );
   }
@@ -498,7 +503,7 @@
     const pct = Math.round((count / total) * 100);
     const textEl = document.getElementById('progress-text');
     const barEl = document.getElementById('progress-bar-fill');
-    if (textEl) textEl.textContent = count + ' / ' + total + ' Boss Kesildi';
+    if (textEl) textEl.textContent = count + ' / ' + total + T(' Boss Kesildi');
     if (barEl) barEl.style.width = pct + '%';
   }
 
@@ -593,11 +598,11 @@
         const isClose = getCloseOptions(boss, state.difficulty).length > 0;
         const scoreTitle =
           state.selectedClass === 'all'
-            ? (isClose ? '≈ Yakın seçenekler var, en yüksek puan (' : 'En yüksek puan (') + DIFF_LABELS[state.difficulty] + ')'
-            : (CLASS_META[state.selectedClass] ? CLASS_META[state.selectedClass].label : '') + ' Build Puanı (' + DIFF_LABELS[state.difficulty] + ')';
+            ? (isClose ? T('≈ Yakın seçenekler var, en yüksek puan (') : T('En yüksek puan (')) + DIFF_LABELS[state.difficulty] + ')'
+            : (CLASS_META[state.selectedClass] ? CLASS_META[state.selectedClass].label : '') + T(' Build Puanı (') + DIFF_LABELS[state.difficulty] + ')';
         html +=
           '<div class="boss-row' + (isActive ? ' active' : '') + (isDefeated ? ' defeated' : '') + '" data-boss-id="' + escHtml(boss.id) + '">' +
-          '<button type="button" class="boss-check' + (isDefeated ? ' checked' : '') + '" data-check-boss="' + escHtml(boss.id) + '" title="Kesildi olarak işaretle" aria-label="' + escHtml(boss.name) + ' kesildi">' +
+          '<button type="button" class="boss-check' + (isDefeated ? ' checked' : '') + '" data-check-boss="' + escHtml(boss.id) + T('" title="Kesildi olarak işaretle" aria-label="') + escHtml(boss.name) + T(' kesildi">') +
           (isDefeated ? '✓' : '') +
           '</button>' +
           '<span class="boss-row-order">' + boss.order + '.</span>' +
@@ -610,7 +615,7 @@
     });
 
     if (!html) {
-      html = '<div class="search-empty">"' + escHtml(state.searchQuery) + '" için eşleşen boss bulunamadı.</div>';
+      html = '<div class="search-empty">"' + escHtml(state.searchQuery) + T('" için eşleşen boss bulunamadı.</div>');
     }
 
     container.innerHTML = html;
@@ -638,14 +643,14 @@
     html += '<div class="compact-nav-strip">';
     html +=
       '<button type="button" class="btn btn-next-undefeated" data-jump-undefeated="1"' + (nextUndefeated ? '' : ' disabled') + '>' +
-      (nextUndefeated ? '⚡ Sıradaki Kesilmemiş Boss (#' + nextUndefeated.order + ')' : '🏆 Tüm 35 Boss Kesildi!') +
+      (nextUndefeated ? T('⚡ Sıradaki Kesilmemiş Boss (#') + nextUndefeated.order + ')' : T('🏆 Tüm 35 Boss Kesildi!')) +
       '</button>';
     html += '<div style="display:flex;gap:6px;flex-wrap:wrap;">';
-    html += '<button type="button" class="btn" data-jump-boss="' + (prevBoss ? escHtml(prevBoss.id) : '') + '"' + (prevBoss ? '' : ' disabled') + '>← Önceki</button>';
-    html += '<button type="button" class="btn" data-jump-boss="' + (nextBoss ? escHtml(nextBoss.id) : '') + '"' + (nextBoss ? '' : ' disabled') + '>Sonraki →</button>';
+    html += '<button type="button" class="btn" data-jump-boss="' + (prevBoss ? escHtml(prevBoss.id) : '') + '"' + (prevBoss ? '' : ' disabled') + T('>← Önceki</button>');
+    html += '<button type="button" class="btn" data-jump-boss="' + (nextBoss ? escHtml(nextBoss.id) : '') + '"' + (nextBoss ? '' : ' disabled') + T('>Sonraki →</button>');
     html +=
       '<button type="button" class="btn btn-defeated' + (isDefeated ? ' active' : '') + '" data-toggle-defeated="' + escHtml(boss.id) + '">' +
-      (isDefeated ? '✓ Kesildi' : '○ Kesildi') +
+      (isDefeated ? T('✓ Kesildi') : T('○ Kesildi')) +
       '</button>';
     html += '</div></div>';
 
@@ -663,7 +668,7 @@
     html += '<h2 style="margin:0;font-family:var(--font-display);font-size:22px;">' + escHtml(boss.name) + '</h2>';
     html +=
       '<div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">' +
-      '<strong>' + (isClassFiltered ? escHtml(bld.classLabel || '') + ' Build:' : getCloseOptions(boss, diff).length ? '≈ Yakın seçeneklerden:' : '#1 Build:') + '</strong> ' + escHtml(bld.name) + ' • ' +
+      '<strong>' + (isClassFiltered ? escHtml(bld.classLabel || '') + ' Build:' : getCloseOptions(boss, diff).length ? T('≈ Yakın seçeneklerden:') : '#1 Build:') + '</strong> ' + escHtml(bld.name) + ' • ' +
       '<strong>Reforge:</strong> <code>' + escHtml(sc.reforge || bld.reforge[diff]) + '</code>' +
       '</div>';
     html += '</div></div>';
@@ -692,10 +697,10 @@
     html += '<div class="loadout-section">';
     html +=
       '<h4 class="loadout-sec-title"><span>' +
-      (bld.isRotationBuild ? 'Ana Silahlar (🔄 Aktif Rotasyon)' : 'Ana Silah (1 Aktif)') +
-      ' &amp; Zırh</span>' +
+      (bld.isRotationBuild ? T('Ana Silahlar (🔄 Aktif Rotasyon)') : T('Ana Silah (1 Aktif)')) +
+      T(' &amp; Zırh</span>') +
       '<span style="display:inline-flex;gap:6px;">' +
-      (bld.isRotationBuild ? '<span class="rotation-badge">🔄 Rotasyon</span>' : '') +
+      (bld.isRotationBuild ? T('<span class="rotation-badge">🔄 Rotasyon</span>') : '') +
       '</span></h4>';
     html += '<div class="item-slots">';
     compactWeaponList.forEach((wObj) => {
@@ -729,7 +734,7 @@
 
     if (compactSupports.length > 0) {
       html += '<div class="loadout-section support-section-card">';
-      html += '<h4 class="loadout-sec-title"><span>👻 Bedava Pasif Destek &amp; Weapon Mix</span><span>' + compactSupports.length + ' eşya</span></h4>';
+      html += T('<h4 class="loadout-sec-title"><span>👻 Bedava Pasif Destek &amp; Weapon Mix</span><span>') + compactSupports.length + T(' eşya</span></h4>');
       html += '<div class="item-slots">';
       compactSupports.forEach((sw) => {
         const cat = (SPRITES[sw] && SPRITES[sw].category) || 'weapon';
@@ -746,7 +751,7 @@
 
     html += '<div class="loadout-section">';
     html +=
-      '<h4 class="loadout-sec-title"><span>Aksesuarlar (' + compactAccs.length + ' / ' + slotInfo.slots + ' Slot — ' + escHtml(DIFF_LABELS[diff]) + ')</span></h4>';
+      T('<h4 class="loadout-sec-title"><span>Aksesuarlar (') + compactAccs.length + ' / ' + slotInfo.slots + T(' Slot — ') + escHtml(DIFF_LABELS[diff]) + ')</span></h4>';
     html += '<div class="item-slots">';
     compactAccs.forEach((acc) => {
       const cat = (SPRITES[acc] && SPRITES[acc].category) || 'accessory';
@@ -762,7 +767,7 @@
 
     const compactMount = bld.mount;
     if (compactMount) {
-      html += '<div class="loadout-section"><h4 class="loadout-sec-title"><span>Binek</span></h4><div class="item-slots"><div class="item-slot">' +
+      html += T('<div class="loadout-section"><h4 class="loadout-sec-title"><span>Binek</span></h4><div class="item-slots"><div class="item-slot">') +
         renderSprite(compactMount.name, 'mount', 28) +
         '<span class="item-slot-name">' + escHtml(compactMount.name) + '</span>' +
         renderWikiLink(compactMount.name) +
@@ -774,14 +779,14 @@
     const diffNote = (boss.difficultyNotes && boss.difficultyNotes[diff]) || '';
     html += '<div class="compact-tactic-box">';
     if (topTactic) {
-      html += '<div style="margin-bottom:6px;"><strong>🧭 Taktik:</strong> ' + formatRichText(topTactic) + '</div>';
+      html += T('<div style="margin-bottom:6px;"><strong>🧭 Taktik:</strong> ') + formatRichText(topTactic) + '</div>';
     }
     if (boss.farmTip) {
-      html += '<div style="margin-bottom:6px;"><strong>⛏️ Hızlı Hazırlık / Farm:</strong> ' + formatRichText(boss.farmTip) + '</div>';
+      html += T('<div style="margin-bottom:6px;"><strong>⛏️ Hızlı Hazırlık / Farm:</strong> ') + formatRichText(boss.farmTip) + '</div>';
     }
-    html += '<div style="margin-bottom:6px;"><strong>🏁 Kestikten Sonra:</strong><ul class="sw-list">' + boss.after[diff].map((t) => '<li>' + formatRichText(t) + '</li>').join('') + '</ul></div>';
+    html += T('<div style="margin-bottom:6px;"><strong>🏁 Kestikten Sonra:</strong><ul class="sw-list">') + boss.after[diff].map((t) => '<li>' + formatRichText(t) + '</li>').join('') + '</ul></div>';
     if (diffNote) {
-      html += '<div><strong>⚡ Zorluk Notu:</strong> ' + formatRichText(diffNote) + '</div>';
+      html += T('<div><strong>⚡ Zorluk Notu:</strong> ') + formatRichText(diffNote) + '</div>';
     }
     html += '</div>';
 
@@ -798,12 +803,12 @@
     let html = '<section class="glass-card custom-scorer-card" id="custom-scorer-panel">';
     html += '<div class="custom-scorer-header">';
     html += '<div>';
-    html += '<h3 class="card-title" style="margin:0;">🧪 Kendi Build\'ini Kıyasla (Özel Skorlayıcı)</h3>';
-    html += '<span style="font-size:12px;color:var(--text-secondary);">Bir build\'i kopyala, değerlerini değiştir ve <strong>' + escHtml(boss.name) + '</strong> (En yüksek puan: ' + winnerEntry.scoreObj.total.toFixed(1) + '/100) ile canlı kıyasla.</span>';
+    html += T('<h3 class="card-title" style="margin:0;">🧪 Kendi Build\'ini Kıyasla (Özel Skorlayıcı)</h3>');
+    html += T('<span style="font-size:12px;color:var(--text-secondary);">Bir build\'i kopyala, değerlerini değiştir ve <strong>') + escHtml(boss.name) + T('</strong> (En yüksek puan: ') + winnerEntry.scoreObj.total.toFixed(1) + T('/100) ile canlı kıyasla.</span>');
     html += '</div>';
     html +=
       '<button type="button" class="btn" id="toggle-custom-scorer-btn" data-toggle-custom-scorer="1">' +
-      (isOpen ? '▲ Paneli Kapat' : '▼ Kıyaslama Panelini Aç') +
+      (isOpen ? T('▲ Paneli Kapat') : T('▼ Kıyaslama Panelini Aç')) +
       '</button>';
     html += '</div>';
 
@@ -817,7 +822,7 @@
 
       // Template copy buttons
       html += '<div class="template-copy-row">';
-      html += '<span style="font-size:12px;color:var(--text-secondary);font-weight:600;">Şablon Kopyala:</span>';
+      html += T('<span style="font-size:12px;color:var(--text-secondary);font-weight:600;">Şablon Kopyala:</span>');
       sortedBuilds.forEach((entry, idx) => {
         html +=
           '<button type="button" class="btn" data-copy-template="' + entry.origIdx + '">' +
@@ -833,12 +838,12 @@
       html += '<div class="custom-sliders-grid">';
       const sliders = [
         { key: 'hp', label: 'Max HP', min: 200, max: 800, step: 20, val: cb.hp, suffix: ' HP' },
-        { key: 'defense', label: 'Savunma (Defense)', min: 0, max: 250, step: 2, val: cb.defense, suffix: '' },
-        { key: 'dr', label: 'Hasar Azaltma (DR)', min: -50, max: 100, step: 1, val: cb.dr, suffix: '%' },
-        { key: 'dps', label: 'Etkili DPS', min: 0, max: Math.ceil((cb.base.effectiveDps * 3) / 100) * 100, step: 1, val: cb.dps, suffix: '' },
-        { key: 'mobility', label: 'Mobilite (kanat, bot, dash)', min: 0, max: 15, step: 0.1, val: cb.mobility, suffix: '' },
-        { key: 'regen', label: 'Net can yenileme', min: -20, max: 100, step: 0.5, val: cb.regen, suffix: ' HP/s' },
-        { key: 'immunity', label: 'Debuff bağışıklığı', min: 0, max: 100, step: 5, val: cb.immunity, suffix: '%' }
+        { key: 'defense', label: T('Savunma (Defense)'), min: 0, max: 250, step: 2, val: cb.defense, suffix: '' },
+        { key: 'dr', label: T('Hasar Azaltma (DR)'), min: -50, max: 100, step: 1, val: cb.dr, suffix: '%' },
+        { key: 'dps', label: T('Etkili DPS'), min: 0, max: Math.ceil((cb.base.effectiveDps * 3) / 100) * 100, step: 1, val: cb.dps, suffix: '' },
+        { key: 'mobility', label: T('Mobilite (kanat, bot, dash)'), min: 0, max: 15, step: 0.1, val: cb.mobility, suffix: '' },
+        { key: 'regen', label: T('Net can yenileme'), min: -20, max: 100, step: 0.5, val: cb.regen, suffix: ' HP/s' },
+        { key: 'immunity', label: T('Debuff bağışıklığı'), min: 0, max: 100, step: 5, val: cb.immunity, suffix: '%' }
       ];
 
       sliders.forEach((s) => {
@@ -868,25 +873,25 @@
     return (
       '<div class="custom-score-card yours">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-      '<span style="font-size:12px;font-weight:700;color:#d8b4fe;">SENİN BUILD\'İN</span>' +
-      '<span class="custom-delta-badge ' + deltaClass + '">' + sign + delta.toFixed(1) + ' puan</span>' +
+      T('<span style="font-size:12px;font-weight:700;color:#d8b4fe;">SENİN BUILD\'İN</span>') +
+      '<span class="custom-delta-badge ' + deltaClass + '">' + sign + delta.toFixed(1) + T(' puan</span>') +
       '</div>' +
       '<div class="candidate-score" style="font-size:32px;margin:4px 0;">' + customRes.total.toFixed(1) + '<small> / 100</small></div>' +
       '<div class="candidate-mini-stats">' +
-      '<span class="mini-stat">Alınan: ' + customRes.dmgTaken + ' dmg</span>' +
-      '<span class="mini-stat">HTD: ' + customRes.hitsToDie.toFixed(1) + ' vuruş</span>' +
+      T('<span class="mini-stat">Alınan: ') + customRes.dmgTaken + ' dmg</span>' +
+      '<span class="mini-stat">HTD: ' + customRes.hitsToDie.toFixed(1) + T(' vuruş</span>') +
       '<span class="mini-stat">TTK: ' + customRes.ttk.toFixed(0) + 's</span>' +
-      '<span class="mini-stat">Dayanma: %' + Math.round(customRes.pWin * 100) + '</span>' +
+      '<span class="mini-stat">Dayanma: ' + percent(Math.round(customRes.pWin * 100)) + '</span>' +
       '</div></div>' +
       '<div class="custom-score-card">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
-      '<span class="winner-badge">EN YÜKSEK PUANLI BUILD</span>' +
+      T('<span class="winner-badge">EN YÜKSEK PUANLI BUILD</span>') +
       '<span style="font-size:12px;color:var(--text-secondary);">' + escHtml(winnerEntry.build.name) + '</span>' +
       '</div>' +
       '<div class="candidate-score" style="font-size:26px;margin:4px 0;">' + winnerEntry.scoreObj.total.toFixed(1) + '<small> / 100</small></div>' +
       '<div class="candidate-mini-stats">' +
-      '<span class="mini-stat">Alınan: ' + winnerEntry.scoreObj.dmgTaken + ' dmg</span>' +
-      '<span class="mini-stat">HTD: ' + winnerEntry.scoreObj.hitsToDie.toFixed(1) + ' vuruş</span>' +
+      T('<span class="mini-stat">Alınan: ') + winnerEntry.scoreObj.dmgTaken + ' dmg</span>' +
+      '<span class="mini-stat">HTD: ' + winnerEntry.scoreObj.hitsToDie.toFixed(1) + T(' vuruş</span>') +
       '</div></div>'
     );
   }
@@ -897,7 +902,7 @@
 
   const PYODIDE = 'https://cdn.jsdelivr.net/npm/pyodide@314.0.8/';
   const PYODIDE_HASH = 'sha256-1OHg8GwpFi6t8MPzI8dGiEJCslfR+qlHYEQqSskp6aE=';
-  const EMPTY_SLOT = '— Boş —';
+  const EMPTY_SLOT = T('— Boş —');
   let enginePromise = null;
 
   function loadEngine() {
@@ -908,7 +913,7 @@
         s.integrity = PYODIDE_HASH;
         s.crossOrigin = 'anonymous';
         s.onload = resolve;
-        s.onerror = () => reject(new Error('Pyodide indirilemedi'));
+        s.onerror = () => reject(new Error(T('Pyodide indirilemedi')));
         document.head.appendChild(s);
       })
         .then(() => window.loadPyodide({ indexURL: PYODIDE }))
@@ -984,48 +989,48 @@
     ).catch((err) => {
       console.error(err);
       if (state.swap !== swap) return;
-      swap.error = 'Hesap motoru çalıştırılamadı. İlk açılışta internet gerekir (yaklaşık 6 MB iner).';
+      swap.error = T('Hesap motoru çalıştırılamadı. İlk açılışta internet gerekir (yaklaşık 6 MB iner).');
       renderSwapPanel();
     });
   }
 
   const SWAP_SLOTS = [
-    { key: 'weapons', label: 'Silah', cat: 'weapon' },
-    { key: 'support', label: 'Destek', cat: 'weapon', empty: EMPTY_SLOT },
-    { key: 'armor', labels: ['Başlık', 'Gövde', 'Bacak'], cat: 'armor' },
-    { key: 'accessories', label: 'Aksesuar', cat: 'accessory', empty: EMPTY_SLOT },
-    { key: 'mount', label: 'Binek', cat: 'mount', empty: '— Yaya —' }
+    { key: 'weapons', label: T('Silah'), cat: 'weapon' },
+    { key: 'support', label: T('Destek'), cat: 'weapon', empty: EMPTY_SLOT },
+    { key: 'armor', labels: [T('Başlık'), T('Gövde'), T('Bacak')], cat: 'armor' },
+    { key: 'accessories', label: T('Aksesuar'), cat: 'accessory', empty: EMPTY_SLOT },
+    { key: 'mount', label: T('Binek'), cat: 'mount', empty: T('— Yaya —') }
   ];
 
   // [label, value, decimals, suffix, is higher better]
   const SWAP_STATS = [
-    ['Puan', (r) => r.raw_score, 1, '', true],
+    [T('Puan'), (r) => r.raw_score, 1, '', true],
     ['DPS', (r) => r.effective_dps, 0, '', true],
-    ['Boss\'u öldürme süresi', (r) => r.ttk_sec, 0, ' sn', false],
-    ['Dayanma olasılığı', (r) => r.p_win * 100, 0, '%', true],
-    ['Maks. can', (r) => r.hp, 0, '', true],
-    ['Savunma', (r) => r.effective_def, 0, '', true],
-    ['Hasar azaltma (DR)', (r) => r.effective_dr * 100, 1, '%', true],
-    ['Vuruş başına aldığın hasar', (r) => r.dmg_taken, 0, '', false],
-    ['Kaç vuruşta ölürsün', (r) => r.hits_to_die, 1, '', true],
-    ['Can yenileme', (r) => r.net_sustain_hps, 1, ' can/sn', true],
-    ['Hareket', (r) => r.mobility, 1, '', true],
-    ['Debuff bağışıklığı', (r) => r.debuff_imm * 100, 0, '%', true]
+    [T('Boss\'u öldürme süresi'), (r) => r.ttk_sec, 0, T(' sn'), false],
+    [T('Dayanma olasılığı'), (r) => r.p_win * 100, 0, '%', true],
+    [T('Maks. can'), (r) => r.hp, 0, '', true],
+    [T('Savunma'), (r) => r.effective_def, 0, '', true],
+    [T('Hasar azaltma (DR)'), (r) => r.effective_dr * 100, 1, '%', true],
+    [T('Vuruş başına aldığın hasar'), (r) => r.dmg_taken, 0, '', false],
+    [T('Kaç vuruşta ölürsün'), (r) => r.hits_to_die, 1, '', true],
+    [T('Can yenileme'), (r) => r.net_sustain_hps, 1, T(' can/sn'), true],
+    [T('Hareket'), (r) => r.mobility, 1, '', true],
+    [T('Debuff bağışıklığı'), (r) => r.debuff_imm * 100, 0, '%', true]
   ];
 
   const REFORGE_BONUS = [
-    ['def', (v) => '+' + v + ' savunma'],
-    ['dr', (v) => '+%' + Math.round(v * 100) + ' DR'],
-    ['dmg', (v) => '+%' + Math.round(v * 100) + ' hasar'],
-    ['crit', (v) => '+%' + Math.round(v * 100) + ' kritik'],
-    ['atk_spd', (v, r) => '+%' + Math.round(v * 100) + (r.melee_only_spd ? ' melee hızı' : ' saldırı hızı')]
+    ['def', (v) => '+' + v + T(' savunma')],
+    ['dr', (v) => '+' + percent(Math.round(v * 100)) + ' DR'],
+    ['dmg', (v) => '+' + percent(Math.round(v * 100)) + T(' hasar')],
+    ['crit', (v) => '+' + percent(Math.round(v * 100)) + T(' kritik')],
+    ['atk_spd', (v, r) => '+' + percent(Math.round(v * 100)) + (r.melee_only_spd ? T(' melee hızı') : T(' saldırı hızı'))]
   ];
 
   function reforgeSelect(i, chosen, used, options) {
     const label = (name) => name + ' (' + REFORGE_BONUS.filter(([k]) => options[name][k]).map(([k, text]) => text(options[name][k], options[name])).join(', ') + ')';
     return (
-      '<select class="calc-select" id="swap-reforge-' + i + '" data-swap-reforge="' + i + '" aria-label="Aksesuar ' + (i + 1) + ' reforge">' +
-      '<option value="">Otomatik: ' + escHtml(chosen ? 'en iyisi' : used) + '</option>' +
+      '<select class="calc-select" id="swap-reforge-' + i + '" data-swap-reforge="' + i + T('" aria-label="Aksesuar ') + (i + 1) + ' reforge">' +
+      T('<option value="">Otomatik: ') + escHtml(chosen ? T('en iyisi') : used) + '</option>' +
       Object.keys(options).map((n) => '<option value="' + n + '"' + (n === chosen ? ' selected' : '') + '>' + label(n) + '</option>').join('') +
       '</select>'
     );
@@ -1034,16 +1039,16 @@
   // "Warding" or "5× Warding, 2× Lucky"
   function reforgeSummary(list) {
     const names = [...new Set(list)];
-    return names.length > 1 ? names.map((n) => list.filter((x) => x === n).length + '× ' + n).join(', ') : names[0] || 'Yok';
+    return names.length > 1 ? names.map((n) => list.filter((x) => x === n).length + '× ' + n).join(', ') : names[0] || T('Yok');
   }
 
   // Same three pieces, two modes: the set key switches between them and the engine scores the better one
-  const GAIA_MODES = { 'Gaia Armor': 'Gaia Armor (normal mod)', 'Gaia Offense Armor': 'Gaia Armor (saldırı modu, set tuşuyla açılır)' };
+  const GAIA_MODES = { 'Gaia Armor': T('Gaia Armor (normal mod)'), 'Gaia Offense Armor': T('Gaia Armor (saldırı modu, set tuşuyla açılır)') };
 
   function renderSwapTable(before, after) {
     const [base, now] = [before.result, after.result];
-    const [baseSet, nowSet] = [before, after].map((r) => GAIA_MODES[r.set] || r.set || 'Yok (karışık)');
-    let html = '<table class="data-table swap-table"><thead><tr><th>Değer</th><th>Önce</th><th>Sonra</th><th>Fark</th></tr></thead><tbody>';
+    const [baseSet, nowSet] = [before, after].map((r) => GAIA_MODES[r.set] || r.set || T('Yok (karışık)'));
+    let html = T('<table class="data-table swap-table"><thead><tr><th>Değer</th><th>Önce</th><th>Sonra</th><th>Fark</th></tr></thead><tbody>');
     SWAP_STATS.forEach(([label, get, dec, suffix, higher]) => {
       const a = Number(get(base).toFixed(dec));
       const b = Number(get(now).toFixed(dec));
@@ -1053,55 +1058,55 @@
         '<tr><td>' + label + '</td><td>' + a.toFixed(dec) + suffix + '</td><td>' + b.toFixed(dec) + suffix + '</td>' +
         '<td>' + (d === 0 ? '=' : '<span class="custom-delta-badge' + cls + '">' + (d > 0 ? '+' : '') + d.toFixed(dec) + suffix + '</span>') + '</td></tr>';
     });
-    [['Reforge', reforgeSummary(before.reforges), reforgeSummary(after.reforges)], ['Set bonusu', baseSet, nowSet]].forEach(([label, a, b]) => {
-      html += '<tr><td>' + label + '</td><td>' + escHtml(a) + '</td><td>' + escHtml(b) + '</td><td>' + (a === b ? '=' : 'değişti') + '</td></tr>';
+    [['Reforge', reforgeSummary(before.reforges), reforgeSummary(after.reforges)], [T('Set bonusu'), baseSet, nowSet]].forEach(([label, a, b]) => {
+      html += '<tr><td>' + label + '</td><td>' + escHtml(a) + '</td><td>' + escHtml(b) + '</td><td>' + (a === b ? '=' : T('değişti')) + '</td></tr>';
     });
     html += '</tbody></table>';
-    if (now.hard_fail_reason) html += '<p class="swap-msg neg">⚠️ ' + escHtml(now.hard_fail_reason) + '</p>';
+    if (now.hard_fail_reason) html += '<p class="swap-msg neg">⚠️ ' + escHtml(T(now.hard_fail_reason)) + '</p>';
     return html;
   }
 
   // The ammo a weapon needs; `old`: the weapon it replaces
   function ammoText(name, old) {
     const [ammo, before] = [WEAPON_AMMO[name], WEAPON_AMMO[old]];
-    if (ammo === before) return ammo ? 'Mermi: ' + ammo : '';
-    if (!ammo) return old && before ? 'Mermi gerekmez (önce: ' + before + ')' : '';
-    return old ? 'Mermiyi de değiştir: ' + (before || 'yok') + ' → ' + ammo : 'Mermi: ' + ammo;
+    if (ammo === before) return ammo ? T('Mermi: ') + ammo : '';
+    if (!ammo) return old && before ? T('Mermi gerekmez (önce: ') + before + ')' : '';
+    return old ? T('Mermiyi de değiştir: ') + (before || T('yok')) + ' → ' + ammo : T('Mermi: ') + ammo;
   }
 
   function renderSwapAdvice(swap) {
-    if (!swap.advice) return '<p class="swap-msg">Öneri hesaplanıyor…</p>';
-    if (swap.advice === 'error') return '<p class="swap-msg neg">Öneri hesaplanamadı.</p>';
+    if (!swap.advice) return T('<p class="swap-msg">Öneri hesaplanıyor…</p>');
+    if (swap.advice === 'error') return T('<p class="swap-msg neg">Öneri hesaplanamadı.</p>');
     const reforges = '<strong>' + escHtml(reforgeSummary(swap.advice.reforges)) + '</strong>';
-    if (!swap.advice.steps.length) return '<p class="swap-msg">Kilitli eşyalara dokunmadan puanı artıran bir değişiklik bulunamadı. En iyi reforge: ' + reforges + '.</p>';
+    if (!swap.advice.steps.length) return T('<p class="swap-msg">Kilitli eşyalara dokunmadan puanı artıran bir değişiklik bulunamadı. En iyi reforge: ') + reforges + '.</p>';
     let before = swap.now.result.raw_score;
     const item = (name) => '<strong>' + escHtml(name) + '</strong>';
     const rows = swap.advice.steps.map((s) => {
       const gain = Math.round((s.score - before) * 10) / 10 || 0; // no "-0.0"
       before = s.score;
       const pieces = s.key === 'armor' ? [0, 1, 2].filter((i) => s.old[i] !== s.new[i]) : [];
-      const text = s.key === 'reforges' ? 'Reforge\'ları şöyle yap: ' + reforges
-        : s.key === 'armor' ? 'Zırh: ' + pieces.map((i) => item(s.old[i]) + ' çıkar, ' + item(s.new[i]) + ' giy').join('; ')
+      const text = s.key === 'reforges' ? T('Reforge\'ları şöyle yap: ') + reforges
+        : s.key === 'armor' ? T('Zırh: ') + pieces.map((i) => item(s.old[i]) + T(' çıkar, ') + item(s.new[i]) + T(' giy')).join('; ')
         : s.key === 'mount'
-        ? (s.new ? item(s.new) + ' bineğine bin' : item(s.old) + ' bineğinden in')
-        : s.old ? item(s.old) + ' çıkar' + (s.new ? ', yerine ' + item(s.new) + ' tak' : ', slot boş kalsın') : 'Boş slota ' + item(s.new) + ' tak';
+        ? (s.new ? item(s.new) + T(' bineğine bin') : item(s.old) + T(' bineğinden in'))
+        : s.old ? item(s.old) + T(' çıkar') + (s.new ? T(', yerine ') + item(s.new) + T(' tak') : T(', slot boş kalsın')) : T('Boş slota ') + item(s.new) + T(' tak');
       const ammo = s.key === 'weapons' ? ammoText(s.new, s.old) : '';
       const offered = s.slot < 0 && s.key !== 'mount' ? '' : s.new;
-      return '<li>' + text + (ammo ? ' <span class="swap-ammo">' + escHtml(ammo) + '</span>' : '') + (s.idle ? ' (kanat, bot ve normal dash binekteyken çalışmaz)' : '') +
+      return '<li>' + text + (ammo ? ' <span class="swap-ammo">' + escHtml(ammo) + '</span>' : '') + (s.idle ? T(' (kanat, bot ve normal dash binekteyken çalışmaz)') : '') +
         ' <span class="custom-delta-badge ' + (gain < 0 ? 'neg' : 'pos') + '">' + (gain < 0 ? '' : '+') + gain.toFixed(1) + '</span>' +
-        (offered ? ' <button type="button" class="swap-icon" data-swap-ban="' + escHtml(offered) + '" title="Bende yok, önerme" aria-label="' + escHtml(offered) + ' yasakla">🚫</button>' : '') + '</li>';
+        (offered ? ' <button type="button" class="swap-icon" data-swap-ban="' + escHtml(offered) + T('" title="Bende yok, önerme" aria-label="') + escHtml(offered) + T(' yasakla">🚫</button>') : '') + '</li>';
     }).join('');
-    return '<h4>💡 Buna göre sıradaki değişiklikler</h4><ol>' + rows + '</ol>' +
-      '<p class="swap-msg">Hepsiyle puan: ' + swap.now.result.raw_score.toFixed(1) + ' → ' + before.toFixed(1) + '. Reforge: ' + reforges + '. Kilitli (🔒) eşyalara dokunmaz.</p>' +
-      '<button type="button" class="btn" data-swap-apply="1">Önerileri uygula</button>';
+    return T('<h4>💡 Buna göre sıradaki değişiklikler</h4><ol>') + rows + '</ol>' +
+      T('<p class="swap-msg">Hepsiyle puan: ') + swap.now.result.raw_score.toFixed(1) + ' → ' + before.toFixed(1) + '. Reforge: ' + reforges + T('. Kilitli (🔒) eşyalara dokunmaz.</p>') +
+      T('<button type="button" class="btn" data-swap-apply="1">Önerileri uygula</button>');
   }
 
   // Items the advice must avoid: a box to add one, and a chip per item to allow it again
   function renderBans(names) {
-    return '<div class="swap-bans"><label for="swap-ban">🚫 Yasakla</label>' +
-      '<input class="calc-select" id="swap-ban" list="swap-ban-list" data-swap-ban-input="1" autocomplete="off" spellcheck="false" placeholder="Önerilmesini istemediğin eşya" />' +
+    return T('<div class="swap-bans"><label for="swap-ban">🚫 Yasakla</label>') +
+      T('<input class="calc-select" id="swap-ban" list="swap-ban-list" data-swap-ban-input="1" autocomplete="off" spellcheck="false" placeholder="Önerilmesini istemediğin eşya" />') +
       '<datalist id="swap-ban-list">' + names.filter((n) => !state.banned.has(n)).map((n) => '<option value="' + escHtml(n) + '"></option>').join('') + '</datalist>' +
-      [...state.banned].map((n) => '<button type="button" class="swap-chip" data-swap-unban="' + escHtml(n) + '" aria-label="' + escHtml(n) + ' yasağını kaldır">' + escHtml(n) + ' ✕</button>').join('') + '</div>';
+      [...state.banned].map((n) => '<button type="button" class="swap-chip" data-swap-unban="' + escHtml(n) + '" aria-label="' + escHtml(n) + T(' yasağını kaldır">') + escHtml(n) + ' ✕</button>').join('') + '</div>';
   }
 
   function banItem(name) {
@@ -1116,11 +1121,11 @@
     if (!box) return;
     const swap = state.swap;
     if (swap.error) {
-      box.innerHTML = '<p class="swap-msg neg">' + escHtml(swap.error) + '</p><button type="button" class="btn" data-swap-retry="1">Tekrar dene</button>';
+      box.innerHTML = '<p class="swap-msg neg">' + escHtml(swap.error) + T('</p><button type="button" class="btn" data-swap-retry="1">Tekrar dene</button>');
       return;
     }
     if (!swap.now) {
-      box.innerHTML = '<p class="swap-msg" role="status">Hesap motoru yükleniyor… (ilk açılışta birkaç saniye)</p>';
+      box.innerHTML = T('<p class="swap-msg" role="status">Hesap motoru yükleniyor… (ilk açılışta birkaç saniye)</p>');
       return;
     }
     const focused = document.activeElement && document.activeElement.id;
@@ -1146,9 +1151,9 @@
           '<datalist id="' + id + '-list">' + [...(slot.empty ? [slot.empty] : []), ...names].map((n) => '<option value="' + escHtml(n) + '"></option>').join('') + '</datalist>' +
           (slot.key === 'accessories' && name ? reforgeSelect(i, swap.gear.reforges[i], swap.now.reforges[filled++], swap.now.reforgeOptions) : '') +
           (ammo ? '<span class="swap-ammo">' + escHtml(ammo) + '</span>' : '') +
-          (changed ? '<span class="swap-old">Önce: ' + escHtml(old || slot.empty) + '</span>' : '') + '</div>' +
-          '<button type="button" class="swap-icon" data-swap-lock="' + slot.key + ':' + i + '" aria-pressed="' + locked + '" title="' + (locked ? 'Kilitli: öneri buna dokunmaz' : 'Kilitle: öneri buna dokunmasın') + '" aria-label="' + escHtml(name || slot.empty) + ' kilidi">' + (locked ? '🔒' : '🔓') + '</button>' +
-          (name ? '<button type="button" class="swap-icon" data-swap-ban="' + escHtml(name) + '" title="Yasakla: yerine başkasını öner" aria-label="' + escHtml(name) + ' yasakla"' + (banned ? ' disabled' : '') + '>🚫</button>' : '<span></span>') + '</div>';
+          (changed ? T('<span class="swap-old">Önce: ') + escHtml(old || slot.empty) + '</span>' : '') + '</div>' +
+          '<button type="button" class="swap-icon" data-swap-lock="' + slot.key + ':' + i + '" aria-pressed="' + locked + '" title="' + (locked ? T('Kilitli: öneri buna dokunmaz') : T('Kilitle: öneri buna dokunmasın')) + '" aria-label="' + escHtml(name || slot.empty) + T(' kilidi">') + (locked ? '🔒' : '🔓') + '</button>' +
+          (name ? '<button type="button" class="swap-icon" data-swap-ban="' + escHtml(name) + T('" title="Yasakla: yerine başkasını öner" aria-label="') + escHtml(name) + ' yasakla"' + (banned ? ' disabled' : '') + '>🚫</button>' : '<span></span>') + '</div>';
       });
     });
     const all = Object.values(swap.now.options).flat(2).concat(...SWAP_SLOTS.map(({ key }) => swap.gear[key].filter(Boolean)));
@@ -1156,8 +1161,8 @@
     html += '</div><div>' + renderSwapTable(swap.base, swap.now);
     if (changes || swap.locks.size || state.banned.size) html += '<div id="swap-advice" class="swap-advice" role="status">' + renderSwapAdvice(swap) + '</div>';
     html += changes
-      ? '<button type="button" class="btn" data-swap-reset="1">↺ Önerilen build\'e dön (' + changes + ' değişiklik)</button>'
-      : '<p class="swap-msg">Soldan bir eşya değiştir, kilitle (🔒) veya yasakla (🚫); fark ve öneri burada görünür.</p>';
+      ? T('<button type="button" class="btn" data-swap-reset="1">↺ Önerilen build\'e dön (') + changes + T(' değişiklik)</button>')
+      : T('<p class="swap-msg">Soldan bir eşya değiştir, kilitle (🔒) veya yasakla (🚫); fark ve öneri burada görünür.</p>');
     html += '</div></div>';
     box.innerHTML = html;
     const again = focused && document.getElementById(focused);
@@ -1167,9 +1172,9 @@
   function renderSwapCard(build) {
     return (
       '<section class="glass-card custom-scorer-card" id="swap-panel"><div class="custom-scorer-header"><div>' +
-      '<h3 class="card-title" style="margin:0;">🔄 Eşya Değiştir, Farkı Gör</h3>' +
-      '<span style="font-size:12px;color:var(--text-secondary);">Seçili build: <strong>' + escHtml(build.name) + '</strong>. Kutuya tıklayıp eşya adının bir kısmını yaz. Yalnız bu bosstan önce alabildiklerin çıkar.</span></div>' +
-      '<button type="button" class="btn" data-swap-toggle="1" aria-expanded="' + state.swapOpen + '">' + (state.swapOpen ? '▲ Paneli Kapat' : '▼ Eşya Değiştir') + '</button></div>' +
+      T('<h3 class="card-title" style="margin:0;">🔄 Eşya Değiştir, Farkı Gör</h3>') +
+      T('<span style="font-size:12px;color:var(--text-secondary);">Seçili build: <strong>') + escHtml(build.name) + T('</strong>. Kutuya tıklayıp eşya adının bir kısmını yaz. Yalnız bu bosstan önce alabildiklerin çıkar.</span></div>') +
+      '<button type="button" class="btn" data-swap-toggle="1" aria-expanded="' + state.swapOpen + '">' + (state.swapOpen ? T('▲ Paneli Kapat') : T('▼ Eşya Değiştir')) + '</button></div>' +
       (state.swapOpen ? '<div class="custom-scorer-body" id="swap-panel-body"></div>' : '') +
       '</section>'
     );
@@ -1223,11 +1228,11 @@
     const bossDrPct = boss.bossDr ? Math.round(boss.bossDr * 100) : 0;
     html +=
       '<div class="hero-meta-row">' +
-      '<span class="meta-chip"><strong>Biyom:</strong> ' + escHtml(boss.biome) + '</span>' +
-      '<span class="meta-chip"><strong>Çağırma:</strong> ' + renderSprite(boss.summon, 'summon', 20) + '<span>' + escHtml(boss.summon) + '</span>' + renderWikiLink(boss.summon) + '</span>' +
+      T('<span class="meta-chip"><strong>Biyom:</strong> ') + escHtml(boss.biome) + '</span>' +
+      T('<span class="meta-chip"><strong>Çağırma:</strong> ') + renderSprite(boss.summon, 'summon', 20) + '<span>' + escHtml(boss.summon) + '</span>' + renderWikiLink(boss.summon) + '</span>' +
       (bossHp ? '<span class="meta-chip"><strong>HP (' + escHtml(DIFF_LABELS[diff]) + '):</strong> <code>' + bossHp + '</code></span>' : '') +
-      '<span class="meta-chip"><strong>Ham Hasar:</strong> <code>' + boss.rawDamageByDiff[diff] + '</code></span>' +
-      '<span class="meta-chip"><strong>Boss Def:</strong> <code>' + boss.bossDefense + (bossDrPct > 0 ? ' • %' + bossDrPct + ' DR' : '') + '</code></span>' +
+      T('<span class="meta-chip"><strong>Ham Hasar:</strong> <code>') + boss.rawDamageByDiff[diff] + '</code></span>' +
+      '<span class="meta-chip"><strong>Boss Def:</strong> <code>' + boss.bossDefense + (bossDrPct > 0 ? ' • ' + percent(bossDrPct) + ' DR' : '') + '</code></span>' +
       '</div>';
     html += '</div></div>';
 
@@ -1235,12 +1240,12 @@
     html += '<div class="hero-actions">';
     html +=
       '<button type="button" class="btn btn-defeated' + (isDefeated ? ' active' : '') + '" data-toggle-defeated="' + escHtml(boss.id) + '">' +
-      (isDefeated ? '✓ Kesildi' : '○ Kesildi İşaretle') +
+      (isDefeated ? T('✓ Kesildi') : T('○ Kesildi İşaretle')) +
       '</button>';
     html +=
-      '<button type="button" class="btn" id="btn-prev-boss"' + (prevBoss ? '' : ' disabled') + ' data-jump-boss="' + (prevBoss ? escHtml(prevBoss.id) : '') + '">← Önceki</button>';
+      '<button type="button" class="btn" id="btn-prev-boss"' + (prevBoss ? '' : ' disabled') + ' data-jump-boss="' + (prevBoss ? escHtml(prevBoss.id) : '') + T('">← Önceki</button>');
     html +=
-      '<button type="button" class="btn" id="btn-next-boss"' + (nextBoss ? '' : ' disabled') + ' data-jump-boss="' + (nextBoss ? escHtml(nextBoss.id) : '') + '">Sonraki →</button>';
+      '<button type="button" class="btn" id="btn-next-boss"' + (nextBoss ? '' : ' disabled') + ' data-jump-boss="' + (nextBoss ? escHtml(nextBoss.id) : '') + T('">Sonraki →</button>');
     html += '</div></div>';
 
     // Eternity Drop Highlight Card
@@ -1252,7 +1257,7 @@
       html += '<div style="flex:1;">';
       html +=
         '<div class="drop-label">Eternity Mode Drop' +
-        (disabledInVanilla ? ' (' + escHtml(DIFF_LABELS[diff]) + ' modunda kapalı)' : '') +
+        (disabledInVanilla ? ' (' + escHtml(DIFF_LABELS[diff]) + T(' modunda kapalı)') : '') +
         '</div>';
       html += '<div class="drop-name" style="display:flex;align-items:center;gap:8px;"><span>' + escHtml(boss.eternityDrop.name) + '</span>' + renderWikiLink(boss.eternityDrop.name) + '</div>';
       html += '<div class="drop-effect">' + formatRichText(boss.eternityDrop.effect) + '</div>';
@@ -1266,7 +1271,7 @@
     // 2b. Strengths vs Weaknesses
     html += '<div class="analysis-grid">';
     html += '<section class="glass-card card-threats">';
-    html += '<h3 class="card-title">⚔️ Güçlü Yönler (Tehditler)</h3>';
+    html += T('<h3 class="card-title">⚔️ Güçlü Yönler (Tehditler)</h3>');
     html += '<ul class="sw-list">';
     (boss.strengths || []).forEach((s) => {
       html += '<li>' + formatRichText(s) + '</li>';
@@ -1274,7 +1279,7 @@
     html += '</ul></section>';
 
     html += '<section class="glass-card card-weaknesses">';
-    html += '<h3 class="card-title">🎯 Zayıflıklar (Karşı Oyun)</h3>';
+    html += T('<h3 class="card-title">🎯 Zayıflıklar (Karşı Oyun)</h3>');
     html += '<ul class="sw-list">';
     (boss.weaknesses || []).forEach((w) => {
       html += '<li>' + formatRichText(w) + '</li>';
@@ -1285,8 +1290,8 @@
     // 3. 7-Axis Weight Bars
     const axisKeys7 = ['burst', 'pierce', 'homing', 'mobility', 'def_dr', 'sustain', 'debuff'];
     html += '<section class="glass-card">';
-    html += '<h3 class="card-title">📊 Boss Profili</h3>';
-    html += '<p style="margin-top:0;font-size:12px;color:var(--text-secondary);">Bossun neyi öne çıkardığını anlatır. Puan ağırlığı değildir; yalnız Mobility değeri, silahın ne kadar süre isabet ettiği tahminine girer.</p>';
+    html += T('<h3 class="card-title">📊 Boss Profili</h3>');
+    html += T('<p style="margin-top:0;font-size:12px;color:var(--text-secondary);">Bossun neyi öne çıkardığını anlatır. Puan ağırlığı değildir; yalnız Mobility değeri, silahın ne kadar süre isabet ettiği tahminine girer.</p>');
     html += '<div class="weights-grid">';
     axisKeys7.forEach((k) => {
       const val = boss.weights[k] || 0;
@@ -1302,7 +1307,7 @@
     // 4. Puanlama Tablosu (5 Sınıf Karşılaştırması)
     html += '<section class="glass-card">';
     html +=
-      '<h3 class="card-title">🏆 Puanlama Tablosu — 5 Sınıf Karşılaştırması (' + escHtml(DIFF_LABELS[diff]) + ')' +
+      T('<h3 class="card-title">🏆 Puanlama Tablosu — 5 Sınıf Karşılaştırması (') + escHtml(DIFF_LABELS[diff]) + ')' +
       (state.selectedClass !== 'all' ? ' ' + renderClassBadge(state.selectedClass, CLASS_META[state.selectedClass].label) : '') +
       '</h3>';
     const closeKeys = getCloseOptions(boss, diff);
@@ -1318,8 +1323,8 @@
         '<button type="button" class="candidate-card' + (isSelected ? ' selected' : '') + (isClassFocused ? ' class-focused' : '') + extraCls + '" data-select-build="' + entry.origIdx + '" data-class-key="' + escHtml(b.classKey || '') + '">' +
         '<div class="candidate-top">' +
         (closeKeys.length && (isWinner || closeKeys.includes(b.classKey))
-          ? '<span class="winner-badge" title="Puan farkı, silah başına isabet tahmininin hata payı (±%25) içinde">≈ YAKIN SEÇENEK</span>'
-          : isWinner ? '<span class="winner-badge">👑 #1 EN İYİ</span>' : '<span class="rank-badge">#' + (rankIdx + 1) + '</span>') +
+          ? T('<span class="winner-badge" title="Puan farkı, silah başına isabet tahmininin hata payı (±%25) içinde">≈ YAKIN SEÇENEK</span>')
+          : isWinner ? T('<span class="winner-badge">👑 #1 EN İYİ</span>') : '<span class="rank-badge">#' + (rankIdx + 1) + '</span>') +
         renderClassBadge(b.classKey, b.classLabel) +
         '</div>' +
         '<div class="candidate-name">' + escHtml(b.name) + '</div>' +
@@ -1330,9 +1335,9 @@
         '<span class="candidate-score">' + sc.total.toFixed(1) + '<small> / 100</small></span>' +
         '<span class="pill pill-accent">' + escHtml(sc.reforge || b.reforge[diff]) + '</span>' +
         '</div>' +
-        '<div class="candidate-ease" title="Bu build ile bu bossa karşı oynama rahatlığı. Kurala dayalı tahmindir, puanı etkilemez.">🌿 Kolaylık <strong>' + b.ease[diff].score.toFixed(1) + '/5</strong><small>' + escHtml([b.ease[diff].reach].concat(b.ease[diff].why).join(' · ')) + '</small></div>' +
+        T('<div class="candidate-ease" title="Bu build ile bu bossa karşı oynama rahatlığı. Kurala dayalı tahmindir, puanı etkilemez.">🌿 Kolaylık <strong>') + b.ease[diff].score.toFixed(1) + '/5</strong><small>' + escHtml([b.ease[diff].reach].concat(b.ease[diff].why).join(' · ')) + '</small></div>' +
         '<div class="candidate-mini-stats">' +
-        '<span class="mini-stat">Hasar: ' + sc.dmgTaken + (sc.dmgTakenMaxRoll ? ' (' + sc.dmgTakenMaxRoll + ')' : '') + '</span>' +
+        T('<span class="mini-stat">Hasar: ') + sc.dmgTaken + (sc.dmgTakenMaxRoll ? ' (' + sc.dmgTakenMaxRoll + ')' : '') + '</span>' +
         '<span class="mini-stat">TTK: ' + (sc.ttkSec ? sc.ttkSec.toFixed(0) + 's' : '-') + '</span>' +
         '</div>' +
         '</button>';
@@ -1366,7 +1371,7 @@
       const cat = (SPRITES[item.name] && SPRITES[item.name].category) || fallbackCat;
       const roleCls =
         item.role === 'Kritik'
-          ? 'role-badge-kritik'
+          ? T('role-badge-kritik')
           : item.role === 'Çekirdek'
           ? 'role-badge-cekirdek'
           : 'role-badge-destek';
@@ -1378,8 +1383,8 @@
       card += '<div class="item-card-info">';
       card += '<div class="item-card-title-row">';
       card += '<span class="item-slot-name">' + escHtml(item.name) + '</span>';
-      card += '<span class="item-points-badge">+' + Number(item.points).toFixed(1) + ' puan</span>';
-      card += '<span class="role-badge ' + roleCls + '">' + escHtml(item.role || 'Destek') + '</span>';
+      card += '<span class="item-points-badge">+' + Number(item.points).toFixed(1) + T(' puan</span>');
+      card += '<span class="role-badge ' + roleCls + '">' + escHtml(T(item.role || 'Destek')) + '</span>';
       card += '</div>';
       if (Array.isArray(item.topAxes) && item.topAxes.length > 0) {
         card += '<div class="item-axes-tags" style="margin-top:3px;">';
@@ -1397,7 +1402,7 @@
         const ammoCat = (SPRITES[item.ammo] && SPRITES[item.ammo].category) || 'weapon';
         card +=
           '<div class="ammo-pill">' +
-          '<span class="ammo-pill-label">Cephane:</span>' +
+          T('<span class="ammo-pill-label">Cephane:</span>') +
           renderSprite(item.ammo, ammoCat, 20) +
           '<span>' + escHtml(item.ammo) + '</span>' +
           renderWikiLink(item.ammo) +
@@ -1408,7 +1413,7 @@
       card +=
         '<div class="item-pct-row">' +
         '<div class="item-pct-track"><div class="item-pct-fill" style="width:' + pctWidth + '%;"></div></div>' +
-        '<span class="item-pct-label">%' + (item.pct || 0) + '</span>' +
+        '<span class="item-pct-label">' + percent(item.pct || 0) + '</span>' +
         '</div>';
 
       // Reason
@@ -1419,19 +1424,19 @@
       // Expandable Alternatives
       if (Array.isArray(item.alternatives) && item.alternatives.length > 0) {
         card += '<details class="alt-details">';
-        card += '<summary><span class="alt-caret">▶</span><span>Alternatifler (' + item.alternatives.length + ')</span></summary>';
+        card += T('<summary><span class="alt-caret">▶</span><span>Alternatifler (') + item.alternatives.length + ')</span></summary>';
         card += '<div class="alt-list">';
         item.alternatives.forEach((alt) => {
           const altCat = (SPRITES[alt.name] && SPRITES[alt.name].category) || fallbackCat;
           const dVal = Number(alt.delta) || 0;
-          const dText = (dVal >= 0 ? '+' : '') + dVal.toFixed(1) + ' puan';
+          const dText = (dVal >= 0 ? '+' : '') + dVal.toFixed(1) + T(' puan');
           card +=
             '<div class="alt-row">' +
             renderSprite(alt.name, altCat, 24) +
             '<div class="alt-row-body">' +
             '<div class="alt-row-head">' +
             '<span class="alt-name">' + escHtml(alt.name) + '</span>' +
-            (WEAPON_AMMO[alt.name] ? '<span class="swap-ammo">Mermi: ' + escHtml(WEAPON_AMMO[alt.name]) + '</span>' : '') +
+            (WEAPON_AMMO[alt.name] ? T('<span class="swap-ammo">Mermi: ') + escHtml(WEAPON_AMMO[alt.name]) + '</span>' : '') +
             '<span class="alt-delta' + (dVal >= 0 ? ' pos' : '') + '">' + dText + '</span>' +
             renderWikiLink(alt.name) +
             '</div>' +
@@ -1449,10 +1454,10 @@
     html +=
       '<div class="loadout-header">' +
       '<div>' +
-      '<h3 class="card-title" style="margin:0;">🛡️ Görsel Build Loadout &amp; Eşya Puan Kırılımı — ' + escHtml(selBuild.name) + ' ' + renderClassBadge(selBuild.classKey, selBuild.classLabel) + ' ' + renderV2RegimeBadge(selScore) + '</h3>' +
-      '<span style="font-size:12px;color:var(--text-secondary);">Seçili sınıf: <strong>' + escHtml(selBuild.classLabel || selBuild.archetype) + '</strong> • Puan: <strong>' + selScore.total.toFixed(1) + '/100</strong> (' + escHtml(DIFF_LABELS[diff]) + ')</span>' +
+      T('<h3 class="card-title" style="margin:0;">🛡️ Görsel Build Loadout &amp; Eşya Puan Kırılımı — ') + escHtml(selBuild.name) + ' ' + renderClassBadge(selBuild.classKey, selBuild.classLabel) + ' ' + renderV2RegimeBadge(selScore) + '</h3>' +
+      T('<span style="font-size:12px;color:var(--text-secondary);">Seçili sınıf: <strong>') + escHtml(selBuild.classLabel || selBuild.archetype) + T('</strong> • Puan: <strong>') + selScore.total.toFixed(1) + '/100</strong> (' + escHtml(DIFF_LABELS[diff]) + ')</span>' +
       '</div>' +
-      '<span class="pill pill-accent">Oto-Reforge: ' + escHtml(selScore.reforge || selBuild.reforge[diff]) + '</span>' +
+      T('<span class="pill pill-accent">Oto-Reforge: ') + escHtml(selScore.reforge || selBuild.reforge[diff]) + '</span>' +
       '</div>';
 
     // v2 Fizik Telemetri Şeridi
@@ -1462,7 +1467,7 @@
     const regenVal = selScore.netSustainHps != null ? Number(selScore.netSustainHps).toFixed(1) : '0.0';
     const inDpsVal = selScore.incomingDps != null ? Number(selScore.incomingDps).toFixed(1) : '0.0';
     const ttkVal = selScore.ttkSec != null ? Number(selScore.ttkSec).toFixed(1) : '—';
-    const limitTxt = selScore.timeLimitSec ? ' / ' + selScore.timeLimitSec + 's' : ' / Limitsiz';
+    const limitTxt = selScore.timeLimitSec ? ' / ' + selScore.timeLimitSec + 's' : T(' / Limitsiz');
     const marginVal =
       selScore.ttkSec && selScore.ttkSec > 0 && selScore.ttdSec != null
         ? (selScore.ttdSec >= 900 ? '∞' : (selScore.ttdSec / selScore.ttkSec).toFixed(2) + 'x')
@@ -1476,20 +1481,20 @@
     html += '<div class="v2-telemetry-row">';
     html += renderV2RegimeBadge(selScore);
     if (selScore.effectiveDps != null) {
-      html += '<span class="v2-metric-chip">Efektif DPS: <strong style="color:var(--amber);">' + formatNumber(Math.round(selScore.effectiveDps)) + '</strong></span>';
+      html += T('<span class="v2-metric-chip">Efektif DPS: <strong style="color:var(--amber);">') + formatNumber(Math.round(selScore.effectiveDps)) + '</strong></span>';
     }
-    html += '<span class="v2-metric-chip">Hasar: <strong>' + selScore.dmgTaken + ' (1.15x: ' + maxRollVal + ')</strong></span>';
+    html += T('<span class="v2-metric-chip">Hasar: <strong>') + selScore.dmgTaken + ' (1.15x: ' + maxRollVal + ')</strong></span>';
     html += '<span class="v2-metric-chip">i-frame: <strong>' + iframeVal + 's</strong></span>';
     html += '<span class="v2-metric-chip">Net Regen: <strong style="color:var(--emerald);">+' + regenVal + ' HP/s</strong></span>';
-    html += '<span class="v2-metric-chip">Gelen DPS: <strong>' + inDpsVal + '</strong></span>';
+    html += T('<span class="v2-metric-chip">Gelen DPS: <strong>') + inDpsVal + '</strong></span>';
     html += '<span class="v2-metric-chip">TTK: <strong>' + ttkVal + 's' + limitTxt + '</strong></span>';
     html += '<span class="v2-metric-chip">TTD/TTK: <strong>' + marginVal + '</strong></span>';
-    html += '<span class="v2-metric-chip" title="Zorluğa göre hedeflenen dövüş süresi boyunca hayatta kalma olasılığı (tahmin)">Dayanma: <strong>%' + Math.round(selScore.pWin * 100) + '</strong></span>';
-    html += '<span class="v2-metric-chip" title="Puanın üç parçası">Puan: <strong>Hız ' + selScore.parts.speed.toFixed(1) + '/45 + Dayanma ' + selScore.parts.survival.toFixed(1) + '/45 + Bağışıklık ' + selScore.parts.immunity.toFixed(1) + '/10</strong></span>';
-    html += '<span class="v2-metric-chip">Oto-Reforge: <strong style="color:var(--gold);">' + escHtml(selScore.reforge || selBuild.reforge[diff]) + refDeltaTxt + '</strong></span>';
+    html += T('<span class="v2-metric-chip" title="Zorluğa göre hedeflenen dövüş süresi boyunca hayatta kalma olasılığı (tahmin)">Dayanma: <strong>') + percent(Math.round(selScore.pWin * 100)) + '</strong></span>';
+    html += T('<span class="v2-metric-chip" title="Puanın üç parçası">Puan: <strong>Hız ') + selScore.parts.speed.toFixed(1) + T('/45 + Dayanma ') + selScore.parts.survival.toFixed(1) + T('/45 + Bağışıklık ') + selScore.parts.immunity.toFixed(1) + '/10</strong></span>';
+    html += T('<span class="v2-metric-chip">Oto-Reforge: <strong style="color:var(--gold);">') + escHtml(selScore.reforge || selBuild.reforge[diff]) + refDeltaTxt + '</strong></span>';
     html += '</div>';
     if (selScore.hardFail && selScore.hardFailReason) {
-      html += '<div class="v2-fail-reason">⛔ <strong>Hard Gate Sebebi:</strong> ' + formatRichText(selScore.hardFailReason) + '</div>';
+      html += T('<div class="v2-fail-reason">⛔ <strong>Hard Gate Sebebi:</strong> ') + formatRichText(selScore.hardFailReason) + '</div>';
     }
     html += '</div>';
 
@@ -1502,25 +1507,25 @@
       const accPct = (accSum / denom) * 100;
       html += '<div class="score-summary-bar" id="loadout-score-summary">';
       html += '<div class="score-summary-text">';
-      html += '<strong style="color:var(--text-primary);">Puan Dağılımı Özeti:</strong>';
+      html += T('<strong style="color:var(--text-primary);">Puan Dağılımı Özeti:</strong>');
       html += '<div class="score-summary-parts">';
-      html += '<span class="sum-part sum-part-weapon">Silahlar ' + wSum.toFixed(1) + '</span>';
+      html += T('<span class="sum-part sum-part-weapon">Silahlar ') + wSum.toFixed(1) + '</span>';
       html += '<span>+</span>';
-      html += '<span class="sum-part sum-part-support">Pasif Destek ' + supSum.toFixed(1) + '</span>';
+      html += T('<span class="sum-part sum-part-support">Pasif Destek ') + supSum.toFixed(1) + '</span>';
       html += '<span>+</span>';
-      html += '<span class="sum-part sum-part-armor">Zırh ' + aSum.toFixed(1) + '</span>';
+      html += T('<span class="sum-part sum-part-armor">Zırh ') + aSum.toFixed(1) + '</span>';
       html += '<span>+</span>';
-      html += '<span class="sum-part sum-part-acc">Aksesuarlar ' + accSum.toFixed(1) + '</span>';
-      if (mountItem) html += '<span>+</span><span class="sum-part">Binek ' + mountItem.points.toFixed(1) + '</span>';
+      html += T('<span class="sum-part sum-part-acc">Aksesuarlar ') + accSum.toFixed(1) + '</span>';
+      if (mountItem) html += T('<span>+</span><span class="sum-part">Binek ') + mountItem.points.toFixed(1) + '</span>';
       html += '<span>=</span>';
-      html += '<span class="sum-part sum-part-total">Toplam ' + totalSum.toFixed(1) + ' / 100</span>';
+      html += T('<span class="sum-part sum-part-total">Toplam ') + totalSum.toFixed(1) + ' / 100</span>';
       html += '</div></div>';
       html +=
-        '<div class="stacked-bar" aria-label="Kategori puan dağılımı">' +
-        '<div class="stacked-seg-weapon" style="width:' + wPct.toFixed(1) + '%" title="Silahlar: ' + wSum.toFixed(1) + '"></div>' +
-        '<div class="stacked-seg-support" style="width:' + supPct.toFixed(1) + '%" title="Pasif Destek: ' + supSum.toFixed(1) + '"></div>' +
-        '<div class="stacked-seg-armor" style="width:' + aPct.toFixed(1) + '%" title="Zırh: ' + aSum.toFixed(1) + '"></div>' +
-        '<div class="stacked-seg-acc" style="width:' + accPct.toFixed(1) + '%" title="Aksesuarlar: ' + accSum.toFixed(1) + '"></div>' +
+        T('<div class="stacked-bar" aria-label="Kategori puan dağılımı">') +
+        '<div class="stacked-seg-weapon" style="width:' + wPct.toFixed(1) + T('%" title="Silahlar: ') + wSum.toFixed(1) + '"></div>' +
+        '<div class="stacked-seg-support" style="width:' + supPct.toFixed(1) + T('%" title="Pasif Destek: ') + supSum.toFixed(1) + '"></div>' +
+        '<div class="stacked-seg-armor" style="width:' + aPct.toFixed(1) + T('%" title="Zırh: ') + aSum.toFixed(1) + '"></div>' +
+        '<div class="stacked-seg-acc" style="width:' + accPct.toFixed(1) + T('%" title="Aksesuarlar: ') + accSum.toFixed(1) + '"></div>' +
         '</div>';
       html += '</div>';
     }
@@ -1532,9 +1537,9 @@
     html +=
       '<h4 class="loadout-sec-title"><span style="display:inline-flex;align-items:center;gap:8px;">' +
       (selBuild.isRotationBuild
-        ? 'Ana Silahlar (🔄 Aktif Rotasyon)<span class="rotation-badge">🔄 Çoklu Sınıf Rotasyonu</span>'
-        : 'Ana Silah (1 Aktif)') +
-      '</span><span style="color:#fdba74;">+' + wSum.toFixed(1) + ' puan</span></h4>';
+        ? T('Ana Silahlar (🔄 Aktif Rotasyon)<span class="rotation-badge">🔄 Çoklu Sınıf Rotasyonu</span>')
+        : T('Ana Silah (1 Aktif)')) +
+      '</span><span style="color:#fdba74;">+' + wSum.toFixed(1) + T(' puan</span></h4>');
     html += '<div class="item-cards-list">';
     if (weaponItems.length > 0) {
       weaponItems.forEach((item) => {
@@ -1546,7 +1551,7 @@
         html +=
           '<div class="item-slot" title="' + escHtml(w) + '">' +
           renderSprite(w, cat, 32) +
-          '<div><span class="item-slot-name">' + escHtml(w) + '</span><span class="item-slot-cat">' + escHtml(CAT_LABELS[cat] || 'Silah') + '</span></div>' +
+          '<div><span class="item-slot-name">' + escHtml(w) + '</span><span class="item-slot-cat">' + escHtml(CAT_LABELS[cat] || T('Silah')) + '</span></div>' +
           renderWikiLink(w) +
           '</div>';
       });
@@ -1563,8 +1568,8 @@
     if (supportItems.length > 0 || activeSupportList.length > 0) {
       html += '<div class="loadout-section full-span support-section-card" id="loadout-support-section">';
       html +=
-        '<h4 class="loadout-sec-title"><span>👻 Bedava Pasif Destek &amp; Weapon Mix (Minion / Sentry / Debuff)</span>' +
-        '<span style="color:#6ee7b7;">+' + supSum.toFixed(1) + ' puan</span></h4>';
+        T('<h4 class="loadout-sec-title"><span>👻 Bedava Pasif Destek &amp; Weapon Mix (Minion / Sentry / Debuff)</span>') +
+        '<span style="color:#6ee7b7;">+' + supSum.toFixed(1) + T(' puan</span></h4>');
       html += '<div class="item-cards-list">';
       if (supportItems.length > 0) {
         supportItems.forEach((item) => {
@@ -1576,7 +1581,7 @@
           html +=
             '<div class="item-slot" title="' + escHtml(sw) + '">' +
             renderSprite(sw, cat, 32) +
-            '<div><span class="item-slot-name">' + escHtml(sw) + '</span><span class="item-slot-cat">Pasif Destek</span></div>' +
+            '<div><span class="item-slot-name">' + escHtml(sw) + T('</span><span class="item-slot-cat">Pasif Destek</span></div>') +
             renderWikiLink(sw) +
             '</div>';
         });
@@ -1587,7 +1592,7 @@
     // Zırh (Karma Zırh Mix veya Tam Set)
     html += '<div class="loadout-section full-span" id="loadout-armor-section">';
     html +=
-      '<h4 class="loadout-sec-title"><span style="display:inline-flex;align-items:center;gap:8px;">' + (selBuild.armor.split(' + ').length > 1 ? 'Zırh Parçaları' : 'Zırh Seti') + '</span><span style="color:#7dd3fc;">+' + aSum.toFixed(1) + ' puan</span></h4>';
+      '<h4 class="loadout-sec-title"><span style="display:inline-flex;align-items:center;gap:8px;">' + (selBuild.armor.split(' + ').length > 1 ? T('Zırh Parçaları') : T('Zırh Seti')) + '</span><span style="color:#7dd3fc;">+' + aSum.toFixed(1) + T(' puan</span></h4>');
     html += '<div class="item-cards-list">';
     if (armorItems.length > 0) {
       armorItems.forEach((item) => {
@@ -1598,7 +1603,7 @@
         html +=
           '<div class="item-slot" title="' + escHtml(ar) + '">' +
           renderSprite(ar, 'armor', 36) +
-          '<div><span class="item-slot-name">' + escHtml(ar) + '</span><span class="item-slot-cat">Zırh</span></div>' +
+          '<div><span class="item-slot-name">' + escHtml(ar) + T('</span><span class="item-slot-cat">Zırh</span></div>') +
           renderWikiLink(ar) +
           '</div>';
       });
@@ -1611,8 +1616,8 @@
     const shownAccCount = accItems.length || activeAccList.length;
     html += '<div class="loadout-section full-span" id="loadout-accessories-section">';
     html +=
-      '<h4 class="loadout-sec-title"><span>Aksesuarlar (' + shownAccCount + ' / ' + slotInfo.slots + ' Slot — ' + escHtml(DIFF_LABELS[diff]) + ')</span>' +
-      '<span style="color:#d8b4fe;">+' + accSum.toFixed(1) + ' puan</span></h4>';
+      T('<h4 class="loadout-sec-title"><span>Aksesuarlar (') + shownAccCount + ' / ' + slotInfo.slots + T(' Slot — ') + escHtml(DIFF_LABELS[diff]) + ')</span>' +
+      '<span style="color:#d8b4fe;">+' + accSum.toFixed(1) + T(' puan</span></h4>');
     html += '<div class="item-cards-list">';
     if (accItems.length > 0) {
       accItems.forEach((item) => {
@@ -1624,7 +1629,7 @@
         html +=
           '<div class="item-slot" title="' + escHtml(acc) + '">' +
           renderSprite(acc, cat, 32) +
-          '<div><span class="item-slot-name">' + escHtml(acc) + '</span><span class="item-slot-cat">' + escHtml(CAT_LABELS[cat] || 'Aksesuar') + '</span></div>' +
+          '<div><span class="item-slot-name">' + escHtml(acc) + '</span><span class="item-slot-cat">' + escHtml(CAT_LABELS[cat] || T('Aksesuar')) + '</span></div>' +
           renderWikiLink(acc) +
           '</div>';
       });
@@ -1635,7 +1640,7 @@
     // Binek
     if (mount) {
       html += '<div class="loadout-section full-span" id="loadout-mount-section">';
-      html += '<h4 class="loadout-sec-title"><span>Binek (aksesuar slotu harcamaz)</span></h4>';
+      html += T('<h4 class="loadout-sec-title"><span>Binek (aksesuar slotu harcamaz)</span></h4>');
       html += '<div class="item-cards-list">';
       if (mountItem) {
         html += renderBreakdownCard(mountItem, 'mount', 32);
@@ -1652,19 +1657,19 @@
 
     // Reforge & Build Stats
     html += '<div class="loadout-section">';
-    html += '<h4 class="loadout-sec-title"><span>Reforge &amp; Savaş İstatistikleri</span></h4>';
+    html += T('<h4 class="loadout-sec-title"><span>Reforge &amp; Savaş İstatistikleri</span></h4>');
     html += '<div class="stats-strip">';
     html += '<span class="stat-pill">Reforge: <strong>' + escHtml(selScore.reforge || selBuild.reforge[diff]) + '</strong></span>';
     html += '<span class="stat-pill">HP: <strong>' + selBuild.stats.hp + '</strong></span>';
     html += '<span class="stat-pill">Def: <strong>' + selBuild.stats.defense + '</strong></span>';
     html += '<span class="stat-pill">DR: <strong>' + toDrPercent(selBuild.stats.dr) + '%</strong></span>';
-    html += '<span class="stat-pill">Alınan Hasar: <strong>' + selScore.dmgTaken + '</strong></span>';
+    html += T('<span class="stat-pill">Alınan Hasar: <strong>') + selScore.dmgTaken + '</strong></span>';
     html += '<span class="stat-pill">HTD: <strong>' + selScore.hitsToDie.toFixed(1) + '</strong></span>';
     if (selBuild.stats.grazeMult && selBuild.stats.grazeMult > 1) {
       html += '<span class="stat-pill">Graze: <strong>' + selBuild.stats.grazeMult.toFixed(2) + 'x</strong></span>';
     }
     if (selBuild.stats.hasRevive) {
-      html += '<span class="stat-pill">Dirilme: <strong>Var</strong></span>';
+      html += T('<span class="stat-pill">Dirilme: <strong>Var</strong></span>');
     }
     html += '</div>';
     if (selScore.note) {
@@ -1674,7 +1679,7 @@
 
     // Buff & Arena
     html += '<div class="loadout-section">';
-    html += '<h4 class="loadout-sec-title"><span>Buff &amp; Arena Hazırlığı</span></h4>';
+    html += T('<h4 class="loadout-sec-title"><span>Buff &amp; Arena Hazırlığı</span></h4>');
     html += '<div class="buff-chips">';
     (selBuild.buffs || []).forEach((bf) => {
       html += '<span class="buff-chip">' + escHtml(bf) + '</span>';
@@ -1686,7 +1691,7 @@
     // 7-Axis Score Breakdown
     const axisKeys = ['burst', 'pierce', 'homing', 'mobility', 'def_dr', 'sustain', 'debuff'];
     html += '<div class="axes-breakdown">';
-    html += '<h4 class="loadout-sec-title"><span>7 Eksen (0–10, bilgi; puana girmez)</span></h4>';
+    html += T('<h4 class="loadout-sec-title"><span>7 Eksen (0–10, bilgi; puana girmez)</span></h4>');
     html += '<div class="weights-grid">';
     axisKeys.forEach((k) => {
       const val = (selScore.axes && selScore.axes[k]) || 0;
@@ -1706,7 +1711,7 @@
     // 6. Hızlı Hazırlık / İtem Kasma İpucu (farmTip)
     if (boss.farmTip) {
       html += '<section class="glass-card farm-tip-box" id="boss-farm-tip">';
-      html += '<h3 class="card-title">⛏️ Hızlı Hazırlık / İtem Kasma İpucu</h3>';
+      html += T('<h3 class="card-title">⛏️ Hızlı Hazırlık / İtem Kasma İpucu</h3>');
       html += '<p class="diff-note-body">' + formatRichText(boss.farmTip) + '</p>';
       html += '</section>';
     }
@@ -1720,7 +1725,7 @@
     // 8. Zorluk Notları (4 Zorluk Modu)
     const otherDiffs = ALL_DIFFS.filter((d) => d !== diff);
     html += '<section class="glass-card diff-notes-box">';
-    html += '<h3 class="card-title">⚡ Zorluk Notları — ' + escHtml(DIFF_LABELS[diff]) + '</h3>';
+    html += T('<h3 class="card-title">⚡ Zorluk Notları — ') + escHtml(DIFF_LABELS[diff]) + '</h3>';
     html += '<p class="diff-note-body">' + formatRichText((boss.difficultyNotes && boss.difficultyNotes[diff]) || '') + '</p>';
     html += '<div class="diff-notes-others">';
     otherDiffs.forEach((od) => {
@@ -1805,7 +1810,7 @@
 
     let html = '';
     if (bossMatches.length > 0) {
-      html += '<div class="search-group-label">Bosslar (' + bossMatches.length + ')</div>';
+      html += T('<div class="search-group-label">Bosslar (') + bossMatches.length + ')</div>';
       bossMatches.slice(0, 8).forEach((b) => {
         html +=
           '<button type="button" class="search-item" data-search-boss="' + escHtml(b.id) + '">' +
@@ -1817,7 +1822,7 @@
     }
 
     if (itemMatches.length > 0) {
-      html += '<div class="search-group-label">Eşya &amp; Build Eşleşmeleri (' + itemMatches.length + ')</div>';
+      html += T('<div class="search-group-label">Eşya &amp; Build Eşleşmeleri (') + itemMatches.length + ')</div>';
       itemMatches.slice(0, 12).forEach((m) => {
         html +=
           '<button type="button" class="search-item" data-search-boss="' + escHtml(m.bossId) + '" data-search-build="' + m.buildIdx + '">' +
@@ -1829,7 +1834,7 @@
     }
 
     if (!html) {
-      html = '<div class="search-empty">Eşleşen boss veya eşya bulunamadı.</div>';
+      html = T('<div class="search-empty">Eşleşen boss veya eşya bulunamadı.</div>');
     }
 
     dropdown.innerHTML = html;
@@ -1849,10 +1854,10 @@
       v.rows.filter((r) => r.tier === Number(tier)).map((r) => (
         '<div class="mech-item">' +
         '<div class="mech-item-title">' + r.n + '. ' + escHtml(r.title) + '</div>' +
-        '<div class="vd-meta">' + escHtml(r.scope) + (r.silent ? ' · 🔇 kolay kaçar' : '') + '</div>' +
+        '<div class="vd-meta">' + escHtml(r.scope) + (r.silent ? T(' · 🔇 kolay kaçar') : '') + '</div>' +
         '<div class="vd-old"><strong>Vanilla:</strong> ' + formatRichText(r.vanilla) + '</div>' +
-        '<div><strong>Burada:</strong> ' + formatRichText(r.here) + '</div>' +
-        '<div class="vd-do"><strong>Yap:</strong> ' + formatRichText(r.do) + '</div>' +
+        T('<div><strong>Burada:</strong> ') + formatRichText(r.here) + '</div>' +
+        T('<div class="vd-do"><strong>Yap:</strong> ') + formatRichText(r.do) + '</div>' +
         '</div>'
       )).join('') + '</div></article>'
     )).join('');
@@ -1866,8 +1871,8 @@
     let html = '';
 
     const perm = m.permanent;
-    html += '<article class="glass-card mech-full" id="permanent-card"><h3 class="card-title">Kalıcı Güçlendirmeler: Basmalı mı?</h3>';
-    html += '<p style="margin-top:0;color:var(--text-secondary);">Bir kez kullanılır, etkisi karakterinde (bazıları dünyada) kalır. Fargo eşyalarının dash gibi etkilerini toggle menüsünden kapatabilirsin.</p>';
+    html += T('<article class="glass-card mech-full" id="permanent-card"><h3 class="card-title">Kalıcı Güçlendirmeler: Basmalı mı?</h3>');
+    html += T('<p style="margin-top:0;color:var(--text-secondary);">Bir kez kullanılır, etkisi karakterinde (bazıları dünyada) kalır. Fargo eşyalarının dash gibi etkilerini toggle menüsünden kapatabilirsin.</p>');
     Object.keys(perm.verdicts).forEach((key) => {
       html += '<h4>' + escHtml(perm.verdicts[key]) + '</h4><div class="mech-list">';
       perm.rows.filter((r) => r.verdict === key).forEach((r) => {
@@ -1882,27 +1887,27 @@
 
     // 0. Engine card
     html += '<article class="glass-card mech-full" id="v2-engine-card" style="border-top:3px solid var(--sky);">';
-    html += '<h3 class="card-title">⚡ v7 Puanlama Motoru</h3>';
-    html += '<p style="margin-top:0;color:var(--text-secondary);">Tüm <strong>700 değerlendirme</strong> (35 Boss × 5 Sınıf × 4 Zorluk: <code>Classic</code>, <code>Expert</code>, <code>Eternity</code>, <code>Masochist</code>) doğrudan kuşanılan silah, zırh ve aksesuarların statlarından hesaplanır. <strong>Fargo eşya ve bossları</strong> modun 2.0 kaynak kodundan alındı. <strong>Tahmin olanlar:</strong> silahın kullanım başına isabet sayısı ve "ek DPS" değerleri. Bu yüzden isabet tahmini ±%25 oynayınca birincinin değiştiği yerde tek kazanan yerine <strong>≈ yakın seçenekler</strong> gösterilir. Vanilla silah/zırh/boss değerleri bu sürümde yeniden doğrulanmadı.</p>';
+    html += T('<h3 class="card-title">⚡ v7 Puanlama Motoru</h3>');
+    html += T('<p style="margin-top:0;color:var(--text-secondary);">Tüm <strong>700 değerlendirme</strong> (35 Boss × 5 Sınıf × 4 Zorluk: <code>Classic</code>, <code>Expert</code>, <code>Eternity</code>, <code>Masochist</code>) doğrudan kuşanılan silah, zırh ve aksesuarların statlarından hesaplanır. <strong>Fargo eşya ve bossları</strong> modun 2.0 kaynak kodundan alındı. <strong>Tahmin olanlar:</strong> silahın kullanım başına isabet sayısı ve "ek DPS" değerleri. Bu yüzden isabet tahmini ±%25 oynayınca birincinin değiştiği yerde tek kazanan yerine <strong>≈ yakın seçenekler</strong> gösterilir. Vanilla silah/zırh/boss değerleri bu sürümde yeniden doğrulanmadı.</p>');
     html += '<div class="mech-list">';
-    html += '<div class="mech-item"><div class="mech-item-title">Puan = Öldürme Hızı (45) + Dayanma (45) + Debuff Bağışıklığı (10)</div><div>Hız, bossu hedef sürede öldürünce 22.5 puandır; hedef süre zorluğun boss canına göre uzar. Dayanma, hedef süre boyunca hayatta kalma olasılığıdır ve DPS\'ten bağımsızdır. Süre sınırı olan bosslarda sınıra yaklaşmak puanı düşürür; sınırı aşan build en fazla 35 alır. 45/45/10 dağılımı ve oyuncu beceri farkı <strong>tahmindir</strong>. Silahlar, zırh ve aksesuarlar her zorluk için ayrı seçilir.</div></div>';
-    html += '<div class="mech-item"><div class="mech-item-title">1. Gerçek Stat Tabanlı Dinamik DPS &amp; EHP (WEAPON_DB / ARMOR_DB / ACCESSORY_DB)</div><div>Tüm silahlar taban hasar, <code>useTime</code>, cephane ve 2.0 nerf\'leriyle (<code>Zenith</code> hit CD, <code>Star Cannon</code> -%40, <code>Daedalus</code> -%30 hız, <code>Phantasm</code>/<code>Nebula</code> -%20, <code>Betsy\'s Curse</code> -25 Def; <code>Demon Scythe</code>/<code>Snowman Cannon</code> nerfsiz!) hesaplanır. Zırh/aksesuar çıkarıldığında puan deterministik düşer.</div></div>';
-    html += '<div class="mech-item"><div class="mech-item-title">2. Fargo 2.0 Azalan Verimli DR Eğrisi &amp; Yeni Reforge\'lar</div><div>Eski %75 sert tavan kaldırıldı: Eternity/Masochist\'te %15 üstü DR <code>1 - 0.85^(dr/0.15)</code> eğrisine girer (örn. %75 ham DR → %55.63 efektif DR). Pre-HM <code>Warding</code> <strong>+2 Def</strong> (HM +3, Post-ML +4 Def), <code>Armored</code> <strong>+%3 DR</strong>, <code>Violent</code> <strong>+%2 evrensel Attack Speed</strong> verir.</div></div>';
-    html += '<div class="mech-item"><div class="mech-item-title">3. 2.0 Enchantment\'lar, Enchanted Tree &amp; Mutant\'s Pact</div><div>Tüm Enchantment\'lar Pre-HM <code>Enchanted Tree</code> istasyonunda üretilir (<code>Wizard</code> hâlâ <code>Crystal Ball</code> malzemesiyle HM kapılı). <code>Tin</code> (+%5→25%/35%), <code>Adamantite</code> (+%20/%33 hız, homing yarılanır), <code>Hallowed</code> (+%10/%15 heal + 100/150 overheal, dodge/HoT yok). <code>Mutant\'s Pact</code> <strong>Lunatic Cultist</strong> Eternity drop\'udur ve +1 Fargo-only slot (Eternity 7 / Masochist 8) açar.</div></div>';
-    html += '<div class="mech-item"><div class="mech-item-title">4. 2.0 Mutant Presence &amp; Abominable Presence</div><div>2.0\'da <code>Abominable Presence</code> ve <code>Mutant Presence</code> artık Defense/DR düşürmez; <code>Mutant Presence</code> dodge/lifesteal kapatır, Graze\'i <code>0.5×</code> ve iyileşmeyi <code>0.8×</code> yapar. Masochist\'te küresel +%10 düşman DR yoktur.</div></div>';
-    html += '<div class="mech-item"><div class="mech-item-title">5. Otomatik 5-Reforge Seçimi + Leave-One-Out Ablation</div><div>Her <code>(boss, sınıf, zorluk)</code> için <code>Warding / Armored / Menacing / Lucky / Violent</code> arasından en yüksek puanı veren otomatik seçilir ve eşya puanları gerçek marjinal <code>ΔSkor</code> ile (<code>sum === total</code>) dağıtılır.</div></div>';
+    html += T('<div class="mech-item"><div class="mech-item-title">Puan = Öldürme Hızı (45) + Dayanma (45) + Debuff Bağışıklığı (10)</div><div>Hız, bossu hedef sürede öldürünce 22.5 puandır; hedef süre zorluğun boss canına göre uzar. Dayanma, hedef süre boyunca hayatta kalma olasılığıdır ve DPS\'ten bağımsızdır. Süre sınırı olan bosslarda sınıra yaklaşmak puanı düşürür; sınırı aşan build en fazla 35 alır. 45/45/10 dağılımı ve oyuncu beceri farkı <strong>tahmindir</strong>. Silahlar, zırh ve aksesuarlar her zorluk için ayrı seçilir.</div></div>');
+    html += T('<div class="mech-item"><div class="mech-item-title">1. Gerçek Stat Tabanlı Dinamik DPS &amp; EHP (WEAPON_DB / ARMOR_DB / ACCESSORY_DB)</div><div>Tüm silahlar taban hasar, <code>useTime</code>, cephane ve 2.0 nerf\'leriyle (<code>Zenith</code> hit CD, <code>Star Cannon</code> -%40, <code>Daedalus</code> -%30 hız, <code>Phantasm</code>/<code>Nebula</code> -%20, <code>Betsy\'s Curse</code> -25 Def; <code>Demon Scythe</code>/<code>Snowman Cannon</code> nerfsiz!) hesaplanır. Zırh/aksesuar çıkarıldığında puan deterministik düşer.</div></div>');
+    html += T('<div class="mech-item"><div class="mech-item-title">2. Fargo 2.0 Azalan Verimli DR Eğrisi &amp; Yeni Reforge\'lar</div><div>Eski %75 sert tavan kaldırıldı: Eternity/Masochist\'te %15 üstü DR <code>1 - 0.85^(dr/0.15)</code> eğrisine girer (örn. %75 ham DR → %55.63 efektif DR). Pre-HM <code>Warding</code> <strong>+2 Def</strong> (HM +3, Post-ML +4 Def), <code>Armored</code> <strong>+%3 DR</strong>, <code>Violent</code> <strong>+%2 evrensel Attack Speed</strong> verir.</div></div>');
+    html += T('<div class="mech-item"><div class="mech-item-title">3. 2.0 Enchantment\'lar, Enchanted Tree &amp; Mutant\'s Pact</div><div>Tüm Enchantment\'lar Pre-HM <code>Enchanted Tree</code> istasyonunda üretilir (<code>Wizard</code> hâlâ <code>Crystal Ball</code> malzemesiyle HM kapılı). <code>Tin</code> (+%5→25%/35%), <code>Adamantite</code> (+%20/%33 hız, homing yarılanır), <code>Hallowed</code> (+%10/%15 heal + 100/150 overheal, dodge/HoT yok). <code>Mutant\'s Pact</code> Lunatic Cultist Eternity drop\'udur ve +1 Fargo-only slot (Eternity 7 / Masochist 8) açar.</div></div>');
+    html += T('<div class="mech-item"><div class="mech-item-title">4. 2.0 Mutant Presence &amp; Abominable Presence</div><div>2.0\'da <code>Abominable Presence</code> ve <code>Mutant Presence</code> artık Defense/DR düşürmez; <code>Mutant Presence</code> dodge/lifesteal kapatır, Graze\'i <code>0.5×</code> ve iyileşmeyi <code>0.8×</code> yapar. Masochist\'te küresel +%10 düşman DR yoktur.</div></div>');
+    html += T('<div class="mech-item"><div class="mech-item-title">5. Otomatik 5-Reforge Seçimi + Leave-One-Out Ablation</div><div>Her <code>(boss, sınıf, zorluk)</code> için <code>Warding / Armored / Menacing / Lucky / Violent</code> arasından en yüksek puanı veren otomatik seçilir ve eşya puanları gerçek marjinal <code>ΔSkor</code> ile (<code>sum === total</code>) dağıtılır.</div></div>');
     html += '</div></article>';
 
     html += '<article class="glass-card mech-full">';
-    html += '<h3 class="card-title">🧮 Savunma (Defense) &amp; Hasar Formülü</h3>';
+    html += T('<h3 class="card-title">🧮 Savunma (Defense) &amp; Hasar Formülü</h3>');
     html += '<div class="formula-box">' + escHtml(m.defenseFormula.formula) + '</div>';
     html += '<div class="formula-box" style="border-color:rgba(56,189,248,0.28);color:#bae6fd;">' + escHtml(m.defenseFormula.enemyFormula) + '</div>';
-    html += '<table class="data-table"><thead><tr><th>Zorluk</th><th>Savunma Çarpanı (k_diff)</th><th>100 Defans =</th><th>Aksesuar Slotu (Pre-HM / HM)</th></tr></thead><tbody>';
+    html += T('<table class="data-table"><thead><tr><th>Zorluk</th><th>Savunma Çarpanı (k_diff)</th><th>100 Defans =</th><th>Aksesuar Slotu (Pre-HM / HM)</th></tr></thead><tbody>');
     (m.defenseFormula.multipliers || []).forEach((row) => {
       html +=
         '<tr><td><strong>' + escHtml(row.difficulty) + '</strong></td>' +
         '<td><code>' + row.k.toFixed(2) + 'x</code></td>' +
-        '<td>-' + row.per100Def + ' düz hasar</td>' +
+        '<td>-' + row.per100Def + T(' düz hasar</td>') +
         '<td>' + escHtml(row.slots) + '</td></tr>';
     });
     html += '</tbody></table>';
@@ -1911,7 +1916,7 @@
     html += '</article>';
 
     html += '<article class="glass-card">';
-    html += '<h3 class="card-title">⚖️ DR Tavanı &amp; Warding / Lucky / Menacing</h3>';
+    html += T('<h3 class="card-title">⚖️ DR Tavanı &amp; Warding / Lucky / Menacing</h3>');
     html += '<p>' + formatRichText(m.drAndReforge.drRule) + '</p>';
     html += '<p>' + formatRichText(m.drAndReforge.reforgeRule) + '</p>';
     html += '<ul class="sw-list">';
@@ -1922,7 +1927,7 @@
 
     html += '<article class="glass-card">';
     html +=
-      '<h3 class="card-title">' + renderSprite('Wizard Enchantment', 'enchantment', 24) + '<span>Wizard Enchantment — Erken Force Hilesi</span>' + renderWikiLink('Wizard Enchantment', 'fargo') + '</h3>';
+      '<h3 class="card-title">' + renderSprite('Wizard Enchantment', 'enchantment', 24) + T('<span>Wizard Enchantment — Erken Force Hilesi</span>') + renderWikiLink('Wizard Enchantment', 'fargo') + '</h3>';
     html += '<p><span class="pill pill-stage-hm">' + escHtml(m.wizardEnchantment.gate) + '</span></p>';
     html += '<p>' + formatRichText(m.wizardEnchantment.rule) + '</p>';
     html += '<div class="mech-list">';
@@ -1932,7 +1937,7 @@
     html += '</div></article>';
 
     html += '<article class="glass-card mech-full">';
-    html += '<h3 class="card-title">✨ Dodge, Parry, Graze &amp; Aktif I-Frame Mekanikleri</h3>';
+    html += T('<h3 class="card-title">✨ Dodge, Parry, Graze &amp; Aktif I-Frame Mekanikleri</h3>');
     html += '<div class="mech-list">';
     (m.dodgeParryGraze || []).forEach((item) => {
       html +=
@@ -1944,7 +1949,7 @@
     html += '</div></article>';
 
     html += '<article class="glass-card mech-full">';
-    html += '<h3 class="card-title">☠️ Kritik Fargo\'s Boss Debuff\'ları</h3>';
+    html += T('<h3 class="card-title">☠️ Kritik Fargo\'s Boss Debuff\'ları</h3>');
     html += '<div class="debuff-grid">';
     (m.debuffs || []).forEach((d) => {
       html +=
@@ -1956,7 +1961,7 @@
     html += '</div></article>';
 
     html += '<article class="glass-card mech-full">';
-    html += '<h3 class="card-title">🛠️ Fargo\'s Mutant Mod QoL &amp; Kalıcı Tüketilebilirler</h3>';
+    html += T('<h3 class="card-title">🛠️ Fargo\'s Mutant Mod QoL &amp; Kalıcı Tüketilebilirler</h3>');
     html += '<ul class="sw-list">';
     (m.mutantQol || []).forEach((q) => {
       html += '<li>' + formatRichText(q) + '</li>';
@@ -1978,7 +1983,7 @@
     DATA.bosses.forEach((b) => {
       const opt = document.createElement('option');
       opt.value = b.id;
-      opt.textContent = '#' + b.order + ' ' + b.name + ' (Ham Hasar: ' + b.rawDamageByDiff[state.calc.diffKey] + ')';
+      opt.textContent = '#' + b.order + ' ' + b.name + T(' (Ham Hasar: ') + b.rawDamageByDiff[state.calc.diffKey] + ')';
       sel.appendChild(opt);
     });
     sel.value = chosen;
@@ -2078,41 +2083,41 @@
 
     let detectorHtml = '';
     if (anyImmortal) {
-      const who = menacingImmortal ? 'Menacing dahil tüm Reforge\'lar' : wardingImmortal ? 'Full Warding' : 'Full Armored';
+      const who = menacingImmortal ? T('Menacing dahil tüm Reforge\'lar') : wardingImmortal ? 'Full Warding' : 'Full Armored';
       detectorHtml =
         '<div class="glass-card immortal-detector-card" id="calc-immortal-banner">' +
-        '<h3 class="card-title" style="margin-bottom:6px;color:var(--emerald);">🛡️ ÖLÜMSÜZ FACETANK! (' + who + ')</h3>' +
-        '<p style="margin:0;">1.15× tavan zarda bile alınan hasar <strong>' + bestTankRes.maxRollDmg + '</strong> (i-frame: <strong>' + bestTankRes.iframeSec.toFixed(2) + 's</strong> → Gelen Max DPS: <strong>' + bestTankRes.incomingMaxDps.toFixed(1) + ' HP/s</strong>) ve Efektif Net Regen (<strong>+' + effRegen.toFixed(1) + ' HP/s</strong>) gelen hasarı tamamen sıfırlıyor!</p>' +
+        T('<h3 class="card-title" style="margin-bottom:6px;color:var(--emerald);">🛡️ ÖLÜMSÜZ FACETANK! (') + who + ')</h3>' +
+        T('<p style="margin:0;">1.15× tavan zarda bile alınan hasar <strong>') + bestTankRes.maxRollDmg + '</strong> (i-frame: <strong>' + bestTankRes.iframeSec.toFixed(2) + T('s</strong> → Gelen Max DPS: <strong>') + bestTankRes.incomingMaxDps.toFixed(1) + T(' HP/s</strong>) ve Efektif Net Regen (<strong>+') + effRegen.toFixed(1) + T(' HP/s</strong>) gelen hasarı tamamen sıfırlıyor!</p>') +
         '</div>';
     } else {
       const reasonExtra =
         c.debuff === 'mutant'
-          ? 'Mutant Presence (2.0) Def/DR düşürmez ama Dodge/Lifesteal kapatır, Graze\'i 0.5× ve iyileşmeyi 0.8× (+' + effRegen.toFixed(1) + ' HP/s) yapar.'
+          ? T('Mutant Presence (2.0) Def/DR düşürmez ama Dodge/Lifesteal kapatır, Graze\'i 0.5× ve iyileşmeyi 0.8× (+') + effRegen.toFixed(1) + T(' HP/s) yapar.')
           : c.defenseless
-          ? 'Defenseless her isabette savunma sildiği için gelen DPS yüksek.'
+          ? T('Defenseless her isabette savunma sildiği için gelen DPS yüksek.')
           : bestTankRes.maxRollDmg > 2
-          ? '1.15× tavan zar hasarı (' + bestTankRes.maxRollDmg + ') ≤ 2 eşiğinin üstünde.'
-          : 'Efektif Net Regen (+' + effRegen.toFixed(1) + ' HP/s), Gelen Max DPS\'in (' + bestTankRes.incomingMaxDps.toFixed(1) + ' HP/s) altında.';
+          ? T('1.15× tavan zar hasarı (') + bestTankRes.maxRollDmg + T(') ≤ 2 eşiğinin üstünde.')
+          : T('Efektif Net Regen (+') + effRegen.toFixed(1) + T(' HP/s), Gelen Max DPS\'in (') + bestTankRes.incomingMaxDps.toFixed(1) + T(' HP/s) altında.');
       detectorHtml =
         '<div class="glass-card immortal-detector-card danger" id="calc-immortal-banner">' +
-        '<h3 class="card-title" style="margin-bottom:6px;color:#fda4af;">⚠️ Tehlike — Facetank Eşiği Altında (Kaçınma Gerekli)</h3>' +
-        '<p style="margin:0;">' + reasonExtra + ' En iyi savunma reforge\'uyla net kayıp: <strong>-' + wNetLoss.toFixed(1) + ' HP/s</strong> (tavan zarda TTD: <strong>' + wTtdSec.toFixed(1) + 's</strong>, i-frame: <strong>' + bestTankRes.iframeSec.toFixed(2) + 's</strong>).</p>' +
+        T('<h3 class="card-title" style="margin-bottom:6px;color:#fda4af;">⚠️ Tehlike — Facetank Eşiği Altında (Kaçınma Gerekli)</h3>') +
+        '<p style="margin:0;">' + reasonExtra + T(' En iyi savunma reforge\'uyla net kayıp: <strong>-') + wNetLoss.toFixed(1) + T(' HP/s</strong> (tavan zarda TTD: <strong>') + wTtdSec.toFixed(1) + 's</strong>, i-frame: <strong>' + bestTankRes.iframeSec.toFixed(2) + 's</strong>).</p>' +
         '</div>';
     }
 
     let verdict = '';
     if (c.debuff === 'mutant') {
       verdict =
-        '<strong>Fargo 2.0 Mutant Presence:</strong> Eski 1.x\'in aksine 2.0\'da Def ve DR yarıya düşmez; bunun yerine Dodge/Lifesteal kapanır, Graze <code>0.5×</code> ve iyileşme <code>0.8×</code> olur. Yüksek ham hasarda <strong>Armored (+' + armoredBonusDrPct + '% ham DR → ' + (armoredRes.effDR * 100).toFixed(1) + '% ef. DR)</strong> veya <strong>Menacing/Lucky (+' + menacingBonusDmgPct + '% DPS)</strong> öne çıkar.';
+        T('<strong>Fargo 2.0 Mutant Presence:</strong> Eski 1.x\'in aksine 2.0\'da Def ve DR yarıya düşmez; bunun yerine Dodge/Lifesteal kapanır, Graze <code>0.5×</code> ve iyileşme <code>0.8×</code> olur. Yüksek ham hasarda <strong>Armored (+') + armoredBonusDrPct + T('% ham DR → ') + (armoredRes.effDR * 100).toFixed(1) + T('% ef. DR)</strong> veya <strong>Menacing/Lucky (+') + menacingBonusDmgPct + T('% DPS)</strong> öne çıkar.');
     } else if (dmgSavedArmored > dmgSavedWarding) {
       verdict =
-        '<strong>Full Armored (+3% DR/slot) Warding\'i Geçiyor!</strong> Armored vuruş başına <strong>-' + dmgSavedArmored + ' hasar</strong> (efektif DR: <strong>%' + (armoredRes.effDR * 100).toFixed(1) + '</strong>) keserken Warding (' + '+' + wardingPerSlot + '/slot' + ') <strong>-' + dmgSavedWarding + ' hasar</strong> kesiyor.';
+        T('<strong>Full Armored (+3% DR/slot) Warding\'i Geçiyor!</strong> Armored vuruş başına <strong>-') + dmgSavedArmored + T(' hasar</strong> (efektif DR: <strong>') + percent((armoredRes.effDR * 100).toFixed(1)) + T('</strong>) keserken Warding (') + '+' + wardingPerSlot + '/slot' + ') <strong>-' + dmgSavedWarding + T(' hasar</strong> kesiyor.');
     } else if (dmgSavedWarding >= 14 || extraHitsW >= 1.2) {
       verdict =
-        '<strong>Full Warding (+' + wardingBonusDef + ' Def) Çok Güçlü!</strong> Vuruş başına <strong>-' + dmgSavedWarding + ' hasar</strong> kesiyor ve ' + c.hp + ' HP ile <strong>+' + extraHitsW.toFixed(1) + ' ekstra vuruş</strong> dayanıklılık kazandırıyor.';
+        '<strong>Full Warding (+' + wardingBonusDef + T(' Def) Çok Güçlü!</strong> Vuruş başına <strong>-') + dmgSavedWarding + T(' hasar</strong> kesiyor ve ') + c.hp + T(' HP ile <strong>+') + extraHitsW.toFixed(1) + T(' ekstra vuruş</strong> dayanıklılık kazandırıyor.');
     } else {
       verdict =
-        '<strong>DPS Tercihi:</strong> Warding <strong>-' + dmgSavedWarding + '</strong>, Armored <strong>-' + dmgSavedArmored + '</strong> hasar kesiyor. <strong>Menacing / Lucky / Violent (+' + menacingBonusDmgPct + '% DPS)</strong> savaşı kısaltarak daha fazla değer üretebilir.';
+        T('<strong>DPS Tercihi:</strong> Warding <strong>-') + dmgSavedWarding + '</strong>, Armored <strong>-' + dmgSavedArmored + T('</strong> hasar kesiyor. <strong>Menacing / Lucky / Violent (+') + menacingBonusDmgPct + T('% DPS)</strong> savaşı kısaltarak daha fazla değer üretebilir.');
     }
 
     resContainer.innerHTML =
@@ -2121,33 +2126,33 @@
       '<div class="glass-card calc-result-card warding">' +
       '<div class="card-title" style="margin-bottom:4px;">🛡️ Warding (' + c.slots + '× = +' + wardingBonusDef + ' Def)</div>' +
       '<div class="big-metric">' + wardingRes.finalDmg + ' <span style="font-size:13px;font-weight:500;">(1.15×: ' + wardingRes.maxRollDmg + ')</span></div>' +
-      '<div class="metric-sub">Ef. Def: <strong>' + wardingRes.effDef.toFixed(0) + '</strong> • Ef. DR: <strong>' + (wardingRes.effDR * 100).toFixed(1) + '%</strong> • i-frame: <strong>' + wardingRes.iframeSec.toFixed(2) + 's</strong></div>' +
+      T('<div class="metric-sub">Ef. Def: <strong>') + wardingRes.effDef.toFixed(0) + T('</strong> • Ef. DR: <strong>') + (wardingRes.effDR * 100).toFixed(1) + '%</strong> • i-frame: <strong>' + wardingRes.iframeSec.toFixed(2) + 's</strong></div>' +
       '<div class="calc-kv-list">' +
-      '<div class="calc-kv"><span>Gelen Max DPS</span><span style="color:var(--sky);">' + wardingRes.incomingMaxDps.toFixed(1) + ' HP/s</span></div>' +
-      '<div class="calc-kv"><span>HTD (' + c.hp + ' HP)</span><span style="color:var(--sky);">' + htdWarding.toFixed(2) + ' vuruş</span></div>' +
-      '<div class="calc-kv"><span>Kurtarılan</span><span style="color:var(--emerald);">-' + dmgSavedWarding + ' / vuruş</span></div>' +
+      T('<div class="calc-kv"><span>Gelen Max DPS</span><span style="color:var(--sky);">') + wardingRes.incomingMaxDps.toFixed(1) + ' HP/s</span></div>' +
+      '<div class="calc-kv"><span>HTD (' + c.hp + ' HP)</span><span style="color:var(--sky);">' + htdWarding.toFixed(2) + T(' vuruş</span></div>') +
+      T('<div class="calc-kv"><span>Kurtarılan</span><span style="color:var(--emerald);">-') + dmgSavedWarding + T(' / vuruş</span></div>') +
       '</div></div>' +
       '<div class="glass-card calc-result-card armored">' +
       '<div class="card-title" style="margin-bottom:4px;">💎 Armored (' + c.slots + '× = +' + armoredBonusDrPct + '% DR)</div>' +
       '<div class="big-metric">' + armoredRes.finalDmg + ' <span style="font-size:13px;font-weight:500;">(1.15×: ' + armoredRes.maxRollDmg + ')</span></div>' +
-      '<div class="metric-sub">Ef. Def: <strong>' + armoredRes.effDef.toFixed(0) + '</strong> • Ef. DR: <strong>' + (armoredRes.effDR * 100).toFixed(1) + '%</strong> • i-frame: <strong>' + armoredRes.iframeSec.toFixed(2) + 's</strong></div>' +
+      T('<div class="metric-sub">Ef. Def: <strong>') + armoredRes.effDef.toFixed(0) + T('</strong> • Ef. DR: <strong>') + (armoredRes.effDR * 100).toFixed(1) + '%</strong> • i-frame: <strong>' + armoredRes.iframeSec.toFixed(2) + 's</strong></div>' +
       '<div class="calc-kv-list">' +
-      '<div class="calc-kv"><span>Gelen Max DPS</span><span style="color:var(--emerald);">' + armoredRes.incomingMaxDps.toFixed(1) + ' HP/s</span></div>' +
-      '<div class="calc-kv"><span>HTD (' + c.hp + ' HP)</span><span style="color:var(--emerald);">' + htdArmored.toFixed(2) + ' vuruş</span></div>' +
-      '<div class="calc-kv"><span>Kurtarılan</span><span style="color:var(--emerald);">-' + dmgSavedArmored + ' / vuruş</span></div>' +
+      T('<div class="calc-kv"><span>Gelen Max DPS</span><span style="color:var(--emerald);">') + armoredRes.incomingMaxDps.toFixed(1) + ' HP/s</span></div>' +
+      '<div class="calc-kv"><span>HTD (' + c.hp + ' HP)</span><span style="color:var(--emerald);">' + htdArmored.toFixed(2) + T(' vuruş</span></div>') +
+      T('<div class="calc-kv"><span>Kurtarılan</span><span style="color:var(--emerald);">-') + dmgSavedArmored + T(' / vuruş</span></div>') +
       '</div></div>' +
       '<div class="glass-card calc-result-card menacing">' +
       '<div class="card-title" style="margin-bottom:4px;">🔥 Menacing (' + c.slots + '× = +' + menacingBonusDmgPct + '% Dmg)</div>' +
       '<div class="big-metric">' + menacingRes.finalDmg + ' <span style="font-size:13px;font-weight:500;">(1.15×: ' + menacingRes.maxRollDmg + ')</span></div>' +
-      '<div class="metric-sub">Ef. Def: <strong>' + menacingRes.effDef.toFixed(0) + '</strong> • Ef. DR: <strong>' + (menacingRes.effDR * 100).toFixed(1) + '%</strong> • i-frame: <strong>' + menacingRes.iframeSec.toFixed(2) + 's</strong></div>' +
+      T('<div class="metric-sub">Ef. Def: <strong>') + menacingRes.effDef.toFixed(0) + T('</strong> • Ef. DR: <strong>') + (menacingRes.effDR * 100).toFixed(1) + '%</strong> • i-frame: <strong>' + menacingRes.iframeSec.toFixed(2) + 's</strong></div>' +
       '<div class="calc-kv-list">' +
-      '<div class="calc-kv"><span>Gelen Max DPS</span><span style="color:#fda4af;">' + menacingRes.incomingMaxDps.toFixed(1) + ' HP/s</span></div>' +
-      '<div class="calc-kv"><span>HTD (' + c.hp + ' HP)</span><span style="color:#fda4af;">' + htdMenacing.toFixed(2) + ' vuruş</span></div>' +
-      '<div class="calc-kv"><span>Ekstra Hasar</span><span style="color:var(--gold);">+' + menacingBonusDmgPct + '% DPS</span></div>' +
+      T('<div class="calc-kv"><span>Gelen Max DPS</span><span style="color:#fda4af;">') + menacingRes.incomingMaxDps.toFixed(1) + ' HP/s</span></div>' +
+      '<div class="calc-kv"><span>HTD (' + c.hp + ' HP)</span><span style="color:#fda4af;">' + htdMenacing.toFixed(2) + T(' vuruş</span></div>') +
+      T('<div class="calc-kv"><span>Ekstra Hasar</span><span style="color:var(--gold);">+') + menacingBonusDmgPct + '% DPS</span></div>' +
       '</div></div>' +
       '</div>' +
       '<div class="glass-card calc-verdict">' +
-      '<h3 class="card-title" style="margin-bottom:6px;">💡 Fargo 2.0 Matematiksel Değerlendirme</h3>' +
+      T('<h3 class="card-title" style="margin-bottom:6px;">💡 Fargo 2.0 Matematiksel Değerlendirme</h3>') +
       '<p style="margin:0;">' + verdict + '</p>' +
       '</div>';
   }
@@ -2176,12 +2181,12 @@
     // Overall Tree Progress Bar
     html += '<div class="checklist-summary-bar">';
     html += '<div class="checklist-summary-left">';
-    html += '<span class="checklist-summary-pct" id="soul-tree-pct">%' + totalPct + '</span>';
+    html += '<span class="checklist-summary-pct" id="soul-tree-pct">' + percent(totalPct) + '</span>';
     html += '<div class="checklist-bar-wrap">';
-    html += '<div class="checklist-bar-label">Soul of Eternity Craft İlerlemesi: <strong>' + doneNodes + ' / ' + totalNodes + '</strong> parça</div>';
+    html += T('<div class="checklist-bar-label">Soul of Eternity Craft İlerlemesi: <strong>') + doneNodes + ' / ' + totalNodes + T('</strong> parça</div>');
     html += '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + totalPct + '%"></div></div>';
     html += '</div></div>';
-    html += '<button type="button" class="btn" id="reset-souls-btn" data-reset-souls="1">Ağacı Sıfırla</button>';
+    html += T('<button type="button" class="btn" id="reset-souls-btn" data-reset-souls="1">Ağacı Sıfırla</button>');
     html += '</div>';
 
     // Root Showcase (Clickable)
@@ -2193,7 +2198,7 @@
     html += '<div style="margin-bottom:6px;"><span class="pill pill-stage-post">' + escHtml(tree.root.gate) + '</span></div>';
     html += '<p style="margin:0;color:var(--text-secondary);">' + escHtml(tree.root.desc) + '</p>';
     html += '<div class="tree-root-actions">' +
-      '<span class="pill" style="color:' + (rootCrafted ? 'var(--emerald)' : 'var(--text-secondary)') + ';">' + (rootCrafted ? '✓ Craft Edildi' : '○ Craft İçin Tıkla') + '</span>' +
+      '<span class="pill" style="color:' + (rootCrafted ? 'var(--emerald)' : 'var(--text-secondary)') + ';">' + (rootCrafted ? T('✓ Craft Edildi') : T('○ Craft İçin Tıkla')) + '</span>' +
       renderWikiLink(tree.root.name, 'fargo', 'Wiki') +
       '</div>';
     html += '</div>';
@@ -2214,7 +2219,7 @@
         '<button type="button" class="pillar-head-btn' + (pillarCrafted ? ' crafted' : '') + '" data-craft-node="' + escHtml(pillar.name) + '">' +
         renderSprite(pillar.name, 'soul', 40) +
         '<div style="flex:1;"><h4>' + escHtml(pillar.name) + (pillarCrafted ? ' ✓' : '') + '</h4>' +
-        '<div class="pillar-gate">' + escHtml(pillar.gate) + ' • ' + doneChildren + '/' + pillar.children.length + ' (%' + pillarPct + ')</div></div>' +
+        '<div class="pillar-gate">' + escHtml(pillar.gate) + ' • ' + doneChildren + '/' + pillar.children.length + ' (' + percent(pillarPct) + ')</div></div>' +
         '</button>' +
         renderWikiLink(pillar.name, 'fargo');
       html += '</div>';
@@ -2249,18 +2254,18 @@
     const pct = Math.round((done / total) * 100);
 
     let html = '<div class="section-header" style="margin-bottom:14px;">';
-    html += '<h2>🧪 30\'lu Sonsuz İksir Checklist (Fargo\'s Mutant Mod)</h2>';
-    html += '<p>Envanterinde veya <code>Piggy Bank</code> içinde 30 adet bulundurduğunda sınırsız buff veren temel 20 iksir.</p>';
+    html += T('<h2>🧪 30\'lu Sonsuz İksir Checklist (Fargo\'s Mutant Mod)</h2>');
+    html += T('<p>Envanterinde veya <code>Piggy Bank</code> içinde 30 adet bulundurduğunda sınırsız buff veren temel 20 iksir.</p>');
     html += '</div>';
 
     html += '<div class="checklist-summary-bar">';
     html += '<div class="checklist-summary-left">';
     html += '<span class="checklist-summary-pct" style="color:var(--sky);" id="potions-count-badge">' + done + ' / ' + total + '</span>';
     html += '<div class="checklist-bar-wrap">';
-    html += '<div class="checklist-bar-label">Sonsuz İksir Hazırlığı: <strong>' + done + ' / ' + total + ' İksir Hazır</strong> (%' + pct + ')</div>';
+    html += T('<div class="checklist-bar-label">Sonsuz İksir Hazırlığı: <strong>') + done + ' / ' + total + T(' İksir Hazır</strong> (') + percent(pct) + ')</div>';
     html += '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + pct + '%;background:linear-gradient(90deg,var(--sky),var(--emerald));"></div></div>';
     html += '</div></div>';
-    html += '<button type="button" class="btn" id="reset-potions-btn" data-reset-potions="1">İksirleri Sıfırla</button>';
+    html += T('<button type="button" class="btn" id="reset-potions-btn" data-reset-potions="1">İksirleri Sıfırla</button>');
     html += '</div>';
 
     html += '<div class="potions-grid">';
@@ -2307,16 +2312,16 @@
     // 1. Overall Arc Progress Bar
     html += '<div class="checklist-summary-bar">';
     html += '<div class="checklist-summary-left">';
-    html += '<span class="checklist-summary-pct" id="arc-progress-pct">%' + totalPct + '</span>';
+    html += '<span class="checklist-summary-pct" id="arc-progress-pct">' + percent(totalPct) + '</span>';
     html += '<div class="checklist-bar-wrap">';
-    html += '<div class="checklist-bar-label" id="arc-progress-label">Arc Hazırlık İlerlemesi: <strong>' + doneSteps + ' / ' + totalSteps + ' Adım Tamamlandı</strong></div>';
+    html += T('<div class="checklist-bar-label" id="arc-progress-label">Arc Hazırlık İlerlemesi: <strong>') + doneSteps + ' / ' + totalSteps + T(' Adım Tamamlandı</strong></div>');
     html += '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + totalPct + '%"></div></div>';
     html += '</div></div>';
-    html += '<button type="button" class="btn" id="reset-arcs-btn" data-reset-arcs="1">Arc İlerlemesini Sıfırla</button>';
+    html += T('<button type="button" class="btn" id="reset-arcs-btn" data-reset-arcs="1">Arc İlerlemesini Sıfırla</button>');
     html += '</div>';
 
     // 2. Arc 0..9 Quick Jump Pills
-    html += '<div class="arc-jump-bar" aria-label="Arc Hızlı Atlama">';
+    html += T('<div class="arc-jump-bar" aria-label="Arc Hızlı Atlama">');
     arcs.forEach((arc) => {
       const steps = arc.checklist || [];
       const arcDone = steps.filter((s) => state.arcSteps.has(s.id)).length;
@@ -2332,7 +2337,7 @@
     // 3. Collapsible Anti-Grind & Shimmer Shortcuts Panel
     if (shortcuts.length > 0) {
       html += '<details class="glass-card antigrind-details" id="antigrind-panel" open>';
-      html += '<summary><span>⚡ Mutant Mod Anti-Grind &amp; Shimmer Kısayolları (' + shortcuts.length + ')</span><span class="pill pill-accent">Aç / Kapat</span></summary>';
+      html += T('<summary><span>⚡ Mutant Mod Anti-Grind &amp; Shimmer Kısayolları (') + shortcuts.length + T(')</span><span class="pill pill-accent">Aç / Kapat</span></summary>');
       html += '<div class="antigrind-grid">';
       shortcuts.forEach((sc) => {
         html += '<div class="shortcut-card">';
@@ -2376,7 +2381,7 @@
       html += '<p class="arc-card-sub">' + formatRichText(arc.subtitle) + '</p>';
       html += '</div>';
       html += '<div class="arc-progress-mini">';
-      html += '<div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--emerald);">' + arcDone + ' / ' + steps.length + ' (%' + arcPct + ')</div>';
+      html += '<div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--emerald);">' + arcDone + ' / ' + steps.length + ' (' + percent(arcPct) + ')</div>';
       html += '<div class="pillar-progress-track"><div class="pillar-progress-fill" style="width:' + arcPct + '%"></div></div>';
       html += '</div></div>';
 
@@ -2409,7 +2414,7 @@
       // Fast Farm Tips vs Avoid Mistakes
       html += '<div class="arc-tips-grid">';
       html += '<div class="arc-tip-panel fast">';
-      html += '<h4>⚡ Hızlı Farm İpuçları</h4>';
+      html += T('<h4>⚡ Hızlı Farm İpuçları</h4>');
       html += '<ul class="sw-list">';
       (arc.fastFarmTips || []).forEach((tip) => {
         html += '<li>' + formatRichText(tip) + '</li>';
@@ -2417,7 +2422,7 @@
       html += '</ul></div>';
 
       html += '<div class="arc-tip-panel avoid">';
-      html += '<h4>⚠️ Kaçınılması Gereken Hatalar</h4>';
+      html += T('<h4>⚠️ Kaçınılması Gereken Hatalar</h4>');
       html += '<ul class="sw-list">';
       (arc.avoidMistakes || []).forEach((err) => {
         html += '<li>' + formatRichText(err) + '</li>';
@@ -2455,7 +2460,7 @@
     });
 
     if (filtered.length === 0) {
-      return '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">Eşleşen iksir balığı bulunamadı.</td></tr>';
+      return T('<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">Eşleşen iksir balığı bulunamadı.</td></tr>');
     }
 
     return filtered
@@ -2511,8 +2516,8 @@
       };
 
       html += '<article class="glass-card fishing-full" id="arc-worth-section" style="border-top:3px solid var(--gold);">';
-      html += '<h3 class="card-title">📊 Hangi Arc\'ta, Nerede, Ne Zaman Balık Tutmak Worth?</h3>';
-      html += '<div class="fish-table-wrap"><table class="data-table"><thead><tr><th>Arc / Aşama</th><th>Karar</th><th>Nerede?</th><th>Ne Zaman?</th><th>Hedef Eşyalar</th><th>Neden?</th></tr></thead><tbody>';
+      html += T('<h3 class="card-title">📊 Hangi Arc\'ta, Nerede, Ne Zaman Balık Tutmak Worth?</h3>');
+      html += T('<div class="fish-table-wrap"><table class="data-table"><thead><tr><th>Arc / Aşama</th><th>Karar</th><th>Nerede?</th><th>Ne Zaman?</th><th>Hedef Eşyalar</th><th>Neden?</th></tr></thead><tbody>');
       fg.arcWorthTable.forEach((row) => {
         const targetsHtml = (row.targets || [])
           .map((t) => {
@@ -2529,7 +2534,7 @@
         html +=
           '<tr>' +
           '<td><strong>' + escHtml(row.arc) + '</strong></td>' +
-          '<td><span class="verdict-badge ' + getVerdictClass(row.verdict) + '">' + escHtml(row.verdict) + '</span></td>' +
+          '<td><span class="verdict-badge ' + getVerdictClass(row.verdict) + '">' + escHtml(T(row.verdict)) + '</span></td>' +
           '<td>' + escHtml(row.where) + '</td>' +
           '<td style="color:#cbd5e1;">' + escHtml(row.when) + '</td>' +
           '<td><div class="arc-items-row" style="margin-top:0;">' + (targetsHtml || '<span style="color:var(--text-muted);">—</span>') + '</div></td>' +
@@ -2541,9 +2546,9 @@
 
     // 1A. 1.4.4 Pool Sizes & FP Formula
     html += '<article class="glass-card">';
-    html += '<h3 class="card-title">💧 1.4.4 Havuz Boyutları &amp; Fishing Power</h3>';
+    html += T('<h3 class="card-title">💧 1.4.4 Havuz Boyutları &amp; Fishing Power</h3>');
     html += '<div class="formula-box" style="border-color:rgba(56,189,248,0.3);color:#bae6fd;">' + escHtml(mech.fpFormula || '') + '</div>';
-    html += '<table class="data-table"><thead><tr><th>Sıvı</th><th>Min Blok</th><th>0% Ceza</th><th>Not</th></tr></thead><tbody>';
+    html += T('<table class="data-table"><thead><tr><th>Sıvı</th><th>Min Blok</th><th>0% Ceza</th><th>Not</th></tr></thead><tbody>');
     (mech.poolSizes || []).forEach((p) => {
       html +=
         '<tr><td><strong>' + escHtml(p.liquid) + '</strong></td>' +
@@ -2564,17 +2569,17 @@
 
     // 1B. Lava Fishing + 1.4.4 Crate & Fact-Check Warning
     html += '<article class="glass-card">';
-    html += '<h3 class="card-title">🌋 Lav Balıkçılığı (2-Kaynak Hızlandırma)</h3>';
+    html += T('<h3 class="card-title">🌋 Lav Balıkçılığı (2-Kaynak Hızlandırma)</h3>');
     if (mech.lavaFishing) {
       html += '<ul class="sw-list" style="margin-bottom:10px;">';
       (mech.lavaFishing.sources || []).forEach((src) => {
         html += '<li>' + formatRichText(src) + '</li>';
       });
       html += '</ul>';
-      html += '<div class="mech-item" style="border-left:3px solid var(--amber);margin-bottom:14px;"><strong>⚡ Hız Kuralı:</strong> ' + formatRichText(mech.lavaFishing.speedRule) + '</div>';
+      html += T('<div class="mech-item" style="border-left:3px solid var(--amber);margin-bottom:14px;"><strong>⚡ Hız Kuralı:</strong> ') + formatRichText(mech.lavaFishing.speedRule) + '</div>';
     }
     html += '<div class="glass-card fishing-warning-box" style="padding:13px 15px;">';
-    html += '<h4 style="margin:0 0 6px;color:var(--amber);font-size:13px;">⚠️ 1.4.4 Kritik Sandık &amp; Fact-Check Uyarıları</h4>';
+    html += T('<h4 style="margin:0 0 6px;color:var(--amber);font-size:13px;">⚠️ 1.4.4 Kritik Sandık &amp; Fact-Check Uyarıları</h4>');
     if (mech.crateWarning144) {
       html += '<p style="margin:0 0 8px;font-size:13px;">' + formatRichText(mech.crateWarning144) + '</p>';
     }
@@ -2586,7 +2591,7 @@
 
     // 2. Shimmer Angler Anti-Grind Cycles
     html += '<article class="glass-card fishing-full">';
-    html += '<h3 class="card-title">✨ Shimmer Angler Anti-Grind Döngüleri (1.4.4)</h3>';
+    html += T('<h3 class="card-title">✨ Shimmer Angler Anti-Grind Döngüleri (1.4.4)</h3>');
     html += '<div class="shimmer-cycles-grid">';
     (mech.shimmerCycles || []).forEach((sc) => {
       html += '<div class="shimmer-cycle-card">';
@@ -2609,22 +2614,22 @@
 
     // 3. 14 Potion Fish Table (Interactive Filter)
     html += '<article class="glass-card fishing-full">';
-    html += '<h3 class="card-title">🧪 14 Temel İksir Balığı (Biyom &amp; Katman Tablosu)</h3>';
+    html += T('<h3 class="card-title">🧪 14 Temel İksir Balığı (Biyom &amp; Katman Tablosu)</h3>');
     html += '<div class="fish-filter-bar">';
     html +=
-      '<input type="search" id="fish-search-input" class="fish-search-input" placeholder="Balık, iksir veya biyom ara... (örn. Prismite, Lav, Crimson)" value="' + escHtml(state.fishFilter.query) + '" />';
+      T('<input type="search" id="fish-search-input" class="fish-search-input" placeholder="Balık, iksir veya biyom ara... (örn. Prismite, Lav, Crimson)" value="') + escHtml(state.fishFilter.query) + '" />';
     html += '<div class="segmented-control" id="fish-stage-filter">';
-    html += '<button type="button" class="seg-btn' + (state.fishFilter.stage === 'all' ? ' active' : '') + '" data-fish-stage="all">Tümü (14)</button>';
+    html += '<button type="button" class="seg-btn' + (state.fishFilter.stage === 'all' ? ' active' : '') + T('" data-fish-stage="all">Tümü (14)</button>');
     html += '<button type="button" class="seg-btn' + (state.fishFilter.stage === 'pre' ? ' active' : '') + '" data-fish-stage="pre">Pre-HM</button>';
     html += '<button type="button" class="seg-btn' + (state.fishFilter.stage === 'hm' ? ' active' : '') + '" data-fish-stage="hm">Hardmode</button>';
     html += '</div></div>';
-    html += '<div class="fish-table-wrap"><table class="data-table"><thead><tr><th>Balık</th><th>İksir / Kullanım</th><th>Etki</th><th>Biyom</th><th>Katman</th><th>Aşama</th></tr></thead>';
+    html += T('<div class="fish-table-wrap"><table class="data-table"><thead><tr><th>Balık</th><th>İksir / Kullanım</th><th>Etki</th><th>Biyom</th><th>Katman</th><th>Aşama</th></tr></thead>');
     html += '<tbody id="potion-fish-tbody">' + renderPotionFishRows() + '</tbody>';
     html += '</table></div></article>';
 
     // 4. Top Progression Crates & Rare Catches
     html += '<article class="glass-card fishing-full">';
-    html += '<h3 class="card-title">📦 En İyi İlerleme Sandıkları &amp; Nadir Avlar</h3>';
+    html += T('<h3 class="card-title">📦 En İyi İlerleme Sandıkları &amp; Nadir Avlar</h3>');
     html += '<div class="crates-grid">';
     (fg.cratesAndCatches || []).forEach((cr) => {
       const isHM = cr.stage.toLowerCase().includes('hardmode');
@@ -2656,15 +2661,15 @@
     // 5. Multi-Biome Fishing Hub (1.4.4 Tile Counts & Priority)
     const hub = fg.multiBiomeHub || {};
     html += '<article class="glass-card fishing-full">';
-    html += '<h3 class="card-title">🏗️ Çoklu Biyom Balıkçılık Merkezi (1.4.4 Blok Sayıları &amp; Öncelik Sırası)</h3>';
-    html += '<div style="font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;">Biyom Öncelik Sırası (En Yüksek → En Düşük)</div>';
+    html += T('<h3 class="card-title">🏗️ Çoklu Biyom Balıkçılık Merkezi (1.4.4 Blok Sayıları &amp; Öncelik Sırası)</h3>');
+    html += T('<div style="font-size:12px;font-weight:700;color:var(--text-secondary);text-transform:uppercase;">Biyom Öncelik Sırası (En Yüksek → En Düşük)</div>');
     html += '<div class="priority-chain">';
     (hub.priorityOrder || []).forEach((bName, idx) => {
       if (idx > 0) html += '<span class="shimmer-arrow">&gt;</span>';
       html += '<span class="priority-step">' + escHtml(bName) + '</span>';
     });
     html += '</div>';
-    html += '<table class="data-table"><thead><tr><th>Biyom</th><th>Gereken Blok</th><th>Katman</th><th>Not</th></tr></thead><tbody>';
+    html += T('<table class="data-table"><thead><tr><th>Biyom</th><th>Gereken Blok</th><th>Katman</th><th>Not</th></tr></thead><tbody>');
     (hub.thresholds || []).forEach((t) => {
       html +=
         '<tr><td><strong>' + escHtml(t.biome) + '</strong></td>' +
@@ -2693,13 +2698,13 @@
       html += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong style="font-size:15px;color:#fef08a;">' + escHtml(it.name) + '</strong>' + renderWikiLink(it.name, 'fargo', 'Wiki') + '</div>';
       html += '<div style="margin-top:3px;"><span class="pill pill-stage-post">' + escHtml(it.gate) + '</span></div>';
       html += '</div></div>';
-      html += '<div style="font-size:12.5px;color:#bae6fd;"><strong>Tarif:</strong> ' + formatRichText(it.recipeSummary) + '</div>';
+      html += T('<div style="font-size:12.5px;color:#bae6fd;"><strong>Tarif:</strong> ') + formatRichText(it.recipeSummary) + '</div>';
       html += '<div style="font-size:13px;color:#e2e8f0;">' + formatRichText(it.effect) + '</div>';
-      html += '<div style="font-size:12px;color:var(--emerald);"><strong>İlerleme Yolu:</strong> ' + formatRichText(it.feedsInto) + '</div>';
+      html += T('<div style="font-size:12px;color:var(--emerald);"><strong>İlerleme Yolu:</strong> ') + formatRichText(it.feedsInto) + '</div>';
       html += '</div>';
     });
     html += '</div>';
-    html += '<h4 style="margin:6px 0 8px;font-size:13px;color:var(--text-secondary);text-transform:uppercase;">Fargo\'s Mutant Mod Balıkçılık QoL</h4>';
+    html += T('<h4 style="margin:6px 0 8px;font-size:13px;color:var(--text-secondary);text-transform:uppercase;">Fargo\'s Mutant Mod Balıkçılık QoL</h4>');
     html += '<ul class="sw-list">';
     (ff.mutantQol || []).forEach((q) => {
       html += '<li>' + formatRichText(q) + '</li>';
@@ -3009,7 +3014,7 @@
         const name = names.find((n) => n.toLowerCase() === q) || (hits.length === 1 && hits[0]);
         if (!name) {
           if (q === pick.defaultValue.toLowerCase()) return;
-          pick.setCustomValidity(hits.length ? hits.length + ' eşya uyuyor, listeden birini seç.' : pick.dataset.swapSlot ? 'Bu slota uyan böyle bir eşya yok.' : 'Bu bossta böyle bir eşya yok.');
+          pick.setCustomValidity(hits.length ? hits.length + T(' eşya uyuyor, listeden birini seç.') : pick.dataset.swapSlot ? T('Bu slota uyan böyle bir eşya yok.') : T('Bu bossta böyle bir eşya yok.'));
           pick.reportValidity();
           return;
         }

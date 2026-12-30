@@ -2,7 +2,8 @@
 """
 Opens site/index.html over file:// in headless Chromium and checks (AGENTS.md §4.4, item 5):
 no page errors, the boss header shows the raw damage of the chosen difficulty, and an unedited copy
-of any build scores the same in the comparison panel as in the engine (700/700, +-0.1).
+of any build scores the same in the comparison panel as in the engine (700/700, +-0.1). Runs in Turkish and
+in English; the English run also fails on any Turkish text left on the page or in the guide data.
 
 Usage:
   python data/test_site.py
@@ -20,8 +21,22 @@ import score_builds as sb
 INDEX_DIR = Path(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site")
 INDEX = (INDEX_DIR / "index.html").as_uri()
 
-CHECK = """() => {
+CHECK = """(lang) => {
   const bad = [];
+  const TURKISH = /[çğıöşüÇĞİÖŞÜ]|%\\d|(?<![\\w'])(hasar|puan|minyon|kritik|sn|ve|ile|veya|tahmin|savunma|olarak|kadar|sonra|daha|yok|var|bir|bu|en|tak|giy)(?![\\w'])/;
+  const left = new Set();
+  const look = (text) => { if (lang === 'en' && text && TURKISH.test(text)) left.add(text.trim().slice(0, 120)); };
+  const scan = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const parent = walker.currentNode.parentNode;
+      if (parent.nodeName !== 'SCRIPT' && parent.id !== 'lang-btn') look(walker.currentNode.data);
+    }
+    root.querySelectorAll('[title], [aria-label], [placeholder]').forEach((el) => ['title', 'aria-label', 'placeholder'].forEach((a) => look(el.getAttribute(a))));
+  };
+  const scanData = (node) => Object.keys(node).forEach((k) => {
+    if (typeof node[k] === 'string') { if (!['role', 'verdict', 'url'].includes(k)) look(node[k]); } else if (node[k]) scanData(node[k]);
+  });
   let n = 0;
   document.getElementById('toggle-custom-scorer-btn').click();
   for (const diff of ['classic', 'expert', 'eternity', 'masochist']) {
@@ -30,8 +45,9 @@ CHECK = """() => {
     for (const boss of window.GUIDE_DATA.bosses) {
       document.querySelector(`[data-boss-id="${boss.id}"]`).click();
       const detail = document.getElementById('boss-detail');
-      const raw = /Ham Hasar:\\s*(\\d+)/.exec(detail.textContent)[1];
+      const raw = /(?:Ham Hasar|Raw Damage):\\s*(\\d+)/.exec(detail.textContent)[1];
       if (Number(raw) !== boss.rawDamageByDiff[diff]) bad.push([boss.name, diff, 'raw', raw]);
+      scan(detail);
       boss.builds.forEach((b, i) => {
         document.querySelector(`[data-copy-template="${i}"]`).click();
         const got = parseFloat(document.querySelector('.custom-score-card.yours .candidate-score').textContent);
@@ -41,7 +57,9 @@ CHECK = """() => {
     }
   }
   document.querySelectorAll('[data-tab]').forEach((t) => t.click());
-  return { n, bad };
+  scan(document.body);
+  scanData(window.GUIDE_DATA);
+  return { n, bad, left: [...left], lang: document.documentElement.lang };
 }"""
 
 
@@ -69,16 +87,20 @@ def main() -> int:
     check_swap_panel()
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        page = browser.new_page()
-        errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.route("http*://**", lambda r: r.abort())  # images and fonts are optional
-        page.goto(INDEX)
-        res = page.evaluate(CHECK)
+        for lang in ("tr", "en"):
+            page = browser.new_page(locale=lang)  # no saved choice, so the browser language decides
+            errors = []
+            page.on("pageerror", lambda e: errors.append(str(e)))
+            page.route("http*://**", lambda r: r.abort())  # images and fonts are optional
+            page.goto(INDEX)
+            res = page.evaluate(CHECK, lang)
+            page.close()
+            assert not errors, (lang, errors[:5])
+            assert res["lang"] == lang, (lang, res["lang"])
+            assert res["n"] == 700 and not res["bad"], (lang, res["n"], len(res["bad"]), res["bad"][:8])
+            assert not res["left"], ("untranslated text, add it to site/i18n.js", len(res["left"]), res["left"][:8])
+            print(f"[PASS] Site over file:// ({lang}): 700/700 copied builds match the engine, raw damage follows the difficulty, no page errors")
         browser.close()
-    assert not errors, errors[:5]
-    assert res["n"] == 700 and not res["bad"], (res["n"], len(res["bad"]), res["bad"][:8])
-    print("[PASS] Site over file://: 700/700 copied builds match the engine, raw damage follows the difficulty, no page errors")
     return 0
 
 

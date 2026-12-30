@@ -17,7 +17,8 @@
 | `data/mechanics-and-formulas.md` | Doğrulanmış savunma, DR, i-frame, parry, graze ve slot formülleri. |
 | `data/v2-scoring-blueprint.md` | Motorun tasarım dokümanı. |
 | `data/v4-degisiklikler.md` | v4 sonrası değişen değerler, kaynakları ve kalan `TAHMİN`'ler. |
-| `site/` | `index.html`, `app.js`, `styles.css`. |
+| `site/` | `index.html`, `app.js`, `styles.css`, `i18n.js` (dil seçimi ve İngilizce metinler). |
+| `README.md` | İngilizcedir. Rehberler (00-05) yalnız Türkçedir. |
 | `_backup_pre_v3/` … `_backup_pre_v6/` | Salt okunur yedekler, üzerine yazma. |
 
 Üretilen dosyalar elle düzenlenmez; `data/` altındaki kaynağı değiştirip yeniden üret:
@@ -26,6 +27,8 @@
 
 Site `file://` ile açılır. Veri `fetch()`/XHR ile değil, `<script src>` üzerinden `window.GUIDE_DATA` ve `window.SPRITES` olarak yüklenir.
 
+Site metninin kaynağı Türkçedir: `index.html`, `app.js` ve `data/`. İngilizcesi `site/i18n.js` içindedir; sabit metin `WORDS`'e, motorun sayıyla birleştirdiği metin `PATTERNS`'e yazılır. `app.js`'te görünen her metin `T('...')` içine alınır. Türkçe metni değiştirince `i18n.js`'teki anahtarı da değiştir; `test_site.py` İngilizce sayfada kalan Türkçeyi yakalar.
+
 ## 3. Komutlar (kök dizinden)
 
 ```powershell
@@ -33,7 +36,7 @@ python data/score_builds.py             # özet tablo; ham çıktı için --json
 python data/export_site_data.py         # site verisi; yalnız eşya değiştirme panelinin motoru: --engine-only (saniyeler)
 python data/export_docs.py              # rehber blokları ve item-catalog.md
 python data/test_score_builds.py        # 36 test; yalnız bazıları: ... 3 14
-python data/test_site.py                # Playwright ile site testi
+python data/test_site.py                # Playwright ile site testi (Türkçe ve İngilizce)
 ```
 
 ## 4. Kurallar
