@@ -71,4 +71,8 @@ python data/test_site.py                # Playwright ile site testi (Türkçe ve
 - Masochist'te Masochist AI ve hasarı aktiftir; küresel +%10 düşman DR yoktur.
 
 ### 4.4. Testler
-Motor veya site değişikliği, 36 test ve site testi geçince biter. `test_site.py` şunları denetlemez, site değiştiyse ayrıca bak: `console.error` çıktısı, arama, loadout'ta tek tek eşya değiştirme.
+- Yalnız `site/` altındaki elle yazılan dosyalar veya `data/test_site.py` değiştiyse: yalnız `test_site.py`. 36 motor testini çalıştırma, site dosyalarına bakmazlar ve uzun sürerler.
+- `data/` altındaki başka bir `.py` değiştiyse: 36 test ve `test_site.py`.
+- `test_site.py` şunları denetlemez, site değiştiyse ayrıca bak: arama, loadout'ta tek tek eşya değiştirme.
+
+GitHub'da aynı ayrımı `ci.yml` (motor) ve `site.yml` (site) yapar.

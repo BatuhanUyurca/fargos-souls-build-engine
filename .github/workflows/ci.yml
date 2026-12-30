@@ -1,9 +1,15 @@
 name: CI
 
+# Takes over 50 minutes, so it runs only when the code it tests changes
 on:
   push:
     branches: [main]
+    paths: &engine
+      - "data/**.py"
+      - "!data/test_site.py"
+      - ".github/workflows/ci.yml"
   pull_request:
+    paths: *engine
 
 jobs:
   test:
