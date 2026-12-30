@@ -1,2 +1,3 @@
 __pycache__/
 *.log
+_backup_pre_v*/
